@@ -1,6 +1,7 @@
 {
   "name": "research-bridge-ui",
   "private": true,
+  "license": "Apache-2.0",
   "type": "module",
   "scripts": {
     "prepare": "git config core.hooksPath .githooks || true",

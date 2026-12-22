@@ -1,27 +1,20 @@
-.DS_Store
-.env
-.env.*
-!.env.example
-.venv/
-__pycache__/
-.pytest_cache/
-.ruff_cache/
-node_modules/
-.next/
-dist/
-build/
-coverage/
-next-env.d.ts
-*.tsbuildinfo
-playwright-report/
-test-results/
-out/
-.vercel/
-*.pem
-npm-debug.log*
+# Ignore every file and folder that starts with a dot, then list the ones we need.
+# This covers secrets (.env), environments, caches, editors and agent settings.
+.*
+!.agents/
+!.claude/
+!.githooks/
+!.github/
+!.gitignore
+!.gitattributes
 
-# Additional dependency and debug files from the remote repository.
-/.pnp
-.pnp.js
-yarn-debug.log*
-yarn-error.log*
+# From .claude, only the shared skills belong here.
+.claude/*
+!.claude/skills/
+
+# Generated files
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+*.log

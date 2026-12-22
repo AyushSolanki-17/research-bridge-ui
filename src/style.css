@@ -1,0 +1,196 @@
+:root {
+  --ink: #16202b;
+  --dim: #54616e;
+  --line: #d5dce3;
+  --accent: #1d4f91;
+  --soft: #f3f6fa;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font:
+    16px / 1.55 "Avenir Next",
+    Avenir,
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+}
+a {
+  color: var(--accent);
+}
+:focus-visible {
+  outline: 3px solid #6f9ddb;
+  outline-offset: 2px;
+}
+header,
+main {
+  width: min(920px, 100% - 40px);
+  margin: auto;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+main {
+  padding: 32px 0 60px;
+}
+.brand {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--ink);
+  text-decoration: none;
+}
+search {
+  flex: 1 1 340px;
+}
+form {
+  display: flex;
+  gap: 8px;
+}
+input {
+  flex: 1;
+  min-width: 0;
+}
+input,
+button {
+  font: inherit;
+  padding: 9px 14px;
+  border: 1px solid #93a1af;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+button {
+  cursor: pointer;
+  font-weight: 600;
+}
+form button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button:hover:enabled {
+  background: var(--soft);
+}
+form button:hover:enabled {
+  background: #163e73;
+}
+h1 {
+  font-size: clamp(25px, 4vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin: 0 0 10px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+h1.small {
+  font-size: 22px;
+}
+p {
+  margin: 0 0 14px;
+}
+.empty {
+  padding: 48px 0;
+}
+.empty p {
+  font-size: 18px;
+  color: var(--dim);
+}
+.note,
+.byline,
+.papers p,
+.count {
+  color: var(--dim);
+}
+.note,
+.papers p,
+.count {
+  font-size: 15px;
+}
+.source {
+  margin-top: 32px;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+}
+.abstract {
+  max-width: 75ch;
+}
+.papers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.papers li {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.papers a {
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.papers a:hover {
+  text-decoration: underline;
+}
+.papers p {
+  margin: 2px 0 0;
+}
+.count {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 30px 0 16px;
+}
+.tabs [aria-pressed="true"],
+.tabs [aria-pressed="true"]:hover:enabled {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.pages {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.error {
+  padding: 12px 16px;
+  background: #fdeeea;
+  border: 1px solid #e3a797;
+  border-radius: 8px;
+}
+.retracted {
+  margin-left: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #a32a12;
+}
+@media (max-width: 560px) {
+  .papers li {
+    display: block;
+  }
+}

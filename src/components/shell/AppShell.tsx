@@ -8,6 +8,7 @@ import { fetchProject, fetchProjects } from "@/features/projects/api";
 import { KIND_NAMES } from "@/features/projects/project";
 import { useLoaded } from "@/lib/useLoaded";
 import styles from "./AppShell.module.css";
+import { menuGroups } from "./menuGroups";
 import {
   AREA_PLACES,
   type Area,
@@ -16,6 +17,7 @@ import {
   projectIdOf,
   projectPlaces,
 } from "./navigation";
+import { ProjectMenu } from "./ProjectMenu";
 
 const AREAS: { area: Area; label: string; href: string; icon: IconName }[] = [
   { area: "home", label: "Home", href: "/", icon: "home" },
@@ -69,20 +71,15 @@ export function AppShell({ children }: { children: ReactNode }) {
 
 type PanelProps = {
   title: string;
-  /** A short line above the title, such as a project's short name. */
-  eyebrow?: string | undefined;
   places: Place[];
   path: string;
   children?: ReactNode;
 };
 
-function Panel({ title, eyebrow, places, path, children }: PanelProps) {
+function Panel({ title, places, path, children }: PanelProps) {
   return (
     <nav className={styles.panel} aria-label={title}>
-      <p className={styles.panelTitle}>
-        {eyebrow && <span className={styles.eyebrow}>{eyebrow}</span>}
-        {title}
-      </p>
+      <p className={styles.panelTitle}>{title}</p>
       {places.map((place) => (
         <PanelLink key={place.href} place={place} isHere={place.href === path} />
       ))}
@@ -105,13 +102,23 @@ function ProjectPanel({ projectId, path }: { projectId: string; path: string }) 
   const { state } = useLoaded(load);
   // The screen itself says what went wrong. The panel only needs a name.
   const project = state.status === "ready" ? state.value : undefined;
+  // Until the project is known, both halves may be there. Only screens that work are listed.
+  const groups = menuGroups(
+    projectPlaces(projectId),
+    project?.parts ?? ["research", "engineering"],
+  );
   return (
-    <Panel
-      title={project?.name ?? "Project"}
-      eyebrow={project && `${project.short_name} · ${KIND_NAMES[project.kind]}`}
-      places={projectPlaces(projectId)}
-      path={path}
-    />
+    <nav className={styles.panel} aria-label={project?.name ?? "Project"}>
+      <p className={styles.panelTitle}>
+        {project && (
+          <span className={styles.eyebrow}>
+            {project.short_name} · {KIND_NAMES[project.kind]}
+          </span>
+        )}
+        {project?.name ?? "Project"}
+      </p>
+      <ProjectMenu groups={groups} path={path} />
+    </nav>
   );
 }
 

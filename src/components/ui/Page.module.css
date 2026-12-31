@@ -57,6 +57,7 @@
 .summary {
   max-width: 84ch;
   color: var(--mut);
+  overflow-wrap: anywhere;
 }
 
 .actions {
@@ -96,6 +97,12 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3) var(--space-4);
+}
+
+/* Long names from the data wrap instead of pushing the page sideways. */
+.sectionTop h2,
+.section > p {
+  overflow-wrap: anywhere;
 }
 
 .count {

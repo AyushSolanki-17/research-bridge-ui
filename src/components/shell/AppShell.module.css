@@ -76,6 +76,12 @@
   font-weight: 500;
 }
 
+.groupBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
 .eyebrow {
   display: block;
   color: var(--mut);
@@ -160,6 +166,10 @@
   .panelTitle,
   .group {
     display: none;
+  }
+
+  .groupBlock {
+    flex-direction: row;
   }
 
   .link {

@@ -10,6 +10,7 @@ Every screen has the same frame: a rail of areas (Home, Projects, Discover, Sett
 
 ## Rules and limits
 
+- A project's screens are grouped as Plan, Research, Engineering and Project. A group without a screen is left out.
 - A project's panel shows its short name and type above its name, and an icon before each screen.
 - Only screens that work are listed. There are no placeholders.
 - At 896px and narrower, the rail is a bar at the bottom and the panel a strip at the top.

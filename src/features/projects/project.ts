@@ -32,3 +32,38 @@ export const KIND_NAMES: Record<ProjectKind, string> = {
   engineering: "Engineering",
   research: "Research",
 };
+
+export type ProjectListState = "active" | "archived" | "deleted";
+
+/** A project as the list shows it. */
+export type ListedProject = Pick<Project, "id" | "name" | "short_name" | "goal" | "kind"> & {
+  state: ProjectListState;
+  next_deadline: Milestone | null;
+  waiting_count: number;
+  /** Why nothing moves, when the project has been quiet. */
+  stalled_since?: string;
+};
+
+export type QuietProject = {
+  id: string;
+  name: string;
+  days: number;
+  last_open_item: string;
+  href: string;
+};
+
+export type ProjectList = { projects: ListedProject[]; quiet: QuietProject | null };
+
+/** What a new project is made of. */
+export type ProjectDraft = NewProject & { milestones: MilestoneDetails[] };
+
+/** What the chosen kind of project will show, as the person reads it. */
+export function shownParts(kind: ProjectKind): string[] {
+  const research = ["Questions, papers, evidence, claims, paper plan", "Experiments and runs"];
+  const engineering = "Agents, repositories, pull requests, docs";
+  return [
+    "Overview, board, sprints, timeline",
+    ...(kind === "engineering" ? [] : research),
+    ...(kind === "research" ? [] : [engineering]),
+  ];
+}

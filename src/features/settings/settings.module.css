@@ -1,0 +1,27 @@
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.swatch {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--ctl2);
+  border-radius: 0.1875rem;
+}
+
+.swatch > span {
+  width: 0.875rem;
+  height: 1rem;
+}
+
+.mark {
+  background: var(--mark);
+}
+
+.quiet {
+  display: block;
+  color: var(--mut);
+  font-size: var(--text-small);
+}

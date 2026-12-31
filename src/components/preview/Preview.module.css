@@ -50,3 +50,56 @@
     padding: var(--space-4);
   }
 }
+
+.screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-6);
+  border-bottom: 1px dashed var(--ctl);
+  background: var(--soft);
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  width: 12.5rem;
+  padding: var(--space-3);
+  background: var(--bg);
+}
+
+.menus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  padding: var(--space-6);
+}
+
+/* Narrow, the menu is a strip that scrolls, as in the app. */
+@media (max-width: 56rem) {
+  .menu {
+    flex-direction: row;
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .menus {
+    padding: var(--space-4);
+  }
+
+  .menus > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+}

@@ -18,6 +18,10 @@ Start here when something is wrong. The [debug-problem skill](../.agents/skills/
 | Correct formatting and simple problems | `npm run fix` |
 | Find the commit that broke it | `git bisect start`, then mark commits `good` or `bad` |
 
+## Browser tests
+
+`make e2e api=<address>` builds the app and uses it in Chrome on a real server. Start that server with `make try` in `research-bridge-ai`. Port 8000 is refused, because the tests write projects. A failed test names a trace: `npx playwright show-trace <file>`. Pictures of each screen are in `.e2e/`.
+
 ## Known problems
 
 | You see | Cause | Do |

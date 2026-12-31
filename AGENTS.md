@@ -21,6 +21,7 @@ A developer who has never seen the code must be able to find and fix a bug in it
 | [build-feature](.agents/skills/build-feature/SKILL.md) | At the start of any change |
 | [design-code](.agents/skills/design-code/SKILL.md) | Before writing code: folders, data, errors, speed, safety, names |
 | [debug-problem](.agents/skills/debug-problem/SKILL.md) | When something behaves unexpectedly |
+| [test-product](.agents/skills/test-product/SKILL.md) | After building or fixing: does it work for a person, and can it be broken into |
 | [review-change](.agents/skills/review-change/SKILL.md) | Before a commit, a pull request or a request for review |
 | [write-docs](.agents/skills/write-docs/SKILL.md) | When behaviour, structure or setup changes |
 
@@ -62,6 +63,7 @@ The docs are part of the code. A change is not finished until they match it.
 
 ```sh
 npm run check   # style, complexity, types, production build and tests
+make e2e api=http://127.0.0.1:8100   # the built app in a real browser, on a server from `make try`
 npm run fix     # corrects formatting and simple problems
 ```
 

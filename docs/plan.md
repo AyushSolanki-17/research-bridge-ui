@@ -6,6 +6,8 @@ Work from top to bottom. An item starts once the backend supports it.
 
 - [x] Search by title, topic or DOI. See [search page](features/search-page.md).
 - [x] Paper page with both citation lists. See [paper page](features/paper-page.md).
+- [x] Next.js app with one frame for every screen. See [app shell](features/app-shell.md).
+- [x] [Home](features/home.md), [projects](features/projects.md), [tickets](features/tickets.md), [sprints](features/sprints.md) and [appearance](features/appearance.md).
 
 ## Next
 
@@ -27,10 +29,14 @@ Done when year, citation count, venue and open access can be set and cleared on 
 
 Done when a person can select any paper or link and see its source, record ID and fetch time.
 
-### 4. Test with people
+### 4. Screens that need a server feature first
+
+Library, notes and knowledge, learning, planner, agents, usage, help and accounts. They are not listed in the app until they work.
+
+### 5. Test with people
 
 Done when five researchers have tried to find a paper and explain what it cites, and the problems found are fixed or added here.
 
-### 5. First release
+### 6. First release
 
 Done when a tagged release works with the matching backend release and the README explains how to run both.

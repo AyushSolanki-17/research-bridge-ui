@@ -1,0 +1,43 @@
+/** Which places exist, and which of them belong to the screen that is open. */
+
+export type Place = { label: string; href: string };
+export type Area = "home" | "projects" | "discover" | "settings";
+
+export function areaOf(path: string): Area {
+  if (path.startsWith("/projects")) return "projects";
+  if (path.startsWith("/discover") || path.startsWith("/papers")) return "discover";
+  if (path.startsWith("/settings")) return "settings";
+  return "home";
+}
+
+/** The project whose screen is open, or an empty string. */
+export function projectIdOf(path: string): string {
+  const id = /^\/projects\/([^/]+)/.exec(path)?.[1] ?? "";
+  return id === "new" ? "" : id;
+}
+
+export function projectPlaces(projectId: string): Place[] {
+  const base = `/projects/${projectId}`;
+  return [
+    { label: "Overview", href: base },
+    { label: "Board", href: `${base}/board` },
+    { label: "Tickets", href: `${base}/tickets` },
+    { label: "Sprints", href: `${base}/sprints` },
+  ];
+}
+
+export const AREA_PLACES: Record<Area, { title: string; places: Place[] }> = {
+  home: { title: "Home", places: [{ label: "Today", href: "/" }] },
+  projects: {
+    title: "Projects",
+    places: [
+      { label: "All projects", href: "/projects" },
+      { label: "New project", href: "/projects/new" },
+    ],
+  },
+  discover: { title: "Discover", places: [{ label: "Find papers", href: "/discover" }] },
+  settings: {
+    title: "Settings",
+    places: [{ label: "Appearance", href: "/settings/appearance" }],
+  },
+};

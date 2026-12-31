@@ -1,0 +1,45 @@
+.search {
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.search form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  max-width: 47.5rem;
+}
+
+.search input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  min-height: max(2rem, var(--control-height));
+  padding: var(--space-1) var(--space-4);
+  border: 1px solid var(--ctl);
+  border-radius: var(--radius-control);
+  background: var(--card);
+}
+
+.quiet {
+  color: var(--mut);
+  font-size: var(--text-small);
+}
+
+.abstract {
+  max-width: 72ch;
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.tabs,
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.tabs button {
+  white-space: normal;
+}

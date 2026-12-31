@@ -40,7 +40,10 @@ A developer who has never seen the code must be able to find and fix a bug in it
 - Everything works with a keyboard. Any graph also has a list with the same information.
 - Never put keys or secrets in browser code.
 - Say "cites" and "cited by". Never describe a citation as support or influence.
-- When the API changes, update the types in `src/api.ts` in the same change.
+- When the API changes, update the types in the feature's folder in the same change.
+- `src/app` holds addresses only. Screens, types and requests live in `src/features/<area>`; parts used by several areas in `src/components`.
+- Build screens from the parts in `src/components/ui`. Style with CSS Modules, the variables in `src/styles`, and `rem` units.
+- The app and its API have no sign-in. Keep the check in `src/lib/gate.ts` and listen on 127.0.0.1 only.
 
 ## Knowledge base (mandatory)
 

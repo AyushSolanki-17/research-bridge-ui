@@ -1,0 +1,47 @@
+.stages {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(min(15rem, 80vw), 22rem);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  background: var(--soft);
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5) var(--space-5);
+}
+
+.stage + .stage {
+  border-left: 1px solid var(--line);
+}
+
+.stageName {
+  color: var(--mut);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.node {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.node:hover {
+  border-color: var(--ctl);
+}
+
+.quiet {
+  color: var(--mut);
+  font-size: var(--text-small);
+}

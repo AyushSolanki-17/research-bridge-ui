@@ -9,6 +9,8 @@ export type Crumb = { label: string; href?: string };
 type PageHeaderProps = {
   title: string;
   crumbs?: Crumb[];
+  /** Where this screen stands on a longer way, above the title. */
+  way?: ReactNode;
   /** Short facts beside the title, such as a ticket number. */
   meta?: ReactNode;
   summary?: ReactNode;
@@ -16,7 +18,8 @@ type PageHeaderProps = {
 };
 
 /** The top of a screen. The heading takes the focus, so keyboard and screen readers start here. */
-export function PageHeader({ title, crumbs = [], meta, summary, actions }: PageHeaderProps) {
+export function PageHeader(props: PageHeaderProps) {
+  const { title, crumbs = [], way, meta, summary, actions } = props;
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     document.title = `${title} - Research Bridge`;
@@ -34,6 +37,7 @@ export function PageHeader({ title, crumbs = [], meta, summary, actions }: PageH
           ))}
         </nav>
       )}
+      {way}
       <div className={styles.titleRow}>
         <div className={styles.titleBlock}>
           <div className={styles.titleLine}>

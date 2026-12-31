@@ -15,17 +15,29 @@ function nextIndex(key: string, index: number, size: number): number | undefined
   return moves[key];
 }
 
+type TabsProps = {
+  label: string;
+  tabs: Tab[];
+  /** Hears which tab was opened. */
+  onChoose?: (id: string) => void;
+};
+
 /** Parts that nobody needs at the same time, in one place. Arrow keys move between the tabs. */
-export function Tabs({ label, tabs }: { label: string; tabs: Tab[] }) {
+export function Tabs({ label, tabs, onChoose }: TabsProps) {
   const [chosen, setChosen] = useState(tabs[0]?.id ?? "");
   const base = useId();
   const open = tabs.find((tab) => tab.id === chosen) ?? tabs[0];
+
+  function choose(id: string) {
+    setChosen(id);
+    onChoose?.(id);
+  }
 
   function move(event: KeyboardEvent, index: number) {
     const tab = tabs[nextIndex(event.key, index, tabs.length) ?? -1];
     if (!tab) return;
     event.preventDefault();
-    setChosen(tab.id);
+    choose(tab.id);
     document.getElementById(`${base}-${tab.id}`)?.focus();
   }
 
@@ -42,7 +54,7 @@ export function Tabs({ label, tabs }: { label: string; tabs: Tab[] }) {
             aria-controls={`${base}-panel`}
             tabIndex={tab === open ? 0 : -1}
             className={cx(styles.tab, tab === open && styles.chosen)}
-            onClick={() => setChosen(tab.id)}
+            onClick={() => choose(tab.id)}
             onKeyDown={(event) => move(event, index)}
           >
             {tab.label}

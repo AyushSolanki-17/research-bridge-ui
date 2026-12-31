@@ -1,0 +1,79 @@
+.path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-4);
+  min-width: 0;
+  min-height: 2rem;
+  padding: 0 var(--space-6);
+  border-bottom: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--mut);
+  font-size: var(--text-small);
+}
+
+.path ol {
+  display: flex;
+  flex-wrap: wrap;
+  counter-reset: step;
+}
+
+.path li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2rem;
+  counter-increment: step;
+}
+
+.path li::before {
+  content: counter(step);
+  display: grid;
+  place-content: center;
+  width: 1.0625rem;
+  height: 1.0625rem;
+  border: 1px solid var(--ctl2);
+  border-radius: 0.25rem;
+  background: var(--card);
+  font-size: 0.65625rem;
+  font-weight: 600;
+}
+
+.path li.passed::before {
+  border-color: transparent;
+  background: var(--grayb);
+  color: var(--ink2);
+}
+
+.path li:has([aria-current])::before {
+  border-color: var(--btn);
+  background: var(--btn);
+  color: var(--btnt);
+}
+
+.path li:not(:last-child)::after {
+  content: "";
+  width: 1.125rem;
+  margin: 0 var(--space-3) 0 0.125rem;
+  border-top: 1px solid var(--ctl2);
+}
+
+.path a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.path a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.path b {
+  color: var(--ink);
+}
+
+@media (max-width: 40rem) {
+  .path {
+    padding-inline: var(--space-5);
+  }
+}

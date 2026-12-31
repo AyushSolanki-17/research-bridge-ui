@@ -16,6 +16,7 @@ The parts are in [`src/components/ui`](../../src/components/ui).
 | `Tabs`, `Menu`, `ReasonBox`, `CopyBox` | Controls that work with a keyboard |
 | `SidePanel` | The column of facts on the right |
 | `EmptyState`, `Skeleton` | Nothing yet, and still loading |
+| `StepPath` | The numbered strip above a screen that is one step of a longer way |
 | `Icon` | The line icons |
 
 Preview pages are at `/preview/...` while developing, such as `/preview/shared/states`, `/preview/shared/controls` and `/preview/shared/records`. Each sample shows in the light and the dark colours, from [`Preview`](../../src/components/preview/Preview.tsx).

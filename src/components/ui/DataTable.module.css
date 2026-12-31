@@ -1,4 +1,6 @@
 .box {
+  /* Holds the hidden headings, which would otherwise widen the page. */
+  position: relative;
   overflow-x: auto;
   border-bottom: 1px solid var(--line);
 }
@@ -37,4 +39,12 @@
 
 .table tbody tr:last-child td {
   border-bottom: 0;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }

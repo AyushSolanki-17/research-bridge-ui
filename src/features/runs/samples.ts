@@ -1,5 +1,7 @@
 /** Made-up runs for the preview pages. */
 
+import { SAMPLE_KEY } from "@/features/keys/samples";
+import type { ImportPreview, RecordData } from "./record";
 import type { CompareData, Run, RunPageData, RunResult, StoredFile } from "./runs";
 
 const HERE = "/preview/runs/run";
@@ -203,3 +205,27 @@ export const SAMPLE_FILES: StoredFile[] = SAMPLE_COMPARE.runs
   .flatMap((run) =>
     SAMPLE_RUN.files.map((file) => ({ ...file, run_number: run.number, run_href: HERE })),
   );
+
+export const SAMPLE_RECORD: RecordData = {
+  target: "LDM-13",
+  title: "Window sizes · window 512",
+  card: [
+    { name: "Window size", value: "512" },
+    { name: "Batch size", value: "4" },
+    { name: "Steps", value: "6000" },
+    { name: "Test on", value: "544 documents" },
+  ],
+  seed: 42,
+  server_address: "https://research.example.org",
+  keys: [SAMPLE_KEY],
+};
+
+export const SAMPLE_IMPORT: ImportPreview = {
+  columns: ["window_size", "accuracy"],
+  new: [{ line: 2, name: "window_size 256, accuracy 79.6" }],
+  already_here: [{ line: 3, name: "window_size 512, accuracy 80.1" }],
+  problems: [
+    { line: 4, message: "The accuracy is not a number." },
+    { line: 7, message: "This line has one column too few." },
+  ],
+};

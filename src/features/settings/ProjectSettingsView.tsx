@@ -2,8 +2,10 @@
 
 import { LoadedView } from "@/components/ui/LoadedView";
 import { PageHeader, Split } from "@/components/ui/Page";
+import { KeySection } from "@/features/keys/KeySection";
+import type { KeyRequest, NewKey } from "@/features/keys/keys";
 import type { Loaded } from "@/lib/useLoaded";
-import { Repositories, ScriptKeys } from "./Connections";
+import { Repositories } from "./Connections";
 import { ArchiveSection, DeleteSection } from "./DangerSections";
 import { NameAndType } from "./NameAndType";
 import type { ProjectSettings, SettingsDetails } from "./settings";
@@ -12,7 +14,7 @@ export type ProjectSettingsActions = {
   onSave: (details: SettingsDetails) => void;
   onConnect: () => void;
   onDisconnect: (id: string) => void;
-  onMakeKey: () => void;
+  onMakeKey: (request: KeyRequest) => void;
   onRevokeKey: (id: string) => void;
   onArchive: () => void;
   onUnarchive: () => void;
@@ -22,7 +24,7 @@ export type ProjectSettingsActions = {
 type ProjectSettingsViewProps = ProjectSettingsActions & {
   data: Loaded<ProjectSettings>;
   /** A key that was just made. It is shown once. */
-  newKey?: string;
+  newKey?: NewKey;
 };
 
 /** Name, type, repositories, keys for scripts, archive and delete of one project. */
@@ -42,7 +44,13 @@ export function ProjectSettingsView({ data, newKey, ...actions }: ProjectSetting
           >
             <NameAndType settings={settings} onSave={actions.onSave} />
             <Repositories repositories={settings.repositories} {...actions} />
-            <ScriptKeys keys={settings.keys} newKey={newKey} {...actions} />
+            <KeySection
+              title="Run tracking"
+              keys={settings.keys}
+              serverAddress={settings.server_address}
+              newKey={newKey}
+              {...actions}
+            />
           </Split>
         )}
       </LoadedView>

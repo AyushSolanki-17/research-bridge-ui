@@ -226,3 +226,52 @@
 .ring {
   border: 2px dashed var(--org);
 }
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--line);
+  background: var(--soft);
+}
+
+.unreachable {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) 0.875rem;
+  border: 1px solid var(--orgl);
+  border-radius: var(--radius-card);
+  background: var(--orgb);
+}
+
+.file {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.file input {
+  max-width: 100%;
+  font-weight: 400;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow-wrap: anywhere;
+}
+
+.columns legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-weight: 600;
+}

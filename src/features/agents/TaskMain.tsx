@@ -7,6 +7,7 @@ import { Note } from "@/components/ui/Messages";
 import { Section } from "@/components/ui/Page";
 import { ReportedByAgent } from "@/components/ui/ReportedByAgent";
 import { Row, Rows } from "@/components/ui/Rows";
+import screen from "@/components/ui/screen.module.css";
 import { formatMoment } from "@/lib/dates";
 import styles from "./agents.module.css";
 import type { Progress, Seen } from "./task";
@@ -18,7 +19,16 @@ export function ToldList({ progress }: { progress: Progress[] }) {
       {progress.length > 0 && (
         <Rows>
           {progress.map((item) => (
-            <Row key={item.id} title={item.text} detail={formatMoment(item.at)} />
+            <Row
+              key={item.id}
+              title={
+                <span className={screen.track}>
+                  <Icon name="message" size={14} />
+                  {item.text}
+                </span>
+              }
+              detail={formatMoment(item.at)}
+            />
           ))}
         </Rows>
       )}
@@ -35,7 +45,12 @@ export function SeenList({ seen }: { seen: Seen[] }) {
           {seen.map((item) => (
             <Row
               key={item.id}
-              title={<Link href={item.href}>{item.title}</Link>}
+              title={
+                <span className={screen.track}>
+                  <Icon name={item.source === "From GitHub" ? "commit" : "listChecks"} size={14} />
+                  <Link href={item.href}>{item.title}</Link>
+                </span>
+              }
               detail={item.detail}
               end={<span className={styles.small}>{item.source}</span>}
             />

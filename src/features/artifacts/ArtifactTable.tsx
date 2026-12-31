@@ -2,8 +2,10 @@ import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { type Column, DataTable } from "@/components/ui/DataTable";
 import { FilterMenu } from "@/components/ui/FilterMenu";
+import { Icon } from "@/components/ui/Icon";
 import { MadeBy } from "@/components/ui/MadeBy";
 import { Note } from "@/components/ui/Messages";
+import screen from "@/components/ui/screen.module.css";
 import { Tag } from "@/components/ui/Tag";
 import {
   type Artifact,
@@ -56,6 +58,8 @@ function Filters({ list, filters, onFilter }: ArtifactTableProps) {
   );
 }
 
+const PLACE_ICONS = { here: "archive", github: "branch", link: "link" } as const;
+
 function columns(places: ArtifactPlaces): Column<Artifact>[] {
   return [
     {
@@ -71,7 +75,10 @@ function columns(places: ArtifactPlaces): Column<Artifact>[] {
       heading: "Lives in",
       cell: (item) => (
         <span className={styles.stacked}>
-          <span>{PLACE_NAMES[item.lives_in]}</span>
+          <span className={screen.track}>
+            <Icon name={PLACE_ICONS[item.lives_in]} size={14} />
+            {PLACE_NAMES[item.lives_in]}
+          </span>
           <small>{item.address ?? "Kept here, with versions"}</small>
         </span>
       ),

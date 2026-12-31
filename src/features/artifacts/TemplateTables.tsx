@@ -3,6 +3,7 @@ import { type Column, DataTable } from "@/components/ui/DataTable";
 import { Icon } from "@/components/ui/Icon";
 import { Note } from "@/components/ui/Messages";
 import { Section } from "@/components/ui/Page";
+import screen from "@/components/ui/screen.module.css";
 import styles from "./artifacts.module.css";
 import type { Guideline, Template } from "./templates";
 
@@ -108,7 +109,10 @@ export function GuidelineList({ guidelines, onEdit, onNew }: GuidelineListProps)
       </Button>
       <div className={styles.note}>
         <div>
-          <b>Keep guidelines short</b>
+          <b className={screen.track}>
+            <Icon name="bulb" size={14} />
+            Keep guidelines short
+          </b>
           <span>
             Write only what an agent cannot find in the code. Long lists cost more and do not give
             better work.

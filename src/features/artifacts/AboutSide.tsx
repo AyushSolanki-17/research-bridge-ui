@@ -1,6 +1,8 @@
 import { SelectField } from "@/components/ui/Form";
+import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Page";
 import { Row, Rows } from "@/components/ui/Rows";
+import screen from "@/components/ui/screen.module.css";
 import type { AddData } from "./add";
 import { KIND_NAMES, type Kind } from "./artifacts";
 import type { Draft } from "./draft";
@@ -51,8 +53,24 @@ export function AboutSide({ data, draft, onChange }: AboutSideProps) {
       </Section>
       <Section title="We check first">
         <Rows>
-          <Row title="Passwords and keys" detail="We stop if we find one" />
-          <Row title="The required parts" detail="From its template" />
+          <Row
+            title={
+              <span className={screen.track}>
+                <Icon name="key" size={14} />
+                Passwords and keys
+              </span>
+            }
+            detail="We stop if we find one"
+          />
+          <Row
+            title={
+              <span className={screen.track}>
+                <Icon name="listChecks" size={14} />
+                The required parts
+              </span>
+            }
+            detail="From its template"
+          />
         </Rows>
       </Section>
     </>

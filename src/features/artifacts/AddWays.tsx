@@ -1,9 +1,11 @@
 import { Button } from "@/components/ui/Button";
 import { CopyBox } from "@/components/ui/CopyBox";
 import { Choice, FieldRow, SelectField, TextField } from "@/components/ui/Form";
+import { Icon } from "@/components/ui/Icon";
 import { Note } from "@/components/ui/Messages";
 import { Section } from "@/components/ui/Page";
 import { Row, Rows } from "@/components/ui/Rows";
+import screen from "@/components/ui/screen.module.css";
 import type { AddData } from "./add";
 import styles from "./artifacts.module.css";
 import type { Draft } from "./draft";
@@ -95,6 +97,7 @@ export function UploadWay({ draft, onChange }: WayProps) {
     <Section title="Upload a file" isTitleHidden>
       <p>Markdown, web page, PDF, image or diagram. Up to 20 MB.</p>
       <label className={styles.upload}>
+        <Icon name="uploadTray" size={15} />
         Choose a file
         <input
           type="file"
@@ -119,7 +122,10 @@ export function LinkWay({ draft, onChange }: WayProps) {
       />
       <div className={styles.note}>
         <div>
-          <b>We cannot read most of these pages</b>
+          <b className={screen.track}>
+            <Icon name="link" size={14} />
+            We cannot read most of these pages
+          </b>
           <span>
             Claude has no open way for other apps to read an artifact. To keep its content here, ask
             the agent that made it to send it, or upload the file.

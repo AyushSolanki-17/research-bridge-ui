@@ -112,3 +112,14 @@
   padding: 0;
   border: 0;
 }
+
+.track > svg {
+  flex: none;
+}
+
+/* A marked title keeps the colour of a title, not of a note beside it. */
+b.track,
+li div > div > .track:has(a) {
+  color: var(--ink);
+  font-size: inherit;
+}

@@ -2,6 +2,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { LoadedView } from "@/components/ui/LoadedView";
 import { PageHeader } from "@/components/ui/Page";
+import screen from "@/components/ui/screen.module.css";
 import type { Loaded } from "@/lib/useLoaded";
 import { ArtifactTable } from "./ArtifactTable";
 import {
@@ -95,7 +96,10 @@ function Folders({ list, filters, onFilter }: FoldersProps) {
               aria-pressed={filters.kind === folder.kind}
               onClick={() => onFilter({ ...filters, kind: folder.kind })}
             >
-              <span>{folder.name}</span>
+              <span className={screen.track}>
+                <Icon name="folder" size={14} />
+                {folder.name}
+              </span>
               <span>{folder.count}</span>
             </button>
           </li>

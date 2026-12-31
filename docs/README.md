@@ -25,6 +25,7 @@ Start here to find how anything works.
 | [Shared parts and preview pages](features/shared-parts.md) | Working |
 | [First start and project kinds](features/first-start.md) | Screens only, not connected |
 | [Project settings and preferences](features/settings.md) | Screens only, not connected |
+| [Runs](features/runs.md) | Screens only, not connected |
 
 ## Feature file template
 

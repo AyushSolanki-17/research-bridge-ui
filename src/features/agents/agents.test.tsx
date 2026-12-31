@@ -54,7 +54,7 @@ describe("agent queue", () => {
   it("narrows the tasks to one state", async () => {
     const person = userEvent.setup();
     renderQueue();
-    await person.click(screen.getByRole("button", { name: "State" }));
+    await person.click(screen.getByRole("button", { name: "Filter by state" }));
     await person.click(screen.getByRole("menuitem", { name: "Queued" }));
     expect(screen.getByText("2 of 9 tasks")).toBeTruthy();
   });

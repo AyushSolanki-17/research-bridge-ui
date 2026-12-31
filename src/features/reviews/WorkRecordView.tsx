@@ -76,25 +76,25 @@ function Attempts({ attempts, places }: { attempts: Attempt[]; places: ReviewPla
     <>
       <div className={styles.filters}>
         <FilterMenu
-          label="Agent"
-          value={filters.agent}
-          options={optionsOf(
+          name="Agent"
+          chosen={filters.agent || undefined}
+          choices={optionsOf(
             attempts.map((item) => item.agent),
             (value) => value,
           )}
-          onChoose={(agent) => choose({ agent })}
+          onChoose={(agent) => choose({ agent: agent ?? "" })}
         />
         <FilterMenu
-          label="Result"
-          value={filters.result}
-          options={Object.entries(ATTEMPT_WORDS).map(([value, [label]]) => ({ value, label }))}
-          onChoose={(result) => choose({ result })}
+          name="Result"
+          chosen={filters.result || undefined}
+          choices={Object.entries(ATTEMPT_WORDS).map(([value, [label]]) => ({ value, label }))}
+          onChoose={(result) => choose({ result: result ?? "" })}
         />
         <FilterMenu
-          label="Date"
-          value={filters.date}
-          options={optionsOf(attempts.map(dayOf), formatDay)}
-          onChoose={(date) => choose({ date })}
+          name="Date"
+          chosen={filters.date || undefined}
+          choices={optionsOf(attempts.map(dayOf), formatDay)}
+          onChoose={(date) => choose({ date: date ?? "" })}
         />
         <span className={styles.total}>
           {attempts.length === 1 ? "1 try" : `${attempts.length} tries`}

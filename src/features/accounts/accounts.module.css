@@ -1,0 +1,172 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-6) var(--space-5);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.mark {
+  display: grid;
+  place-content: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: var(--radius-card);
+  background: var(--btn);
+  color: var(--btnt);
+  font-size: var(--text-tiny);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: min(26rem, 100%);
+  min-width: 0;
+  padding: var(--space-5) 1.125rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card);
+}
+
+.card h1 {
+  font-size: 1.625rem;
+}
+
+.card h1:focus {
+  outline: none;
+}
+
+/* Messages inside the card need no space of their own. */
+.card [role="alert"] {
+  margin: 0;
+}
+
+.full {
+  width: 100%;
+}
+
+.muted,
+.below {
+  color: var(--mut);
+  font-size: var(--text-small);
+}
+
+.below {
+  display: block;
+  font-weight: 400;
+}
+
+/* Names and addresses wrap instead of pushing the page sideways. */
+.wrap {
+  overflow-wrap: anywhere;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.invitation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.role {
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--ctl);
+  border-radius: var(--radius-control);
+  background: var(--card);
+}
+
+.foot {
+  padding: var(--space-3) var(--space-6);
+  color: var(--mut);
+  font-size: var(--text-small);
+}
+
+.narrow {
+  max-width: 26rem;
+}
+
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--orgl);
+  background: var(--orgb);
+}
+
+.page .link {
+  width: fit-content;
+  padding: 0;
+  color: var(--blue);
+  text-decoration: underline;
+}
+
+.inviter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--soft);
+  font-weight: 600;
+}
+
+.message {
+  margin: 0;
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.down {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--orgl);
+  border-radius: var(--radius-card);
+  background: var(--orgb);
+}
+
+.note button {
+  align-self: flex-start;
+  margin-top: var(--space-3);
+}
+
+/* Wide enough for an address. The table scrolls in its own box when it must. */
+.personCell {
+  display: block;
+  min-width: 11rem;
+  overflow-wrap: anywhere;
+}

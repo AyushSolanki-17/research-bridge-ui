@@ -75,26 +75,26 @@ function Listing({ records, filters, places, onFilter }: ListingProps) {
     <>
       <div className={screen.filters}>
         <FilterMenu
-          label="State"
-          value={filters.state}
-          options={[
+          name="State"
+          chosen={filters.state || undefined}
+          choices={[
             { value: "proposed", label: "Proposed" },
             { value: "accepted", label: "Accepted" },
             { value: "replaced", label: "Replaced" },
           ]}
-          onChoose={(state) => onFilter({ ...filters, state })}
+          onChoose={(state) => onFilter({ ...filters, state: state ?? "" })}
         />
         <FilterMenu
-          label="Made by"
-          value={filters.made_by}
-          options={choices(records.map(makerName))}
-          onChoose={(made_by) => onFilter({ ...filters, made_by })}
+          name="Made by"
+          chosen={filters.made_by || undefined}
+          choices={choices(records.map(makerName))}
+          onChoose={(made_by) => onFilter({ ...filters, made_by: made_by ?? "" })}
         />
         <FilterMenu
-          label="Repository"
-          value={filters.repository}
-          options={choices(records.map((record) => record.repository))}
-          onChoose={(repository) => onFilter({ ...filters, repository })}
+          name="Repository"
+          chosen={filters.repository || undefined}
+          choices={choices(records.map((record) => record.repository))}
+          onChoose={(repository) => onFilter({ ...filters, repository: repository ?? "" })}
         />
         <span className={`${screen.small} ${screen.end}`}>{shown.length} records</span>
       </div>

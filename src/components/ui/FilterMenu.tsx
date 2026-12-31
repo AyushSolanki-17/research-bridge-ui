@@ -1,27 +1,24 @@
 import { Menu } from "./Menu";
 
-export type FilterOption = { value: string; label: string };
-
 type FilterMenuProps = {
   /** What is filtered, such as "State". */
-  label: string;
-  /** The chosen value, or "" for all. */
-  value: string;
-  options: FilterOption[];
-  onChoose: (value: string) => void;
+  name: string;
+  choices: { value: string; label: string }[];
+  chosen: string | undefined;
+  onChoose: (value: string | undefined) => void;
 };
 
-/** A small button that narrows a list to one value of one kind. */
-export function FilterMenu({ label, value, options, onChoose }: FilterMenuProps) {
-  const chosen = options.find((option) => option.value === value);
-  const all = [{ value: "", label: `All: ${label.toLowerCase()}` }, ...options];
+/** A button that narrows a list to one value, and shows which one. */
+export function FilterMenu({ name, choices, chosen, onChoose }: FilterMenuProps) {
+  const current = choices.find((choice) => choice.value === chosen);
   return (
     <Menu
-      label={chosen ? `${label}: ${chosen.label}` : label}
-      items={all.map((option) => ({
-        label: option.label,
-        onChoose: () => onChoose(option.value),
-      }))}
+      label={current ? `${name}: ${current.label}` : name}
+      name={`Filter by ${name.toLowerCase()}${current ? `, now ${current.label}` : ""}`}
+      items={[
+        { label: "All", onChoose: () => onChoose(undefined) },
+        ...choices.map(({ value, label }) => ({ label, onChoose: () => onChoose(value) })),
+      ]}
     />
   );
 }

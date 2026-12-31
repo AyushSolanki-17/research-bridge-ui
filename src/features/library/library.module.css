@@ -1,0 +1,49 @@
+.paper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 15rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.quiet {
+  color: var(--mut);
+  font-size: var(--text-small);
+  font-weight: 400;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.filters span {
+  margin-left: auto;
+}
+
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.note p {
+  white-space: pre-wrap;
+}
+
+.marks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--mut);
+  font-size: var(--text-small);
+}

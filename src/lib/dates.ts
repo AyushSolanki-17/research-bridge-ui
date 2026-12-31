@@ -12,3 +12,8 @@ export function formatMoment(moment: string): string {
 function formatDate(date: Date): string {
   return date.toLocaleDateString(undefined, { dateStyle: "medium" });
 }
+
+/** Shows only the day of a moment, where the time adds nothing. */
+export function formatDayOf(moment: string): string {
+  return formatDate(new Date(moment));
+}

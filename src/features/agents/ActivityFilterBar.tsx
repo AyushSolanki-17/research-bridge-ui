@@ -30,10 +30,10 @@ export function ActivityFilterBar({ log, filters, onFilter }: ActivityFilterBarP
       {menus.map((menu) => (
         <FilterMenu
           key={menu.key}
-          label={menu.label}
-          value={filters[menu.key]}
-          options={menu.options}
-          onChoose={(value) => onFilter({ ...filters, [menu.key]: value })}
+          name={menu.label}
+          chosen={filters[menu.key] || undefined}
+          choices={[...menu.options]}
+          onChoose={(value) => onFilter({ ...filters, [menu.key]: value ?? "" })}
         />
       ))}
       <span className={styles.total}>{log.calls_today} calls today</span>

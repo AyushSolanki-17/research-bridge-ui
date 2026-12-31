@@ -140,22 +140,22 @@ function TaskFilters({ tasks, shown, filters, onChoose }: TaskFiltersProps) {
   return (
     <div className={styles.filters}>
       <FilterMenu
-        label="State"
-        value={filters.state}
-        options={STATE_OPTIONS}
-        onChoose={(state) => onChoose({ state })}
+        name="State"
+        chosen={filters.state || undefined}
+        choices={STATE_OPTIONS}
+        onChoose={(state) => onChoose({ state: state ?? "" })}
       />
       <FilterMenu
-        label="Agent"
-        value={filters.agent}
-        options={optionsOf(tasks.map((task) => task.agent))}
-        onChoose={(agent) => onChoose({ agent })}
+        name="Agent"
+        chosen={filters.agent || undefined}
+        choices={optionsOf(tasks.map((task) => task.agent))}
+        onChoose={(agent) => onChoose({ agent: agent ?? "" })}
       />
       <FilterMenu
-        label="Project"
-        value={filters.project}
-        options={optionsOf(tasks.map((task) => task.ticket.project))}
-        onChoose={(project) => onChoose({ project })}
+        name="Project"
+        chosen={filters.project || undefined}
+        choices={optionsOf(tasks.map((task) => task.ticket.project))}
+        onChoose={(project) => onChoose({ project: project ?? "" })}
       />
       <span className={styles.total}>{`${shown} of ${tasks.length} tasks`}</span>
     </div>

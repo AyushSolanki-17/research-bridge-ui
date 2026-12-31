@@ -36,22 +36,22 @@ function Filters({ list, filters, onFilter }: ArtifactTableProps) {
   return (
     <div className={styles.filters}>
       <FilterMenu
-        label="Kind"
-        value={filters.kind}
-        options={KIND_OPTIONS}
-        onChoose={(kind) => onFilter({ ...filters, kind })}
+        name="Kind"
+        chosen={filters.kind || undefined}
+        choices={KIND_OPTIONS}
+        onChoose={(kind) => onFilter({ ...filters, kind: kind ?? "" })}
       />
       <FilterMenu
-        label="Lives in"
-        value={filters.lives_in}
-        options={options(PLACE_NAMES)}
-        onChoose={(lives_in) => onFilter({ ...filters, lives_in })}
+        name="Lives in"
+        chosen={filters.lives_in || undefined}
+        choices={options(PLACE_NAMES)}
+        onChoose={(lives_in) => onFilter({ ...filters, lives_in: lives_in ?? "" })}
       />
       <FilterMenu
-        label="Made by"
-        value={filters.made_by}
-        options={list.makers.map((name) => ({ value: name, label: name }))}
-        onChoose={(made_by) => onFilter({ ...filters, made_by })}
+        name="Made by"
+        chosen={filters.made_by || undefined}
+        choices={list.makers.map((name) => ({ value: name, label: name }))}
+        onChoose={(made_by) => onFilter({ ...filters, made_by: made_by ?? "" })}
       />
       <span className={styles.total}>{list.total} artifacts</span>
     </div>

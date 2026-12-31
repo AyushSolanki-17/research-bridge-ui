@@ -26,6 +26,7 @@ Start here to find how anything works.
 | [First start and project kinds](features/first-start.md) | Screens only, not connected |
 | [Project settings and preferences](features/settings.md) | Screens only, not connected |
 | [Questions, hypotheses and decisions](features/research.md) | Screens only, not connected |
+| [Experiments](features/experiments.md) | Screens only, not connected |
 
 ## Feature file template
 

@@ -1,0 +1,40 @@
+.box {
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+}
+
+.table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.table th,
+.table td {
+  padding: 0.4375rem var(--space-4);
+  border-bottom: 1px solid var(--line2);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table tr > :first-child {
+  padding-left: var(--space-6);
+}
+
+.table th {
+  background: var(--soft);
+  border-bottom-color: var(--line);
+  color: var(--mut);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.table tbody tr:hover {
+  background: var(--soft);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}

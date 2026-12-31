@@ -7,11 +7,19 @@ Start here to find how anything works.
 | [architecture.md](architecture.md) | How the parts fit together |
 | [plan.md](plan.md) | What is done and what comes next |
 | [debugging.md](debugging.md) | How to find out what went wrong |
+| [decisions/](decisions/0001-next-js.md) | Choices that are hard to undo |
 
 ## Features
 
 | Feature | Status |
 |---|---|
+| [App shell and screens](features/app-shell.md) | Working |
+| [Server connection](features/server-connection.md) | Working |
+| [Home](features/home.md) | Working |
+| [Projects](features/projects.md) | Working |
+| [Ticket board and tickets](features/tickets.md) | Working |
+| [Sprints](features/sprints.md) | Working |
+| [Appearance](features/appearance.md) | Working |
 | [Search page](features/search-page.md) | Working |
 | [Paper page](features/paper-page.md) | Working |
 

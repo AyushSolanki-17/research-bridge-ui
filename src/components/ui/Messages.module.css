@@ -1,0 +1,31 @@
+.error,
+.warning {
+  margin: var(--space-4) var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--redl);
+  border-radius: var(--radius-card);
+  background: var(--redb);
+}
+
+.warning {
+  border-color: var(--orgl);
+  background: var(--orgb);
+}
+
+.quiet {
+  padding: var(--space-3) var(--space-6);
+  color: var(--mut);
+}
+
+/* Inside a section or dialog, which already has space around it. */
+section > .quiet,
+form .quiet,
+dialog .quiet {
+  padding: 0;
+}
+
+section > .error,
+section > .warning,
+dialog .error {
+  margin: 0;
+}

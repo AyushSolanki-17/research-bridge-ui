@@ -1,24 +1,27 @@
 # Architecture
 
-A single-page React app. It has no server of its own.
+A Next.js app (App Router). It holds no data: it shows what the Python server returns.
 
 ```text
-main.tsx (header and routes) --> SearchPage.tsx or PaperPage.tsx --> api.ts --> /api
+src/app/<address>/page.tsx --> features/<area> view --> hook --> api.ts --> lib/request.ts
+  --> src/app/api/[...path]/route.ts --> Research Bridge AI on port 8000
 ```
 
-| File | Job |
+| Folder | Job |
 |---|---|
-| `src/main.tsx` | Search box and page addresses |
-| `src/SearchPage.tsx` | Search results, at `/?q=…` |
-| `src/PaperPage.tsx` | One paper, at `/papers/:id` |
-| `src/LinkedPapers.tsx` | Its two lists: papers it cites, and papers that cite it |
-| `src/PaperList.tsx` | The list of papers used by both pages |
-| `src/api.ts` | API types and the `useApi` hook |
-| `src/style.css` | All styles |
+| `src/app` | Addresses, the root layout and the pass-through to the API. No screen logic |
+| `src/features` | One folder per area, with its views, types, API calls and tests |
+| `src/components/ui` | Reusable parts: buttons, tags, page header, rows, table, form fields, dialog, messages |
+| `src/components/shell` | The rail and panel around every screen |
+| `src/lib` | Requests, loading, changes, dates and the request check |
+| `src/styles` | Colour sets and base styles |
+| `src/testing` | A fake server and a stand-in for the Next.js router |
 
 ## Choices
 
-- **Page addresses hold the state**, so results can be shared and the Back button works.
-- **`useApi` cancels old requests** and never shows one page's answer on another.
-- **No state or component library.** Add one when plain React becomes hard to follow.
+- **Views run in the browser.** The pages load their data there, as the person sees it.
+- **CSS Modules and CSS variables.** Each part's styles sit beside it. There is no style or component library.
+- **A route, not a rewrite, reaches the API**, so that the check in `lib/gate.ts` sees the real host and origin. See [server connection](features/server-connection.md).
+- **The filter and search are in the address**, so they can be kept and shared.
+- **Share a component only after two places need it.**
 - **Types are written by hand** while the API is small.

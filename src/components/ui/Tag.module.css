@@ -1,0 +1,44 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: fit-content;
+  max-width: 100%;
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--ink2);
+}
+
+.plain {
+  color: var(--ink2);
+}
+
+.blue {
+  color: var(--bluet);
+}
+
+.green {
+  color: var(--greent);
+}
+
+.orange {
+  color: var(--orgt);
+}
+
+.red {
+  color: var(--redt);
+}
+
+.waiting,
+.solid {
+  padding: 0 0.4375rem;
+  border-radius: 0.25rem;
+  background: var(--mark);
+  color: var(--markt);
+  font-weight: 600;
+}
+
+.solid {
+  background: var(--btn);
+  color: var(--btnt);
+}

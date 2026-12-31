@@ -8,7 +8,7 @@ help: ## List the commands
 setup: ## Install everything and turn on the commit message check
 	npm ci
 
-dev: ## Start the app on port 5173
+dev: ## Start the app on port 3000
 	npm run dev
 
 check: ## Run every check: style, complexity, types, build and tests

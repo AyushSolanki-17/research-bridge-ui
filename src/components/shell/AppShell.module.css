@@ -1,0 +1,150 @@
+.app {
+  display: grid;
+  grid-template-columns: 4rem 12.5rem minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+.rail {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  height: 100dvh;
+  padding: var(--space-3) var(--space-1);
+  border-right: 1px solid var(--line);
+}
+
+.logo {
+  display: grid;
+  place-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: var(--space-3);
+  border-radius: 0.4375rem;
+  background: var(--btn);
+  color: var(--btnt);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.railLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+  width: 3.5rem;
+  padding: var(--space-2) 0;
+  border-radius: var(--space-2);
+  color: var(--ink2);
+  font-size: 0.65625rem;
+  text-decoration: none;
+}
+
+.railLink:hover,
+.railLink[aria-current="true"] {
+  background: var(--act);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.panel {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  height: 100dvh;
+  overflow-y: auto;
+  padding: var(--space-3) var(--space-3) var(--space-5);
+  border-right: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.panelTitle {
+  padding: var(--space-1) var(--space-3) var(--space-2);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.group {
+  padding: var(--space-4) var(--space-3) var(--space-1);
+  color: var(--mut);
+  font-size: var(--text-tiny);
+  font-weight: 500;
+}
+
+.link {
+  flex: none;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--ink2);
+  text-decoration: none;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.link:hover,
+.link[aria-current="page"] {
+  background: var(--act);
+  color: var(--ink);
+}
+
+.link[aria-current="page"] {
+  font-weight: 600;
+}
+
+.work {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+@media (max-width: 56rem) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    padding-bottom: 3.75rem;
+  }
+
+  .rail {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    z-index: 5;
+    flex-direction: row;
+    justify-content: space-around;
+    width: 100%;
+    height: 3.75rem;
+    padding: var(--space-1);
+  }
+
+  .logo {
+    display: none;
+  }
+
+  .panel {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    height: auto;
+    overflow-x: auto;
+    padding: var(--space-2) var(--space-4);
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+
+  .panelTitle,
+  .group {
+    display: none;
+  }
+
+  .link {
+    min-height: var(--control-height);
+    display: flex;
+    align-items: center;
+  }
+}

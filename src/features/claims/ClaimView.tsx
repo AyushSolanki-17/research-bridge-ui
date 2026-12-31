@@ -81,7 +81,7 @@ function ReadyClaim({ page, crumbs = [], ...actions }: ReadyProps) {
         crumbs={crumbs}
         meta={
           <>
-            <Tag tone="solid" icon="flag">
+            <Tag tone="solid" icon="scale">
               Claim
             </Tag>
             {claim.flags.map((flag) => (

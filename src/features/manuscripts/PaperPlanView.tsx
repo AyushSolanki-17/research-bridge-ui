@@ -56,7 +56,7 @@ function ReadyPlan({ plan, crumbs }: { plan: PaperPlan; crumbs: Crumb[] }) {
         }
       />
       <p className={styles.counts}>
-        {countsOf(manuscript).map(({ count, words }) => (
+        {[...countsOf(manuscript), toReadAgain(plan)].map(({ count, words }) => (
           <span key={words}>
             <b>{count}</b> {words}
           </span>
@@ -71,6 +71,11 @@ function ReadyPlan({ plan, crumbs }: { plan: PaperPlan; crumbs: Crumb[] }) {
       </Split>
     </>
   );
+}
+
+function toReadAgain({ details }: PaperPlan) {
+  const count = Object.values(details).filter((detail) => detail.isChanged).length;
+  return { count, words: count === 1 ? "section to read again" : "sections to read again" };
 }
 
 function Sides({ plan }: { plan: PaperPlan }) {

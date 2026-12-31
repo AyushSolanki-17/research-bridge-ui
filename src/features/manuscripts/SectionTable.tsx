@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { DataTable } from "@/components/ui/DataTable";
+import { Icon } from "@/components/ui/Icon";
 import { StateTag } from "@/components/ui/StateTag";
 import { formatDay } from "@/lib/dates";
 import type { Section } from "./manuscripts";
@@ -26,7 +27,12 @@ function Name({ section, detail }: { section: Section; detail: SectionDetail }) 
     <span className={styles.name}>
       {href ? <Link href={href}>{title}</Link> : <span>{title}</span>}
       {note && <span className={styles.note}>{note}</span>}
-      {isChanged && <span className={styles.again}>Read again: a claim changed</span>}
+      {isChanged && (
+        <span className={styles.again}>
+          <Icon name="refresh" />
+          Read again: a claim changed
+        </span>
+      )}
       {question ? (
         <span className={styles.note}>
           Question: <Link href={question.href}>{question.text}</Link>
@@ -57,7 +63,14 @@ export function SectionTable({ sections, details }: TableProps) {
           heading: "Section",
           cell: (section) => <Name section={section} detail={detailOf(section)} />,
         },
-        { heading: "State", cell: (section) => <StateTag kind="section" state={section.state} /> },
+        {
+          heading: "State",
+          cell: (section) => (
+            <span className={styles.whole}>
+              <StateTag kind="section" state={section.state} />
+            </span>
+          ),
+        },
         { heading: "Who", cell: (section) => detailOf(section).who ?? "Not set" },
         {
           heading: "Claims",
@@ -67,7 +80,7 @@ export function SectionTable({ sections, details }: TableProps) {
           heading: "Due",
           cell: (section) => {
             const due = detailOf(section).due;
-            return due ? formatDay(due) : "Not set";
+            return <span className={styles.whole}>{due ? formatDay(due) : "Not set"}</span>;
           },
         },
       ]}

@@ -12,7 +12,8 @@ type ValuesProps = { proofs: Proof[]; targets: Targets; showsOld: boolean };
 function Values({ proofs, targets, showsOld }: ValuesProps) {
   const first = proofs[0];
   return (
-    <div className={styles.values}>
+    // biome-ignore lint/a11y/noNoninteractiveTabindex: a table that scrolls needs keyboard access.
+    <section className={styles.values} aria-label="Values behind the claim" tabIndex={0}>
       <table>
         <thead>
           <tr>
@@ -33,7 +34,7 @@ function Values({ proofs, targets, showsOld }: ValuesProps) {
           ))}
         </tbody>
       </table>
-    </div>
+    </section>
   );
 }
 

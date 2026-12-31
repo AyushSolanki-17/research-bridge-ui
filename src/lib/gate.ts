@@ -10,7 +10,8 @@ const READING_METHODS = new Set(["GET", "HEAD"]);
 export function whyRefused(method: string, host: string, origin: string | null): string {
   // Another website can point its own name at this computer. Its name is then in Host.
   if (!OWN_NAMES.has(host.replace(/:\d+$/, ""))) {
-    return "Open Research Bridge at http://localhost:3000 or http://127.0.0.1:3000.";
+    const port = host.match(/:(\d+)$/)?.[1] ?? "3000";
+    return `Open Research Bridge at http://localhost:${port} or http://127.0.0.1:${port}.`;
   }
   if (READING_METHODS.has(method) || origin === null) return "";
   if (origin !== `http://${host}`) {

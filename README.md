@@ -51,4 +51,4 @@ Paper data comes from [OpenAlex](https://openalex.org). A citation means one pap
 
 ## License
 
-[PolyForm Shield 1.0.0](LICENSE). You may use, change and self-host it, including at work, but not to provide a product that competes with it. The source is available, but this is not an open-source licence. Versions published earlier under Apache-2.0 stay under Apache-2.0.
+[PolyForm Shield 1.0.0](LICENSE). You may use, change and self-host it, including at work, but not to provide a product that competes with it. It is source available. Versions published earlier under Apache-2.0 stay under Apache-2.0.

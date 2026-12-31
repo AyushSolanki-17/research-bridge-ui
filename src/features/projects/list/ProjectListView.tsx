@@ -9,7 +9,7 @@ import { EmptyState } from "@/components/feedback/EmptyState";
 import { LoadedView } from "@/components/feedback/LoadedView";
 import { PageHeader, Section } from "@/components/layout/Page";
 import { Tabs } from "@/components/layout/Tabs";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { formatDay } from "@/core/dates";
 import {
   KIND_NAMES,

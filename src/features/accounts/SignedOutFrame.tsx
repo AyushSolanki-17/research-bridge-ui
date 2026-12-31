@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect, useRef } from "react";
 import { LoadedView } from "@/components/feedback/LoadedView";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import styles from "./accounts.module.css";
 
 type SignedOutFrameProps<Value> = {

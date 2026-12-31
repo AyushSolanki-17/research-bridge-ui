@@ -5,13 +5,14 @@ import { Button, ButtonLink } from "@/components/actions/Button";
 import { Row, Rows } from "@/components/data/Rows";
 import { Tag } from "@/components/data/Tag";
 import { Dialog } from "@/components/feedback/Dialog";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
 import { LoadedView } from "@/components/feedback/LoadedView";
-import { ErrorMessage, Note } from "@/components/feedback/Messages";
+import { Note } from "@/components/feedback/Messages";
 import { Icon } from "@/components/icons/Icon";
 import { type Crumb, PageHeader, Section, Split } from "@/components/layout/Page";
 import { Chain, type Step } from "@/components/records/Chain";
 import { StateTag } from "@/components/records/StateTag";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { ClaimForm, type NewClaim } from "./ClaimForm";
 import { Attention, CurrentValues } from "./ClaimSections";
 import { ClaimUses } from "./ClaimUses";
@@ -111,7 +112,7 @@ function ReadyClaim({ page, crumbs = [], ...actions }: ReadyProps) {
           </>
         }
       />
-      {error && <ErrorMessage error={error} />}
+      {error && <ErrorPanel error={error} />}
       {page.agreement && claim.flags.length === 0 && (
         <div className={styles.agreed}>
           <strong>The claim and its proof agree again</strong>

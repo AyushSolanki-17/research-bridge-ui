@@ -11,7 +11,7 @@ import { Choice } from "@/components/forms/Form";
 import { Icon } from "@/components/icons/Icon";
 import { PageHeader, Section } from "@/components/layout/Page";
 import { Tabs } from "@/components/layout/Tabs";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { RunChart } from "./RunChart";
 import { RunState, SourceTag } from "./RunStatus";
 import { type CompareData, isNotRepeatable, type Run, shortHash, withUnit } from "./runs";

@@ -4,7 +4,8 @@ import { CopyBox } from "@/components/actions/CopyBox";
 import { Row, Rows } from "@/components/data/Rows";
 import { Tag } from "@/components/data/Tag";
 import { Dialog } from "@/components/feedback/Dialog";
-import { ErrorMessage, Note } from "@/components/feedback/Messages";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
+import { Note } from "@/components/feedback/Messages";
 import { Form, TextField } from "@/components/forms/Form";
 import { Icon } from "@/components/icons/Icon";
 import { Section } from "@/components/layout/Page";
@@ -60,7 +61,7 @@ export function KeySection(props: KeySectionProps) {
           </Rows>
         </div>
       )}
-      {error && <ErrorMessage error={error} />}
+      {error && <ErrorPanel error={error} />}
       {isMaking ? (
         <MakeKeyForm
           onMake={(request) => {

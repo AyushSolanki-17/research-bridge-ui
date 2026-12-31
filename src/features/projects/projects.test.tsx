@@ -1,5 +1,5 @@
-import { screen, within } from "@testing-library/react";
-import { expect, test, vi } from "vitest";
+import { screen, waitFor, within } from "@testing-library/react";
+import { expect, test } from "vitest";
 import { fakeServer, refusal } from "@/testing/fakeServer";
 import { renderApp } from "@/testing/renderApp";
 import type { Milestone, Project } from "./data/project";
@@ -92,7 +92,6 @@ test("a milestone is added, finished, changed and deleted", async () => {
     "PATCH /api/projects/p1/milestones/m1": { ...PAPER, milestones: [done] },
     "DELETE /api/projects/p1/milestones/m1": empty,
   });
-  vi.stubGlobal("confirm", () => true);
   const person = renderApp("/projects/p1");
 
   await person.type(await screen.findByLabelText("Milestone"), "First draft");
@@ -102,7 +101,10 @@ test("a milestone is added, finished, changed and deleted", async () => {
 
   await person.click(screen.getByRole("button", { name: "Edit First draft" }));
   await person.click(screen.getByRole("button", { name: "Save milestone" }));
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   await person.click(screen.getByRole("button", { name: "Delete First draft" }));
+  expect(changes).toHaveLength(3);
+  await person.click(screen.getByRole("button", { name: "Delete milestone" }));
   expect(await screen.findByText(/No milestones yet/)).toBeTruthy();
 
   expect(changes.map((change) => change.body)).toEqual([

@@ -1,5 +1,5 @@
-import { NewProjectView } from "@/features/projects/new/NewProjectView";
+import { NewProjectPage } from "@/features/projects/new/NewProjectPage";
 
 export default function Page() {
-  return <NewProjectView />;
+  return <NewProjectPage />;
 }

@@ -1,6 +1,6 @@
 import { type FormEvent, useState } from "react";
 import { Button } from "@/components/actions/Button";
-import { ErrorMessage } from "@/components/feedback/Messages";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
 import { Form, TextAreaField } from "./Form";
 import styles from "./ReasonBox.module.css";
 
@@ -43,7 +43,7 @@ export function ReasonBox({ confirm, onSave, onCancel, isSaving, error }: Reason
           Write the reason first.
         </p>
       )}
-      {error && <ErrorMessage error={error} />}
+      {error && <ErrorPanel error={error} />}
       <div className={styles.actions}>
         <Button type="submit" variant="primary" disabled={isSaving}>
           {isSaving ? "Saving…" : confirm}

@@ -11,7 +11,7 @@ import {
 } from "../data/ticket";
 import { TicketMarks } from "../TicketFacts";
 import styles from "../tickets.module.css";
-import { cardLinkId } from "./useBoard";
+import { cardLinkId } from "./useKeepFocus";
 
 type TicketCardProps = {
   ticket: Ticket;

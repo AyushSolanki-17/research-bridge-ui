@@ -7,7 +7,7 @@ import { LoadedView } from "@/components/feedback/LoadedView";
 import { Icon } from "@/components/icons/Icon";
 import { PageHeader, Split } from "@/components/layout/Page";
 import { Tabs } from "@/components/layout/Tabs";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { TemplateSide } from "./TemplateSide";
 import { GuidelineList, TemplateList } from "./TemplateTables";
 import type { TemplatesData } from "./templates";

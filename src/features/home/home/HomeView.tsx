@@ -1,19 +1,21 @@
-"use client";
-
-import { ErrorMessage, Loading } from "@/components/feedback/Messages";
+import { LoadedView } from "@/components/feedback/LoadedView";
 import { PageHeader, Section, Split } from "@/components/layout/Page";
-import { useLoaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { formatDay } from "@/core/dates";
-import { fetchHome } from "../data/api";
+import type { Home } from "../data/home";
 import { describeWaiting, greeting } from "../data/summary";
 import { HomeRows } from "./HomeRows";
 
-/** What needs the person today, across all projects. */
-export function HomeView() {
-  const { state } = useLoaded(fetchHome);
-  if (state.status === "loading") return <Loading>Loading today…</Loading>;
-  if (state.status === "failed") return <ErrorMessage error={state.error} />;
-  const home = state.value;
+/** View: what needs the person today, across all projects. */
+export function HomeView({ data }: { data: Loaded<Home> }) {
+  return (
+    <LoadedView data={data} label="Loading today…" errorTitle="We could not load your day">
+      {(home) => <Today home={home} />}
+    </LoadedView>
+  );
+}
+
+function Today({ home }: { home: Home }) {
   const now = new Date();
   const today = formatDay(now.toLocaleDateString("sv-SE"));
   const waiting = home.needs_decision;

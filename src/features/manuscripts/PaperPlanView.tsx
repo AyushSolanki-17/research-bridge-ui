@@ -10,7 +10,7 @@ import { Note } from "@/components/feedback/Messages";
 import { type Crumb, PageHeader, Section, Split } from "@/components/layout/Page";
 import { MadeBy } from "@/components/records/MadeBy";
 import { StateTag } from "@/components/records/StateTag";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { formatDay } from "@/core/dates";
 import {
   countsOf,

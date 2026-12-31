@@ -1,21 +1,5 @@
 import type { ReactNode } from "react";
-import { RequestError } from "@/core/api/request";
 import styles from "./Messages.module.css";
-
-/** Says what went wrong, with the ID that finds the request in the server's log. */
-export function ErrorMessage({ error }: { error: Error }) {
-  const requestId = error instanceof RequestError ? error.requestId : "";
-  return (
-    <div role="alert" className={styles.error}>
-      <p>{error.message}</p>
-      {requestId && (
-        <p>
-          Request ID: <code>{requestId}</code>
-        </p>
-      )}
-    </div>
-  );
-}
 
 export function Loading({ children }: { children: ReactNode }) {
   return (

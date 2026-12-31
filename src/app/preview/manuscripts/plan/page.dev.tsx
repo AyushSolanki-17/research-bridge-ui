@@ -2,7 +2,7 @@
 
 import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
 import { Variants } from "@/components/preview/Variants";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { type PaperPlan, PaperPlanView } from "@/features/manuscripts/PaperPlanView";
 import { EMPTY_PLAN, SAMPLE_CRUMBS, SAMPLE_PLAN } from "@/features/manuscripts/samples";
 

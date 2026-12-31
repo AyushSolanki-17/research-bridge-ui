@@ -1,6 +1,7 @@
 import { type FormEvent, useState } from "react";
 import { Button } from "@/components/actions/Button";
-import { ErrorMessage, Warning } from "@/components/feedback/Messages";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
+import { Warning } from "@/components/feedback/Messages";
 import { Form, TextField } from "@/components/forms/Form";
 
 type AddPaperFormProps = {
@@ -41,7 +42,7 @@ export function AddPaperForm({ onAdd, onDone }: AddPaperFormProps) {
         }}
       />
       {isMissing && <Warning>Write the DOI first.</Warning>}
-      {error && <ErrorMessage error={error} />}
+      {error && <ErrorPanel error={error} />}
       <Button type="submit" variant="primary" disabled={isSaving}>
         {isSaving ? "Looking it up…" : "Add to library"}
       </Button>

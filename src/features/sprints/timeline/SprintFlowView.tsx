@@ -9,7 +9,7 @@ import { Icon } from "@/components/icons/Icon";
 import { PageHeader, Section } from "@/components/layout/Page";
 import { type PathStep, StepPath } from "@/components/layout/StepPath";
 import { StateTag } from "@/components/records/StateTag";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import type { PlanSprint } from "../data/plan";
 import { stageName } from "../data/stages";
 import styles from "../plan.module.css";

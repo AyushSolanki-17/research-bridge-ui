@@ -5,12 +5,13 @@ import { Menu } from "@/components/actions/Menu";
 import { type Column, DataTable } from "@/components/data/DataTable";
 import { Dialog } from "@/components/feedback/Dialog";
 import { EmptyState } from "@/components/feedback/EmptyState";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
 import { LoadedView } from "@/components/feedback/LoadedView";
-import { ErrorMessage, Note } from "@/components/feedback/Messages";
+import { Note } from "@/components/feedback/Messages";
 import { Choice, ChoiceGroup, Form, TextAreaField, TextField } from "@/components/forms/Form";
 import { Icon } from "@/components/icons/Icon";
 import { PageHeader, Section, Split } from "@/components/layout/Page";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { formatDayOf, formatMoment } from "@/core/dates";
 import {
   type Invitation,
@@ -89,7 +90,7 @@ function People({ data, newInvitation, error, ...actions }: PeopleProps) {
   const isOwner = data.me.role === "owner";
   const list = (
     <>
-      {error && <ErrorMessage error={error} />}
+      {error && <ErrorPanel error={error} />}
       <DataTable
         label="People"
         items={linesOf(data)}

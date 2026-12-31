@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/actions/Button";
 import { LoadedView } from "@/components/feedback/LoadedView";
 import { PageHeader, Split } from "@/components/layout/Page";
 import { Tabs } from "@/components/layout/Tabs";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { type AgentPlaces, PERMISSIONS } from "./agents";
 import { ConnectSide } from "./ConnectSide";
 import { GrantStep, RunStep, TestStep } from "./ConnectSteps";

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { KeyFacts } from "@/components/data/Rows";
-import { ErrorMessage } from "@/components/feedback/Messages";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
 import { SelectField } from "@/components/forms/Form";
 import { Section } from "@/components/layout/Page";
 import { licenceOf, type Paper } from "./library";
@@ -53,7 +53,7 @@ export function PaperSides({ paper, questions, onLinkQuestion }: PaperSidesProps
           </option>
         ))}
       </SelectField>
-      {error && <ErrorMessage error={error} />}
+      {error && <ErrorPanel error={error} />}
     </Section>
   );
 }

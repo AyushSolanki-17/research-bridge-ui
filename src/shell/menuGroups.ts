@@ -1,6 +1,6 @@
 /** The groups of a project's menu. They are the same, in the same order, for every kind. */
 
-import type { Part } from "@/features/projects/data/project";
+import type { Part } from "@/features/projects";
 import type { Place } from "./menus";
 
 const GROUPS = ["Plan", "Research", "Engineering", "Project"] as const;

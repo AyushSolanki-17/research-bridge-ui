@@ -2,13 +2,14 @@
 
 import { type FormEvent, useId, useState } from "react";
 import { Button, ButtonLink } from "@/components/actions/Button";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
 import { LoadedView } from "@/components/feedback/LoadedView";
-import { ErrorMessage, Note } from "@/components/feedback/Messages";
+import { Note } from "@/components/feedback/Messages";
 import { Choice, ChoiceGroup, SelectField, TextAreaField } from "@/components/forms/Form";
 import { type Crumb, PageHeader, Section, Split } from "@/components/layout/Page";
 import { StateTag } from "@/components/records/StateTag";
 import { STATE_LOOKS } from "@/components/records/states";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import {
   type Conclusion,
   type Experiment,
@@ -137,7 +138,7 @@ function ReadyConclude({ page, crumbs = [], backHref, next, onSave }: ReadyProps
             {problem}
           </p>
         )}
-        {error && <ErrorMessage error={error} />}
+        {error && <ErrorPanel error={error} />}
         <Split aside={<BasedOn runs={usable} chosen={basedOn} onChange={setBasedOn} />}>
           <Section title="Results">
             <Results results={page.results} />

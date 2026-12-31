@@ -1,6 +1,6 @@
 import { type FormEvent, type ReactNode, useState } from "react";
 import { Button } from "@/components/actions/Button";
-import { ErrorMessage } from "@/components/feedback/Messages";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
 import { Form } from "@/components/forms/Form";
 import styles from "./research.module.css";
 
@@ -46,7 +46,7 @@ export function SubmitForm({ confirm, missing, onSubmit, onDone, children }: Sub
           {problem}
         </p>
       )}
-      {error && <ErrorMessage error={error} />}
+      {error && <ErrorPanel error={error} />}
       <Button type="submit" variant="primary" className={styles.start} disabled={isSaving}>
         {isSaving ? "Saving…" : confirm}
       </Button>

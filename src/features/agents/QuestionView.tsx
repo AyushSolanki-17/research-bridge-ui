@@ -5,7 +5,7 @@ import { LoadedView } from "@/components/feedback/LoadedView";
 import { PageHeader, Split } from "@/components/layout/Page";
 import { AgentBlock } from "@/components/records/AgentBlock";
 import { DecisionStrip, WhyStrip } from "@/components/records/Trail";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { AnswerSection } from "./AnswerSection";
 import type { AgentPlaces } from "./agents";
 import { QuestionSide } from "./QuestionSide";

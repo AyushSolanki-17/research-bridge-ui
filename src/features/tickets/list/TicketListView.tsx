@@ -1,32 +1,30 @@
-"use client";
-
 import Link from "next/link";
-import { useCallback } from "react";
 import { DataTable } from "@/components/data/DataTable";
-import { ErrorMessage, Loading, Note } from "@/components/feedback/Messages";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Note } from "@/components/feedback/Messages";
 import { PageHeader } from "@/components/layout/Page";
-import { useLoaded } from "@/core/api/useLoaded";
-import { fetchProject } from "@/features/projects/data/api";
-import { fetchTickets } from "../data/api";
-import { PRIORITY_NAMES, STATE_NAMES, ticketAddress } from "../data/ticket";
+import type { Loaded } from "@/core/api/loaded";
+import type { Project } from "@/features/projects";
+import { PRIORITY_NAMES, STATE_NAMES, type Ticket, ticketAddress } from "../data/ticket";
 import { SideMark } from "../TicketFacts";
 
-/** Every ticket of a project in one table. */
-export function TicketListView({ projectId }: { projectId: string }) {
-  const load = useCallback(
-    async (signal: AbortSignal) => {
-      const [project, tickets] = await Promise.all([
-        fetchProject(projectId, signal),
-        fetchTickets(projectId, {}, signal),
-      ]);
-      return { project, tickets };
-    },
-    [projectId],
+type TicketList = { project: Project; tickets: Ticket[] };
+
+/** View: every ticket of a project in one table. */
+export function TicketListView({ data }: { data: Loaded<TicketList> }) {
+  return (
+    <LoadedView
+      data={data}
+      label="Loading the tickets…"
+      errorTitle="We could not load the tickets"
+      wayOut={{ label: "Open your projects", href: "/projects" }}
+    >
+      {(list) => <ReadyList {...list} />}
+    </LoadedView>
   );
-  const { state } = useLoaded(load);
-  if (state.status === "loading") return <Loading>Loading the tickets…</Loading>;
-  if (state.status === "failed") return <ErrorMessage error={state.error} />;
-  const { project, tickets } = state.value;
+}
+
+function ReadyList({ project, tickets }: TicketList) {
   return (
     <>
       <PageHeader

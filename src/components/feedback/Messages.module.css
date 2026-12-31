@@ -1,14 +1,8 @@
-.error,
 .warning {
   margin: var(--space-4) var(--space-6);
   padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--redl);
+  border: 1px solid var(--orgl);
   border-radius: var(--radius-card);
-  background: var(--redb);
-}
-
-.warning {
-  border-color: var(--orgl);
   background: var(--orgb);
 }
 
@@ -24,8 +18,6 @@ dialog .quiet {
   padding: 0;
 }
 
-section > .error,
-section > .warning,
-dialog .error {
+section > .warning {
   margin: 0;
 }

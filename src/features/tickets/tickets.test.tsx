@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { expect, test } from "vitest";
-import type { Project } from "@/features/projects/data/project";
-import type { Sprint } from "@/features/sprints/data/sprint";
+import type { Project } from "@/features/projects";
+import type { Sprint } from "@/features/sprints";
 import { fakeServer, refusal } from "@/testing/fakeServer";
 import { renderApp } from "@/testing/renderApp";
 import type { Ticket } from "./data/ticket";
@@ -17,7 +17,18 @@ const PROJECT: Project = {
   next_deadline: null,
 };
 
-const SPRINT = { id: "s1", title: "Foundation" } as Sprint;
+const SPRINT: Sprint = {
+  id: "s1",
+  title: "Foundation",
+  goal: "",
+  order: 1,
+  status: "ready",
+  waiting_for: [],
+  needs: [],
+  column: 0,
+  ticket_count: 1,
+  done_count: 0,
+};
 
 function ticket(number: number, fields: Partial<Ticket> = {}): Ticket {
   return {
@@ -188,7 +199,10 @@ test("a new ticket names what it needs by number", async () => {
   await person.selectOptions(form.getByLabelText("Sprint"), "Foundation");
   await person.type(form.getByLabelText(/^Needs/), "rb-1, RB-9");
   await person.click(form.getByRole("button", { name: "Add ticket" }));
-  expect((await form.findByRole("alert")).textContent).toContain("There is no ticket RB-9");
+  // The error stands at its field, and the keyboard goes there.
+  expect(await form.findByText(/There is no ticket RB-9/)).toBeTruthy();
+  expect(document.activeElement).toBe(form.getByLabelText(/^Needs/));
+  expect(changes).toHaveLength(0);
 
   await person.clear(form.getByLabelText(/^Needs/));
   await person.type(form.getByLabelText(/^Needs/), "rb-1 RB-2");
@@ -277,7 +291,7 @@ test("what was typed stays when the server stops answering", async () => {
 
   expect((await screen.findByRole("alert")).textContent).toContain("cannot be reached");
   // Returning to the window loads the page again, which fails too.
-  fireEvent(document, new Event("visibilitychange"));
+  fireEvent(document, new Event("visibilitychange", { bubbles: true }));
   await new Promise((done) => setTimeout(done, 20));
   const description = screen.getByLabelText<HTMLTextAreaElement>("Description (optional)");
   expect(description.value).toBe("Half a page");

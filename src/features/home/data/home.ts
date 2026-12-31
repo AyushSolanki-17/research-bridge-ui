@@ -1,22 +1,27 @@
-/** The types of the home page, as the server sends them. */
+/** The home page as the server sends it. */
 
-export type HomeItem = {
+import { z } from "zod";
+
+const itemSchema = z.object({
   /** More kinds will come. Show `text`, never the kind. */
-  kind: string;
-  project: { id: string; short_name: string; name: string };
-  title: string;
-  text: string;
-  date: string;
+  kind: z.string(),
+  project: z.object({ id: z.string(), short_name: z.string(), name: z.string() }),
+  title: z.string(),
+  text: z.string(),
+  date: z.string(),
   /** Without one, the item opens its project. */
-  ticket_id: string | null;
-};
+  ticket_id: z.string().nullable(),
+});
 
-export type Home = {
-  needs_decision: HomeItem[];
-  blocked: HomeItem[];
-  due: HomeItem[];
-  recent: HomeItem[];
-};
+export const homeSchema = z.object({
+  needs_decision: z.array(itemSchema),
+  blocked: z.array(itemSchema),
+  due: z.array(itemSchema),
+  recent: z.array(itemSchema),
+});
+
+export type HomeItem = z.infer<typeof itemSchema>;
+export type Home = z.infer<typeof homeSchema>;
 
 export function itemAddress({ project, ticket_id }: HomeItem): string {
   const address = `/projects/${project.id}`;

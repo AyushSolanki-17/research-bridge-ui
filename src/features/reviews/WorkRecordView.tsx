@@ -8,7 +8,7 @@ import { LoadedView } from "@/components/feedback/LoadedView";
 import { Icon } from "@/components/icons/Icon";
 import { PageHeader } from "@/components/layout/Page";
 import { ReportedByAgent } from "@/components/records/ReportedByAgent";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { formatDay } from "@/core/dates";
 import { ATTEMPT_WORDS, AttemptSection } from "./AttemptSection";
 import type { Attempt, ReviewPlaces, WorkRecord } from "./reviews";

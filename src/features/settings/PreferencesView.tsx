@@ -4,7 +4,7 @@ import { type FormEvent, useId, useState } from "react";
 import { Button } from "@/components/actions/Button";
 import { LoadedView } from "@/components/feedback/LoadedView";
 import { PageHeader } from "@/components/layout/Page";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { Looks, Profile } from "./PreferenceSections";
 import type { Preferences, PreferencesData } from "./settings";
 

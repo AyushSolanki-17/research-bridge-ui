@@ -12,7 +12,7 @@ import { Icon } from "@/components/icons/Icon";
 import { type Crumb, PageHeader, Section } from "@/components/layout/Page";
 import { MadeBy } from "@/components/records/MadeBy";
 import { StateTag } from "@/components/records/StateTag";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { formatDay } from "@/core/dates";
 import { DecisionForm } from "./DecisionForm";
 import { QuestionForm } from "./QuestionForm";

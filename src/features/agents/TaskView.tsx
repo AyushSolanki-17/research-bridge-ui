@@ -6,7 +6,7 @@ import { Icon } from "@/components/icons/Icon";
 import { PageHeader, Split } from "@/components/layout/Page";
 import { StepPath } from "@/components/layout/StepPath";
 import { StateTag } from "@/components/records/StateTag";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { type AgentPlaces, handOutSteps } from "./agents";
 import { MessageBox, SeenList, ToldList } from "./TaskMain";
 import { TaskSide } from "./TaskSide";

@@ -1,9 +1,10 @@
 import { type FormEvent, useState } from "react";
 import { Button } from "@/components/actions/Button";
 import { CopyBox } from "@/components/actions/CopyBox";
-import { ErrorMessage, Note } from "@/components/feedback/Messages";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
+import { Note } from "@/components/feedback/Messages";
 import { Form, TextField } from "@/components/forms/Form";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import type { Session, SignInDetails } from "./accounts";
 import styles from "./accounts.module.css";
 import { SignedOutFrame } from "./SignedOutFrame";
@@ -135,7 +136,7 @@ function SignInForm({ error, isSaving, onSignIn, onUniversity, onForgot }: SignI
           value={password}
           onChange={(event) => setPassword(event.target.value)}
         />
-        {error && <ErrorMessage error={error} />}
+        {error && <ErrorPanel error={error} />}
         <Button type="submit" variant="primary" className={styles.full} disabled={isSaving}>
           {isSaving ? "Signing in…" : "Sign in"}
         </Button>

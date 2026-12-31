@@ -4,11 +4,12 @@ import { DataTable } from "@/components/data/DataTable";
 import { Row, Rows } from "@/components/data/Rows";
 import { Tag } from "@/components/data/Tag";
 import { EmptyState } from "@/components/feedback/EmptyState";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
 import { LoadedView } from "@/components/feedback/LoadedView";
-import { ErrorMessage, Note } from "@/components/feedback/Messages";
+import { Note } from "@/components/feedback/Messages";
 import { Form, TextField } from "@/components/forms/Form";
 import { PageHeader, Section } from "@/components/layout/Page";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { formatDayOf, formatMoment } from "@/core/dates";
 import type { AccessEntry, PasswordChange, SecurityData, SignedInSession } from "./accounts";
 import styles from "./accounts.module.css";
@@ -192,7 +193,7 @@ function SigningIn(props: SecurityProps) {
             value={next}
             onChange={(event) => setNext(event.target.value)}
           />
-          {passwordError && <ErrorMessage error={passwordError} />}
+          {passwordError && <ErrorPanel error={passwordError} />}
           <Button type="submit">Change password</Button>
         </Form>
       )}

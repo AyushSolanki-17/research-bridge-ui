@@ -6,7 +6,7 @@ import { LoadedView } from "@/components/feedback/LoadedView";
 import { Icon } from "@/components/icons/Icon";
 import { PageHeader, Split } from "@/components/layout/Page";
 import { Tabs } from "@/components/layout/Tabs";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { AboutSide } from "./AboutSide";
 import { AgentWay, GithubWay, LinkWay, UploadWay } from "./AddWays";
 import type { AddData, NewArtifact, Refusal, Way } from "./add";

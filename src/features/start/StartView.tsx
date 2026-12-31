@@ -5,7 +5,7 @@ import { Button } from "@/components/actions/Button";
 import { cx } from "@/components/cx";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { PageHeader } from "@/components/layout/Page";
-import type { ProjectKind } from "@/features/projects/data/project";
+import type { ProjectKind } from "@/features/projects";
 import styles from "./start.module.css";
 
 const CHOICES: { kind: ProjectKind; title: string; text: string; icon: IconName }[] = [

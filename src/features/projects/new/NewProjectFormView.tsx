@@ -3,7 +3,7 @@
 import { type FormEvent, useId, useState } from "react";
 import { Button, ButtonLink } from "@/components/actions/Button";
 import { Row, Rows } from "@/components/data/Rows";
-import { ErrorMessage } from "@/components/feedback/Messages";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
 import { Choice, ChoiceGroup, Form, TextAreaField, TextField } from "@/components/forms/Form";
 import { Icon } from "@/components/icons/Icon";
 import { PageHeader, Section, Split } from "@/components/layout/Page";
@@ -70,7 +70,7 @@ export function NewProjectFormView(props: NewProjectFormViewProps) {
           </>
         }
       />
-      {error && <ErrorMessage error={error} />}
+      {error && <ErrorPanel error={error} />}
       <Split aside={<ShownParts kind={kind} />}>
         <Section title="Type">
           <TypeChoice kind={kind} onChoose={setKind} />

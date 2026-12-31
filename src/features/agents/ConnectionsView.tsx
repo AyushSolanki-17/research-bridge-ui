@@ -6,7 +6,7 @@ import { EmptyState } from "@/components/feedback/EmptyState";
 import { LoadedView } from "@/components/feedback/LoadedView";
 import { Icon } from "@/components/icons/Icon";
 import { PageHeader, Split } from "@/components/layout/Page";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import type { AgentPlaces, Connection, Permission } from "./agents";
 import { ConnectionsSide, type Usage } from "./ConnectionsSide";
 import { ConnectionsTable } from "./ConnectionsTable";

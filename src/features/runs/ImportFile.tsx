@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/actions/Button";
-import { ErrorMessage, Note } from "@/components/feedback/Messages";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
+import { Note } from "@/components/feedback/Messages";
 import { SelectField } from "@/components/forms/Form";
 import type { ImportColumnRole, ImportPreview, ImportRow } from "./record";
 import styles from "./runs.module.css";
@@ -47,7 +48,7 @@ export function ImportFile(props: ImportProps) {
           }}
         />
       </label>
-      {importError && <ErrorMessage error={importError} />}
+      {importError && <ErrorPanel error={importError} />}
       {file && preview && (
         <Preview
           preview={preview}

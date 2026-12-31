@@ -9,7 +9,7 @@ import { EmptyState } from "@/components/feedback/EmptyState";
 import { LoadedView } from "@/components/feedback/LoadedView";
 import { Icon } from "@/components/icons/Icon";
 import { type Crumb, PageHeader } from "@/components/layout/Page";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { AddPaperForm } from "./AddPaperForm";
 import { factsLine, licenceOf, type Paper, titleOf } from "./library";
 import styles from "./library.module.css";

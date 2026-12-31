@@ -7,7 +7,7 @@ import { LoadedView } from "@/components/feedback/LoadedView";
 import { PageHeader, Section, Split } from "@/components/layout/Page";
 import { Chain } from "@/components/records/Chain";
 import { StateTag } from "@/components/records/StateTag";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import type { ProjectOverview } from "../data/overview";
 import { KIND_NAMES } from "../data/project";
 import styles from "../projects.module.css";

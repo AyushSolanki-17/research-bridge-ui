@@ -7,7 +7,7 @@ import { EmptyState } from "@/components/feedback/EmptyState";
 import { LoadedView } from "@/components/feedback/LoadedView";
 import { SelectField } from "@/components/forms/Form";
 import { PageHeader } from "@/components/layout/Page";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { formatDayOf } from "@/core/dates";
 import { fileKind, fileSize, type StoredFile } from "./runs";
 import styles from "./runs.module.css";

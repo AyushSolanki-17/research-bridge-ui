@@ -1,7 +1,7 @@
 /** Epics: big goals that group tickets over several sprints, as the server sends them. */
 
 import type { STATE_LOOKS } from "@/components/records/states";
-import type { TicketState } from "@/features/tickets/data/ticket";
+import type { TicketState } from "@/features/tickets";
 
 export type EpicTicket = { id: string; key: string; title: string; state: TicketState };
 

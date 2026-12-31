@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { StartView } from "@/features/start/StartView";
+import { StartView } from "@/features/start";
 import { menuGroups } from "@/shell/menuGroups";
 import { samplePlaces } from "@/shell/samples";
 import type { ProjectKind } from "./data/project";

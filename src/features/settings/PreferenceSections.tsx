@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Choice, ChoiceGroup, FieldRow, SelectField, TextField } from "@/components/forms/Form";
 import { Section } from "@/components/layout/Page";
-import { MODES, PALETTES } from "@/features/appearance/data/theme";
+import { MODES, PALETTES } from "@/features/appearance";
 import type { Preferences } from "./settings";
 import styles from "./settings.module.css";
 

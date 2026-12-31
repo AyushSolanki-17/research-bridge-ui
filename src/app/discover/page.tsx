@@ -1,10 +1,10 @@
 import { Suspense } from "react";
-import { SearchView } from "@/features/paper-search/search/SearchView";
+import { SearchPage } from "@/features/paper-search/search/SearchPage";
 
 export default function Page() {
   return (
     <Suspense>
-      <SearchView />
+      <SearchPage />
     </Suspense>
   );
 }

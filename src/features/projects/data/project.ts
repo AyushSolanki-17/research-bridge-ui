@@ -1,30 +1,55 @@
-/** The types of projects, as the server sends them, and the words for them. */
+/** Projects as the server sends them, and the words for them. */
 
-export type ProjectKind = "both" | "engineering" | "research";
-export type Part = "engineering" | "research";
+import { z } from "zod";
 
-export type Milestone = {
-  id: string;
-  name: string;
-  due_on: string | null;
-  done_at: string | null;
-  is_overdue: boolean;
-};
+const kindSchema = z.enum(["both", "engineering", "research"]);
+const partSchema = z.enum(["engineering", "research"]);
 
-export type Project = {
-  id: string;
-  name: string;
-  short_name: string;
-  goal: string;
-  kind: ProjectKind;
+const milestoneSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  due_on: z.string().nullable(),
+  done_at: z.string().nullable(),
+  is_overdue: z.boolean(),
+});
+
+export const projectSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  short_name: z.string(),
+  goal: z.string(),
+  kind: kindSchema,
   /** The parts that are turned on. Show only these. */
-  parts: Part[];
-  milestones: Milestone[];
-  next_deadline: Milestone | null;
-};
+  parts: z.array(partSchema),
+  milestones: z.array(milestoneSchema),
+  next_deadline: milestoneSchema.nullable(),
+});
 
-export type ProjectDetails = Pick<Project, "name" | "goal" | "kind">;
-export type NewProject = ProjectDetails & Pick<Project, "short_name">;
+export type ProjectKind = z.infer<typeof kindSchema>;
+export type Part = z.infer<typeof partSchema>;
+export type Milestone = z.infer<typeof milestoneSchema>;
+export type Project = z.infer<typeof projectSchema>;
+
+/** The shape of the form. The server decides everything else, such as whether a name is free. */
+export const projectFormSchema = z.object({
+  name: z.string().trim().min(1, "Give the project a name.").max(200),
+  goal: z.string().trim().min(1, "Write the goal you want to reach.").max(5000),
+  kind: kindSchema,
+});
+
+export const newProjectFormSchema = projectFormSchema.extend({
+  short_name: z.string().regex(/^[A-Za-z]{2,5}$/, "Use 2 to 5 letters."),
+});
+
+export const milestoneFormSchema = z.object({
+  name: z.string().trim().min(1, "Give the milestone a name.").max(200),
+  /** Empty without a date. */
+  due_on: z.string(),
+});
+
+export type ProjectDetails = z.infer<typeof projectFormSchema>;
+export type NewProject = z.infer<typeof newProjectFormSchema>;
+export type MilestoneForm = z.infer<typeof milestoneFormSchema>;
 export type MilestoneDetails = Pick<Milestone, "name" | "due_on">;
 
 export const KIND_NAMES: Record<ProjectKind, string> = {

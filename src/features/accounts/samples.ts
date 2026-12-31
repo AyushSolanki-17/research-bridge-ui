@@ -1,18 +1,18 @@
 /** Made-up people and sessions for the preview pages. */
 
-import { RequestError } from "@/core/api/request";
+import { ApiError } from "@/core/errors/ApiError";
 import type { OpenInvitation, PeopleData, SecurityData, Session } from "./accounts";
 
 export const SERVER_SESSION: Session = { mode: "server", needs_setup: false };
 export const PERSONAL_SESSION: Session = { mode: "personal", needs_setup: false };
 
-export const TOO_MANY = new RequestError(
-  "Too many tries. Wait 15 minutes and try again.",
-  429,
-  "req-example",
-);
+export const TOO_MANY = new ApiError("tooMany", "Too many tries. Wait 15 minutes and try again.", {
+  requestId: "req-example",
+});
 
-export const WRONG = new RequestError("The email or password is not right.", 401, "req-example");
+export const WRONG = new ApiError("signedOut", "The email or password is not right.", {
+  requestId: "req-example",
+});
 
 export const SAMPLE_INVITATION: Extract<OpenInvitation, { state: "open" }> = {
   state: "open",

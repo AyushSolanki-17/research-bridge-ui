@@ -1,6 +1,7 @@
 import { type FormEvent, useState } from "react";
 import { Button } from "@/components/actions/Button";
-import { ErrorMessage, Warning } from "@/components/feedback/Messages";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
+import { Warning } from "@/components/feedback/Messages";
 import { Form, SelectField, TextAreaField } from "@/components/forms/Form";
 
 export type NewClaim = { text: string; question_id: string | null };
@@ -58,7 +59,7 @@ export function ClaimForm({ start, questions, onSave, onDone }: ClaimFormProps) 
         ))}
       </SelectField>
       {isMissing && <Warning>Write the claim first.</Warning>}
-      {error && <ErrorMessage error={error} />}
+      {error && <ErrorPanel error={error} />}
       <Button type="submit" variant="primary" disabled={isSaving}>
         {isSaving ? "Saving…" : "Save claim"}
       </Button>

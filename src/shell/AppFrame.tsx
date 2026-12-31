@@ -15,12 +15,14 @@ export type FrameData = {
   /** The address or id of the open place. */
   current: string;
   topBar: TopBarProps;
+  /** News about the whole app, above the top bar. */
+  banner?: ReactNode;
   className?: string | undefined;
 };
 
 /** The parts around every screen: the rail of areas, the side menu and the top bar. */
 export function AppFrame({ data, children }: { data: FrameData; children: ReactNode }) {
-  const { rail, area, panel, current, topBar, className } = data;
+  const { rail, area, panel, current, topBar, banner, className } = data;
   const link = (place: Place) => (
     <PlaceLink
       key={place.id}
@@ -49,6 +51,7 @@ export function AppFrame({ data, children }: { data: FrameData; children: ReactN
         <ProjectMenu groups={panel.groups} path={current} />
       </nav>
       <div className={styles.column}>
+        {banner}
         <TopBar {...topBar} />
         <main className={styles.work}>{children}</main>
       </div>

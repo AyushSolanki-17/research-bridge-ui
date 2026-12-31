@@ -2,7 +2,7 @@
 
 import type { Step } from "@/components/records/Chain";
 
-import type { ScriptKey } from "@/features/keys/keys";
+import type { ScriptKey } from "@/features/keys";
 
 export type RecordData = {
   /** The way from the question to the paper, when the server gives it. */

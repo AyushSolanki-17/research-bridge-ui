@@ -133,7 +133,7 @@
   width: 0.8125rem;
   height: 0.8125rem;
   border-radius: 50%;
-  background: #fff;
+  background: var(--knob);
   clip-path: none;
   transform: none;
 }
@@ -181,4 +181,19 @@
   transform: translateY(-50%);
   color: var(--ink2);
   pointer-events: none;
+}
+
+.error {
+  color: var(--redt);
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+
+.control[aria-invalid="true"] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 1px var(--red);
+}
+
+.group > .error {
+  flex-basis: 100%;
 }

@@ -1,9 +1,9 @@
 import { type FormEvent, useState } from "react";
 import { Button, ButtonLink } from "@/components/actions/Button";
 import { KeyFacts } from "@/components/data/Rows";
-import { ErrorMessage } from "@/components/feedback/Messages";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
 import { Form, TextField } from "@/components/forms/Form";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { formatDayOf, formatMoment } from "@/core/dates";
 import {
   initials,
@@ -122,7 +122,7 @@ function Invitation(props: InvitationProps) {
           value={password}
           onChange={(event) => setPassword(event.target.value)}
         />
-        {error && <ErrorMessage error={error} />}
+        {error && <ErrorPanel error={error} />}
         <div className={styles.buttons}>
           <Button type="submit" variant="primary" disabled={isSaving}>
             {isSaving ? "Joining…" : "Accept and open"}

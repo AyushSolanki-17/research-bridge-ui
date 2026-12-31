@@ -1,28 +1,40 @@
-"use client";
-
-import { type FormEvent, useCallback, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/actions/Button";
 import { Tag } from "@/components/data/Tag";
-import { Dialog } from "@/components/feedback/Dialog";
-import { ErrorMessage, Loading } from "@/components/feedback/Messages";
-import { Form } from "@/components/forms/Form";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { FormDialog } from "@/components/forms/SaveForm";
+import { useSaveForm } from "@/components/forms/useSaveForm";
 import { PageHeader } from "@/components/layout/Page";
-import { useAction } from "@/core/api/useAction";
-import { useLoaded } from "@/core/api/useLoaded";
-import { changeProject, fetchProject } from "../data/api";
-import { KIND_NAMES, type Project } from "../data/project";
-import { ProjectFields, readProjectFields } from "../ProjectFields";
-import { Milestones } from "./Milestones";
+import type { Loaded } from "@/core/api/loaded";
+import { KIND_NAMES, type Project, type ProjectDetails, projectFormSchema } from "../data/project";
+import { ProjectFields } from "../ProjectFields";
+import { type MilestoneActions, Milestones } from "./Milestones";
 import { ProjectTiles } from "./ProjectTiles";
 
-/** One project: its goal, what it is for, and its milestones. */
-export function ProjectView({ projectId }: { projectId: string }) {
-  const load = useCallback((signal: AbortSignal) => fetchProject(projectId, signal), [projectId]);
-  const { state, replace } = useLoaded(load);
+type ProjectActions = MilestoneActions & {
+  onChange: (details: ProjectDetails) => Promise<unknown>;
+};
+
+/** View: one project, with its goal, what it is for, and its milestones. */
+export function ProjectView({ data, ...actions }: ProjectActions & { data: Loaded<Project> }) {
+  return (
+    <LoadedView
+      data={data}
+      label="Loading the project…"
+      errorTitle="We could not load the project"
+      wayOut={{ label: "Open your projects", href: "/projects" }}
+    >
+      {(project) => <ReadyProject project={project} {...actions} />}
+    </LoadedView>
+  );
+}
+
+function ReadyProject({
+  project,
+  onChange,
+  ...milestoneActions
+}: ProjectActions & { project: Project }) {
   const [isEditing, setIsEditing] = useState(false);
-  if (state.status === "loading") return <Loading>Loading the project…</Loading>;
-  if (state.status === "failed") return <ErrorMessage error={state.error} />;
-  const project = state.value;
   return (
     <>
       <PageHeader
@@ -33,39 +45,39 @@ export function ProjectView({ projectId }: { projectId: string }) {
         actions={<Button onClick={() => setIsEditing(true)}>Edit project</Button>}
       />
       <ProjectTiles project={project} />
-      <Milestones project={project} onChange={replace} />
+      <Milestones milestones={project.milestones} {...milestoneActions} />
       {isEditing && (
-        <Dialog title="Edit project" onClose={() => setIsEditing(false)}>
-          <ProjectForm project={project} onChange={replace} onSaved={() => setIsEditing(false)} />
-        </Dialog>
+        <ProjectDialog project={project} onChange={onChange} onClose={() => setIsEditing(false)} />
       )}
     </>
   );
 }
 
-type ProjectFormProps = {
+type ProjectDialogProps = {
   project: Project;
-  onChange: (project: Project) => void;
-  onSaved: () => void;
+  onChange: ProjectActions["onChange"];
+  onClose: () => void;
 };
 
-function ProjectForm({ project, onChange, onSaved }: ProjectFormProps) {
-  const { isBusy, error, run } = useAction();
-
-  async function save(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const details = readProjectFields(new FormData(event.currentTarget));
-    const isSaved = await run(async () => onChange(await changeProject(project.id, details)));
-    if (isSaved) onSaved();
-  }
-
+function ProjectDialog({ project, onChange, onClose }: ProjectDialogProps) {
+  const { name, goal, kind } = project;
+  const form = useSaveForm({
+    schema: projectFormSchema,
+    startValues: { name, goal, kind },
+    onSave: async (details) => {
+      await onChange(details);
+      onClose();
+    },
+  });
   return (
-    <Form onSubmit={save}>
-      <ProjectFields project={project} />
-      {error && <ErrorMessage error={error} />}
-      <Button type="submit" variant="primary" disabled={isBusy}>
-        Save project
-      </Button>
-    </Form>
+    <FormDialog
+      title="Edit project"
+      action="Save project"
+      errorTitle="We could not save the project"
+      form={form}
+      onClose={onClose}
+    >
+      <ProjectFields field={form.field} />
+    </FormDialog>
   );
 }

@@ -9,7 +9,7 @@ import { Icon } from "@/components/icons/Icon";
 import { PageHeader, Split } from "@/components/layout/Page";
 import { StepPath } from "@/components/layout/StepPath";
 import { STATE_LOOKS } from "@/components/records/states";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { type AgentPlaces, handOutSteps, type QueueData, type Task } from "./agents";
 import styles from "./agents.module.css";
 import { QueueSide } from "./QueueSide";

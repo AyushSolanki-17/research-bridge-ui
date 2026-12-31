@@ -2,7 +2,7 @@ import { type FormEvent, useState } from "react";
 import { Button } from "@/components/actions/Button";
 import { Choice, ChoiceGroup, FieldRow, Form, TextField } from "@/components/forms/Form";
 import { Section } from "@/components/layout/Page";
-import { KIND_NAMES, type ProjectKind } from "@/features/projects/data/project";
+import { KIND_NAMES, type ProjectKind } from "@/features/projects";
 import type { ProjectSettings, SettingsDetails } from "./settings";
 import styles from "./settings.module.css";
 

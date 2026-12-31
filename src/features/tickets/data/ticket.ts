@@ -1,64 +1,86 @@
-/** The types of tickets, as the server sends them, the words for them, and their order. */
+/** Tickets as the server sends them, the words for them, and their order. */
 
-import type { Project } from "@/features/projects/data/project";
+import { z } from "zod";
+import { wrongField } from "@/core/errors/ApiError";
+import type { Project } from "@/features/projects";
 
-export type TicketState = "todo" | "in_progress" | "review" | "done";
-export type Side = "research" | "engineering" | "shared";
-export type Priority = "high" | "normal" | "low";
+const stateSchema = z.enum(["todo", "in_progress", "review", "done"]);
+export const sideSchema = z.enum(["research", "engineering", "shared"]);
+export const prioritySchema = z.enum(["high", "normal", "low"]);
 
 /** Another ticket, with enough to show and open it. */
-export type TicketLink = { id: string; key: string; title: string; state: TicketState };
+const linkSchema = z.object({
+  id: z.string(),
+  key: z.string(),
+  title: z.string(),
+  state: stateSchema,
+});
 
-export type Ticket = {
-  id: string;
-  project_id: string;
-  key: string;
-  title: string;
-  description: string;
-  side: Side;
-  checks: string[];
-  state: TicketState;
-  state_since: string;
-  priority: Priority;
-  reason: string;
-  needs: TicketLink[];
-  parent: TicketLink | null;
-  subtasks: TicketLink[];
-  sprint: { id: string; title: string } | null;
-  block: { note: string; since: string } | null;
-  can_start: boolean;
-  version: number;
-};
+export const ticketSchema = z.object({
+  id: z.string(),
+  project_id: z.string(),
+  key: z.string(),
+  title: z.string(),
+  description: z.string(),
+  side: sideSchema,
+  checks: z.array(z.string()),
+  state: stateSchema,
+  state_since: z.string(),
+  priority: prioritySchema,
+  reason: z.string(),
+  needs: z.array(linkSchema),
+  parent: linkSchema.nullable(),
+  subtasks: z.array(linkSchema),
+  sprint: z.object({ id: z.string(), title: z.string() }).nullable(),
+  block: z.object({ note: z.string(), since: z.string() }).nullable(),
+  can_start: z.boolean(),
+  /** Grows with each change. A change names the version that the person saw. */
+  version: z.number(),
+});
 
-type FieldValue = string | number | string[] | null;
+const fieldValueSchema = z.union([z.string(), z.number(), z.array(z.string()), z.null()]);
 
-export type HistoryLine = {
-  at: string;
-  person_id: string;
-  text: string;
-  changes: { field: string; before: FieldValue; after: FieldValue }[];
-};
+const historyLineSchema = z.object({
+  at: z.string(),
+  text: z.string(),
+  changes: z.array(
+    z.object({ field: z.string(), before: fieldValueSchema, after: fieldValueSchema }),
+  ),
+});
 
-export type LinkedKind = "epic" | "notes" | "claims" | "runs" | "artifacts";
-
-export type TicketRecord = {
-  id: string;
-  title: string;
-  detail?: string | null;
+const recordSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  detail: z.string().nullish(),
   /** A note is read on its paper's page. */
-  paper_id?: string;
-};
+  paper_id: z.string().optional(),
+});
 
-/** What else belongs to a ticket. */
-export type TicketLinked = Partial<Record<LinkedKind, TicketRecord[]>>;
+const linkedKindSchema = z.enum(["epic", "notes", "claims", "runs", "artifacts"]);
 
-export type TicketWithHistory = Ticket & {
-  history: HistoryLine[];
-  /** Left out by a server that does not send it yet. */
-  linked?: TicketLinked;
-};
+export const ticketWithHistorySchema = ticketSchema.extend({
+  history: z.array(historyLineSchema),
+  /** What else belongs to the ticket. Left out by a server that does not send it yet. */
+  linked: z.partialRecord(linkedKindSchema, z.array(recordSchema)).optional(),
+});
 
-/** What a person writes about a ticket. */
+export type TicketState = z.infer<typeof stateSchema>;
+export type Side = z.infer<typeof sideSchema>;
+export type Priority = z.infer<typeof prioritySchema>;
+export type TicketLink = z.infer<typeof linkSchema>;
+export type Ticket = z.infer<typeof ticketSchema>;
+export type HistoryLine = z.infer<typeof historyLineSchema>;
+export type LinkedKind = z.infer<typeof linkedKindSchema>;
+export type TicketRecord = z.infer<typeof recordSchema>;
+export type TicketWithHistory = z.infer<typeof ticketWithHistorySchema>;
+export type TicketLinked = NonNullable<TicketWithHistory["linked"]>;
+
+export type TicketFilter = { side?: Side; sprint?: string; canStart?: boolean };
+
+/** One step on the board. `before` is the ticket that comes after it, or null for the end. */
+export type TicketMove = { ticket: Ticket; to: TicketState; before: string | null };
+
+/** What the server needs to save a ticket. */
 export type TicketDetails = Pick<
   Ticket,
   "title" | "description" | "side" | "checks" | "priority"
@@ -70,7 +92,7 @@ export type TicketDetails = Pick<
   sprint_id: string | null;
 };
 
-export const STATES: TicketState[] = ["todo", "in_progress", "review", "done"];
+export const STATES = stateSchema.options;
 
 export const STATE_NAMES: Record<TicketState, string> = {
   todo: "To do",
@@ -106,28 +128,26 @@ export function ticketAddress(ticket: Pick<Ticket, "id" | "project_id">): string
   return `/projects/${ticket.project_id}/tickets/${ticket.id}`;
 }
 
-/** Puts one ticket in another place of the list, as the server will do. */
-export function placeTicket(
-  tickets: Ticket[],
-  moved: Ticket,
-  to: TicketState,
-  before: string | null,
-): Ticket[] {
-  const others = tickets.filter((ticket) => ticket.id !== moved.id);
-  const index = others.findIndex((ticket) => ticket.id === before);
+/** Puts a ticket in its new place, as the server will do. A list without it stays the same. */
+export function placeTicket(tickets: Ticket[], { ticket, to, before }: TicketMove): Ticket[] {
+  const others = tickets.filter((other) => other.id !== ticket.id);
+  if (others.length === tickets.length) return tickets;
+  const index = others.findIndex((other) => other.id === before);
   const place = index === -1 ? others.length : index;
-  return others.toSpliced(place, 0, { ...moved, state: to });
+  return others.toSpliced(place, 0, { ...ticket, state: to });
 }
 
-/** Finds the tickets that a person named, such as "RB-1, RB-2". Throws for an unknown one. */
-export function findByKeys(text: string, tickets: Ticket[]): string[] {
+/** Finds the tickets that a person named, such as "RB-1, RB-2". Throws at that field for an unknown one. */
+export function findByKeys(field: string, text: string, tickets: Ticket[]): string[] {
+  const idByKey = new Map(tickets.map((ticket) => [ticket.key, ticket.id]));
   const keys = text
     .toUpperCase()
     .split(/[\s,]+/)
     .filter(Boolean);
   return keys.map((key) => {
-    const found = tickets.find((ticket) => ticket.key === key);
-    if (!found) throw new Error(`There is no ticket ${key} in this project. Check the number.`);
-    return found.id;
+    const id = idByKey.get(key);
+    if (!id)
+      throw wrongField(field, `There is no ticket ${key} in this project. Check the number.`);
+    return id;
   });
 }

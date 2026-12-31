@@ -6,7 +6,7 @@ import screen from "@/components/layout/screen.module.css";
 import { MadeBy } from "@/components/records/MadeBy";
 import { StateTag } from "@/components/records/StateTag";
 import { WhyStrip } from "@/components/records/Trail";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import {
   DecisionButtons,
   RecordDecision,

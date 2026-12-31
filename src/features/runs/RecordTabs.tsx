@@ -6,7 +6,7 @@ import { Row, Rows } from "@/components/data/Rows";
 import { Icon } from "@/components/icons/Icon";
 import { Section } from "@/components/layout/Page";
 import { Tabs } from "@/components/layout/Tabs";
-import { isThisComputerOnly } from "@/features/keys/keys";
+import { isThisComputerOnly } from "@/features/keys";
 import { ImportFile, type ImportProps } from "./ImportFile";
 import { agentSentence, type RecordData, scriptLines } from "./record";
 import styles from "./runs.module.css";

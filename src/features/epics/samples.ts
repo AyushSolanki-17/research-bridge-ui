@@ -1,6 +1,6 @@
 /** Made-up epics for the preview pages and tests. */
 
-import type { TicketState } from "@/features/tickets/data/ticket";
+import type { TicketState } from "@/features/tickets";
 import type { EpicList } from "./EpicListView";
 import type { EpicPage } from "./EpicView";
 import type { Epic, EpicTicket, SprintGroup } from "./epics";

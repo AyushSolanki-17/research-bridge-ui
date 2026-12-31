@@ -1,48 +1,48 @@
-"use client";
-
 import Link from "next/link";
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/actions/Button";
 import { KeyFacts } from "@/components/data/Rows";
-import { ErrorMessage, Loading } from "@/components/feedback/Messages";
+import { LoadedView } from "@/components/feedback/LoadedView";
 import { PageHeader, Section, Split } from "@/components/layout/Page";
-import { useLoaded } from "@/core/api/useLoaded";
-import { fetchProject } from "@/features/projects/data/api";
-import type { Project } from "@/features/projects/data/project";
-import { fetchSprints } from "@/features/sprints/data/api";
-import { fetchTicket } from "../data/api";
-import type { TicketWithHistory } from "../data/ticket";
+import type { Loaded } from "@/core/api/loaded";
+import type { Project } from "@/features/projects";
+import type { Sprint } from "@/features/sprints";
+import type { Ticket, TicketWithHistory } from "../data/ticket";
+import { formOf, type TicketForm } from "../data/ticketForm";
 import { TicketDialog } from "../TicketDialog";
 import { TicketLinks, TicketMarks } from "../TicketFacts";
 import styles from "../tickets.module.css";
 import { TicketHistory } from "./TicketHistory";
 import { TicketRecords } from "./TicketRecords";
-import { TicketSteps } from "./TicketSteps";
+import { type StepActions, TicketSteps } from "./TicketSteps";
 
-type TicketViewProps = { projectId: string; ticketId: string };
+type TicketPageData = { ticket: TicketWithHistory; project: Project; sprints: Sprint[] };
 
-/** One ticket: what it is, its next step, what holds it up, and its history. */
-export function TicketView({ projectId, ticketId }: TicketViewProps) {
-  const load = useCallback(
-    async (signal?: AbortSignal) => {
-      const [ticket, project, sprints] = await Promise.all([
-        fetchTicket(ticketId, signal),
-        fetchProject(projectId, signal),
-        fetchSprints(projectId, signal),
-      ]);
-      // A changed address could show a ticket with another project's links and sprints.
-      if (ticket.project_id !== project.id) {
-        throw new Error("There is no such ticket in this project. Check the address.");
-      }
-      return { ticket, project, sprints };
-    },
-    [ticketId, projectId],
+type TicketViewProps = StepActions & {
+  data: Loaded<TicketPageData>;
+  boardHref: string;
+  onSave: (form: TicketForm, ticket: Ticket) => Promise<unknown>;
+};
+
+/** View: one ticket, with its next step, what holds it up, and its history. */
+export function TicketView({ data, boardHref, ...actions }: TicketViewProps) {
+  return (
+    <LoadedView
+      data={data}
+      label="Loading the ticket…"
+      errorTitle="We could not load the ticket"
+      wayOut={{ label: "Open the board", href: boardHref }}
+    >
+      {(value) => <ReadyTicket {...value} {...actions} />}
+    </LoadedView>
   );
-  const { state, reload } = useLoaded(load);
-  const [isEditing, setIsEditing] = useState(false);
-  if (state.status === "loading") return <Loading>Loading the ticket…</Loading>;
-  if (state.status === "failed") return <ErrorMessage error={state.error} />;
-  const { ticket, project, sprints } = state.value;
+}
+
+type ReadyTicketProps = TicketPageData & Omit<TicketViewProps, "data" | "boardHref">;
+
+function ReadyTicket({ ticket, project, sprints, onSave, ...steps }: ReadyTicketProps) {
+  // Kept as the person first saw it, also when the page behind loads a newer version.
+  const [edited, setEdited] = useState<Ticket>();
   return (
     <>
       <PageHeader
@@ -53,7 +53,7 @@ export function TicketView({ projectId, ticketId }: TicketViewProps) {
           { label: ticket.key },
         ]}
         meta={<TicketMarks ticket={ticket} />}
-        actions={<Button onClick={() => setIsEditing(true)}>Edit ticket</Button>}
+        actions={<Button onClick={() => setEdited(ticket)}>Edit ticket</Button>}
       />
       <Split
         aside={
@@ -63,17 +63,19 @@ export function TicketView({ projectId, ticketId }: TicketViewProps) {
           </>
         }
       >
-        <TicketSteps ticket={ticket} onChange={reload} />
+        <TicketSteps ticket={ticket} {...steps} />
         <TicketWork ticket={ticket} />
         <TicketHistory lines={ticket.history} />
       </Split>
-      {isEditing && (
+      {edited && (
         <TicketDialog
+          title={`Edit ${edited.key}`}
+          action="Save ticket"
           project={project}
           sprints={sprints}
-          ticket={ticket}
-          onClose={() => setIsEditing(false)}
-          onSaved={reload}
+          startValues={formOf(edited, project.parts.includes("research"))}
+          onSave={(form) => onSave(form, edited)}
+          onClose={() => setEdited(undefined)}
         />
       )}
     </>
@@ -141,8 +143,10 @@ function linkFacts(ticket: TicketWithHistory, projectId: string) {
 
 /** Two checks can have the same words, and React needs a different key for each line. */
 function numberRepeats(checks: string[]) {
-  return checks.map((check, index) => {
-    const before = checks.slice(0, index).filter((other) => other === check).length;
+  const seen = new Map<string, number>();
+  return checks.map((check) => {
+    const before = seen.get(check) ?? 0;
+    seen.set(check, before + 1);
     return { key: `${before} ${check}`, check };
   });
 }

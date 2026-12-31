@@ -13,7 +13,7 @@ import { type Crumb, PageHeader, Section, Split } from "@/components/layout/Page
 import { Chain, type Step } from "@/components/records/Chain";
 import { MadeBy } from "@/components/records/MadeBy";
 import { type StateOf, StateTag } from "@/components/records/StateTag";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { formatDay } from "@/core/dates";
 import { DecisionForm } from "./DecisionForm";
 import { LinkedRows, type Stated } from "./QuestionSides";

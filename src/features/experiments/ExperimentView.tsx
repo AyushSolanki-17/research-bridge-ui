@@ -9,7 +9,7 @@ import { Icon } from "@/components/icons/Icon";
 import { type Crumb, PageHeader, Section, Split } from "@/components/layout/Page";
 import { LinkedRecords, type RecordGroup } from "@/components/records/LinkedRecords";
 import { StateTag } from "@/components/records/StateTag";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { formatDay } from "@/core/dates";
 import type { DataSource, Experiment, HypothesisState, Run } from "./experiments";
 import styles from "./experiments.module.css";

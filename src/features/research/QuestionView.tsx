@@ -8,7 +8,7 @@ import { LoadedView } from "@/components/feedback/LoadedView";
 import { Icon } from "@/components/icons/Icon";
 import { type Crumb, PageHeader, Section, Split } from "@/components/layout/Page";
 import { StateTag } from "@/components/records/StateTag";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { AnswerForm } from "./AnswerForm";
 import { HypothesisForm } from "./HypothesisForm";
 import { QuestionForm } from "./QuestionForm";

@@ -1,15 +1,14 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { type ReactNode, useCallback, useMemo, useState } from "react";
+import { type ReactNode, useMemo, useState } from "react";
 import { FrameContext } from "@/components/layout/frameContext";
 import type { Crumb } from "@/components/layout/Page";
-import { useLoaded } from "@/core/api/useLoaded";
-import { fetchProject, fetchProjects } from "@/features/projects/data/api";
-import { KIND_NAMES, type Project } from "@/features/projects/data/project";
+import { KIND_NAMES, type Project, useProject, useProjects } from "@/features/projects";
 import { AppFrame, type FrameData } from "./AppFrame";
 import { areaGroups, areaTitle, type PlaceGroup, projectGroups, railPlaces } from "./menus";
 import { APP_LINKS, areaOf, projectIdOf, projectLinks } from "./navigation";
+import { ServerBanner } from "./ServerBanner";
 
 /** The frame around every screen. On a phone the rail is a bar at the bottom. */
 export function AppShell({ children }: { children: ReactNode }) {
@@ -39,6 +38,7 @@ function appData(path: string, crumbs: Crumb[], panel: FrameData["panel"]): Fram
     area: areaOf(path),
     panel,
     current: path,
+    banner: <ServerBanner />,
     topBar: { crumbs, createHref: "/projects/new" },
   };
 }
@@ -57,7 +57,7 @@ function openProjects(projects: Project[]): PlaceGroup[] {
 
 function AreaShell({ path, crumbs, children }: ShellProps) {
   const area = areaOf(path);
-  const { state } = useLoaded(fetchProjects);
+  const state = useProjects();
   const projects = state.status === "ready" ? state.value : [];
   const isListed = area === "home" || area === "projects";
   const groups = areaGroups(area, APP_LINKS);
@@ -71,8 +71,7 @@ function AreaShell({ path, crumbs, children }: ShellProps) {
 }
 
 function ProjectShell({ projectId, path, crumbs, children }: ShellProps & { projectId: string }) {
-  const load = useCallback((signal: AbortSignal) => fetchProject(projectId, signal), [projectId]);
-  const { state } = useLoaded(load);
+  const state = useProject(projectId);
   // The screen itself says what went wrong. The panel only needs a name.
   const project = state.status === "ready" ? state.value : undefined;
   const title = project?.name ?? "Project";

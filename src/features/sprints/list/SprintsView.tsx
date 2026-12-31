@@ -1,54 +1,50 @@
-"use client";
-
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/actions/Button";
 import { Rows } from "@/components/data/Rows";
-import { Dialog } from "@/components/feedback/Dialog";
-import { ErrorMessage, Loading, Note } from "@/components/feedback/Messages";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Note } from "@/components/feedback/Messages";
 import { PageHeader, Section } from "@/components/layout/Page";
-import { useAction } from "@/core/api/useAction";
-import { useLoaded } from "@/core/api/useLoaded";
-import { fetchProject } from "@/features/projects/data/api";
-import { changeSprint, createSprint, fetchSprints } from "../data/api";
+import type { Loaded } from "@/core/api/loaded";
+import type { Project } from "@/features/projects";
 import type { Sprint, SprintDetails } from "../data/sprint";
-import { SprintForm } from "./SprintForm";
+import { SprintDialog } from "./SprintDialog";
 import { SprintRow } from "./SprintRow";
 import { SprintStages } from "./SprintStages";
 
-/** Which sprints can start, in stages and as a list. */
-export function SprintsView({ projectId }: { projectId: string }) {
-  const load = useCallback(
-    async (signal?: AbortSignal) => {
-      const [project, sprints] = await Promise.all([
-        fetchProject(projectId, signal),
-        fetchSprints(projectId, signal),
-      ]);
-      return { project, sprints };
-    },
-    [projectId],
+type SprintsActions = {
+  isBusy: boolean;
+  /** Adds a sprint, or changes the one with this ID. */
+  onSave: (details: SprintDetails, id?: string) => Promise<unknown>;
+  onOrder: (id: string, order: number) => void;
+};
+
+type ProjectSprints = { project: Project; sprints: Sprint[] };
+
+/** View: which sprints can start, in stages and as a list. */
+export function SprintsView({
+  data,
+  ...actions
+}: SprintsActions & { data: Loaded<ProjectSprints> }) {
+  return (
+    <LoadedView
+      data={data}
+      label="Loading the sprints…"
+      errorTitle="We could not load the sprints"
+      wayOut={{ label: "Open your projects", href: "/projects" }}
+    >
+      {(value) => <ReadySprints {...value} {...actions} />}
+    </LoadedView>
   );
-  const { state, reload } = useLoaded(load);
-  const { isBusy, error, run } = useAction();
+}
+
+function ReadySprints({
+  project,
+  sprints,
+  isBusy,
+  onSave,
+  onOrder,
+}: ProjectSprints & SprintsActions) {
   const [edited, setEdited] = useState<Sprint | "new">();
-  if (state.status === "loading") return <Loading>Loading the sprints…</Loading>;
-  if (state.status === "failed") return <ErrorMessage error={state.error} />;
-  const { project, sprints } = state.value;
-
-  async function save(send: () => Promise<Sprint>) {
-    const isSaved = await run(async () => {
-      await send();
-    });
-    if (isSaved) setEdited(undefined);
-    reload();
-  }
-
-  const saveDetails = (details: SprintDetails) =>
-    save(() =>
-      edited && edited !== "new"
-        ? changeSprint(edited.id, details)
-        : createSprint(project.id, details),
-    );
-
   return (
     <>
       <PageHeader
@@ -64,7 +60,6 @@ export function SprintsView({ projectId }: { projectId: string }) {
           </Button>
         }
       />
-      {error && !edited && <ErrorMessage error={error} />}
       {sprints.length === 0 ? (
         <Note>No sprints yet. Add one, then choose it in the tickets that belong to it.</Note>
       ) : (
@@ -79,24 +74,18 @@ export function SprintsView({ projectId }: { projectId: string }) {
               sprint={sprint}
               isBusy={isBusy}
               isLast={sprint.order === sprints.length}
-              onOrder={(order) => save(() => changeSprint(sprint.id, { order }))}
+              onOrder={(order) => onOrder(sprint.id, order)}
               onEdit={() => setEdited(sprint)}
             />
           ))}
         </Rows>
       </Section>
       {edited && (
-        <Dialog
-          title={edited === "new" ? "New sprint" : "Edit sprint"}
+        <SprintDialog
+          sprint={edited === "new" ? undefined : edited}
+          onSave={onSave}
           onClose={() => setEdited(undefined)}
-        >
-          <SprintForm
-            sprint={edited === "new" ? undefined : edited}
-            isBusy={isBusy}
-            onSave={saveDetails}
-          />
-          {error && <ErrorMessage error={error} />}
-        </Dialog>
+        />
       )}
     </>
   );

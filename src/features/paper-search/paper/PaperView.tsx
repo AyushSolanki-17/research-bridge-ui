@@ -1,27 +1,30 @@
-"use client";
-
-import { useCallback } from "react";
 import { KeyFacts } from "@/components/data/Rows";
-import { ErrorMessage, Loading, Warning } from "@/components/feedback/Messages";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Warning } from "@/components/feedback/Messages";
 import { PageHeader, Section, Split } from "@/components/layout/Page";
-import { fetchPaper, fetchReferences } from "../data/api";
+import type { Loaded } from "@/core/api/loaded";
+import { formatDayOf } from "@/core/dates";
 import { byline, citationCount, type Paper, titleOf } from "../data/paper";
-import { useAnswer } from "../data/useAnswer";
 import styles from "../papers.module.css";
-import { LinkedPapers } from "./LinkedPapers";
+import { type Linked, LinkedPapers } from "./LinkedPapers";
 
-/** One paper: its details, and the papers it is linked to. */
-export function PaperView({ paperId }: { paperId: string }) {
-  const loadPaper = useCallback((signal: AbortSignal) => fetchPaper(paperId, signal), [paperId]);
-  // Asked for here, so it loads at the same time as the paper and not after it.
-  const loadReferences = useCallback(
-    (signal: AbortSignal) => fetchReferences(paperId, signal),
-    [paperId],
+type PaperViewProps = { data: Loaded<Paper>; linked: Linked };
+
+/** View: one paper, with its details and the papers it is linked to. */
+export function PaperView({ data, linked }: PaperViewProps) {
+  return (
+    <LoadedView
+      data={data}
+      label="Loading paper…"
+      errorTitle="We could not load the paper"
+      wayOut={{ label: "Find papers", href: "/discover" }}
+    >
+      {(paper) => <ReadyPaper paper={paper} linked={linked} />}
+    </LoadedView>
   );
-  const { data: paper, error } = useAnswer(loadPaper);
-  const references = useAnswer(loadReferences);
-  if (error) return <ErrorMessage error={error} />;
-  if (!paper) return <Loading>Loading paper…</Loading>;
+}
+
+function ReadyPaper({ paper, linked }: { paper: Paper; linked: Linked }) {
   return (
     <>
       <PageHeader
@@ -36,7 +39,7 @@ export function PaperView({ paperId }: { paperId: string }) {
             {paper.abstract ?? "OpenAlex has no abstract for this paper."}
           </p>
         </Section>
-        <LinkedPapers paper={paper} references={references} />
+        <LinkedPapers paper={paper} {...linked} />
       </Split>
     </>
   );
@@ -47,7 +50,9 @@ function PaperDetails({ paper }: { paper: Paper }) {
     { name: "Year", value: paper.year ?? "Unknown" },
     { name: "Venue", value: paper.venue ?? "Unknown" },
     { name: "Cited by", value: citationCount(paper) },
-    { name: "Record", value: <a href={paper.source_url}>OpenAlex record</a> },
+    ...(paper.source_url
+      ? [{ name: "Record", value: <a href={paper.source_url}>OpenAlex record</a> }]
+      : []),
     ...(paper.doi ? [{ name: "DOI", value: <a href={paper.doi}>Publisher page</a> }] : []),
     ...(paper.open_url
       ? [{ name: "Open copy", value: <a href={paper.open_url}>Read open copy</a> }]
@@ -57,8 +62,8 @@ function PaperDetails({ paper }: { paper: Paper }) {
     <Section title="Details">
       <KeyFacts facts={facts} />
       <p className={styles.quiet}>
-        Data from OpenAlex, fetched {new Date(paper.fetched_at).toLocaleDateString()}. A citation
-        shows that one paper refers to another. It does not show agreement or influence.
+        Data from OpenAlex, fetched {formatDayOf(paper.fetched_at)}. A citation shows that one paper
+        refers to another. It does not show agreement or influence.
       </p>
     </Section>
   );

@@ -10,7 +10,7 @@ import { Segmented } from "@/components/forms/Segmented";
 import { Icon } from "@/components/icons/Icon";
 import { PageHeader, Section } from "@/components/layout/Page";
 import screen from "@/components/layout/screen.module.css";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { formatDay } from "@/core/dates";
 import type { TimelineData, TimelineItem } from "../data/plan";
 import type { Zoom } from "../data/timeline";

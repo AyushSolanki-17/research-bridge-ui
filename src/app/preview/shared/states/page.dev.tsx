@@ -3,7 +3,8 @@
 import { Button } from "@/components/actions/Button";
 import { Tag } from "@/components/data/Tag";
 import { EmptyState } from "@/components/feedback/EmptyState";
-import { ErrorMessage, Loading, Note, Warning } from "@/components/feedback/Messages";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
+import { Loading, Note, Warning } from "@/components/feedback/Messages";
 import { Skeleton } from "@/components/feedback/Skeleton";
 import { PreviewPage, Sample } from "@/components/preview/Preview";
 import { MadeBy } from "@/components/records/MadeBy";
@@ -71,9 +72,7 @@ export default function StatesPreview() {
         <EmptyState title={LONG} />
       </Sample>
       <Sample title="Errors and notes">
-        <ErrorMessage
-          error={new Error("We could not load the papers. Your library is unharmed.")}
-        />
+        <ErrorPanel error={new Error("We could not load the papers. Your library is unharmed.")} />
         <Warning>LongForm version 2 came out. You decided on version 1.</Warning>
         <Note>38 of 47 papers. Two sources are still answering.</Note>
       </Sample>

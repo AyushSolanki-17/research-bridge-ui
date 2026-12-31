@@ -1,25 +1,31 @@
 import { Choice, SelectField } from "@/components/forms/Form";
-import type { Project } from "@/features/projects/data/project";
-import type { Sprint } from "@/features/sprints/data/sprint";
-import type { TicketFilter } from "../data/api";
-import { SIDE_NAMES, sidesOf } from "../data/ticket";
+import type { Project } from "@/features/projects";
+import type { Sprint } from "@/features/sprints";
+import { SIDE_NAMES, sideSchema, sidesOf, type TicketFilter } from "../data/ticket";
 import styles from "../tickets.module.css";
 
 type BoardFilterProps = {
   project: Project;
   sprints: Sprint[];
   filter: TicketFilter;
-  onChoose: (name: string, value: string) => void;
+  /** Gets the whole new filter. */
+  onChoose: (filter: TicketFilter) => void;
 };
 
 /** Chooses which tickets are shown. */
 export function BoardFilter({ project, sprints, filter, onChoose }: BoardFilterProps) {
+  const { side: _side, ...withoutSide } = filter;
+  const { sprint: _sprint, ...withoutSprint } = filter;
+  const { canStart: _canStart, ...withoutCanStart } = filter;
   return (
     <div className={styles.filter}>
       <SelectField
         label="Side"
         value={filter.side ?? ""}
-        onChange={(event) => onChoose("side", event.target.value)}
+        onChange={(event) => {
+          const side = sideSchema.safeParse(event.target.value).data;
+          onChoose({ ...withoutSide, ...(side && { side }) });
+        }}
       >
         <option value="">All sides</option>
         {sidesOf(project).map((side) => (
@@ -31,7 +37,9 @@ export function BoardFilter({ project, sprints, filter, onChoose }: BoardFilterP
       <SelectField
         label="Sprint"
         value={filter.sprint ?? ""}
-        onChange={(event) => onChoose("sprint", event.target.value)}
+        onChange={({ target: { value: sprint } }) =>
+          onChoose({ ...withoutSprint, ...(sprint && { sprint }) })
+        }
       >
         <option value="">All sprints</option>
         {sprints.map((sprint) => (
@@ -44,19 +52,10 @@ export function BoardFilter({ project, sprints, filter, onChoose }: BoardFilterP
         type="checkbox"
         label="Only what can start now"
         checked={filter.canStart ?? false}
-        onChange={(event) => onChoose("can_start", event.target.checked ? "true" : "")}
+        onChange={(event) =>
+          onChoose({ ...withoutCanStart, ...(event.target.checked && { canStart: true }) })
+        }
       />
     </div>
   );
-}
-
-/** Reads the filter from the address, so that it can be kept as a link. */
-export function readFilter(address: URLSearchParams): TicketFilter {
-  const side = address.get("side");
-  const sprint = address.get("sprint");
-  return {
-    ...((side === "research" || side === "engineering" || side === "shared") && { side }),
-    ...(sprint && { sprint }),
-    ...(address.get("can_start") === "true" && { canStart: true }),
-  };
 }

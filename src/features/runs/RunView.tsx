@@ -5,7 +5,7 @@ import { PageHeader, Split } from "@/components/layout/Page";
 import { Chain } from "@/components/records/Chain";
 import { LinkedRecords } from "@/components/records/LinkedRecords";
 import { StateTag } from "@/components/records/StateTag";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { formatMoment } from "@/core/dates";
 import { RunFiles, ScriptLog, ToRepeatIt } from "./RunDetails";
 import { RunNumbers } from "./RunNumbers";

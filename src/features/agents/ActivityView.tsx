@@ -6,7 +6,7 @@ import { LoadedView } from "@/components/feedback/LoadedView";
 import { Note } from "@/components/feedback/Messages";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { PageHeader, Split } from "@/components/layout/Page";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { ActivityFilterBar } from "./ActivityFilterBar";
 import { ActivitySide } from "./ActivitySide";
 import type { Activity, ActivityData, ActivityFilters, ActivityResult } from "./activity";

@@ -1,65 +1,66 @@
-import { type FormEvent, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/actions/Button";
 import { Row, Rows } from "@/components/data/Rows";
-import { Dialog } from "@/components/feedback/Dialog";
-import { ErrorMessage, Note } from "@/components/feedback/Messages";
-import { Choice, FieldRow, Form, TextField } from "@/components/forms/Form";
+import { ConfirmDialog } from "@/components/feedback/ConfirmDialog";
+import { Note } from "@/components/feedback/Messages";
+import { Choice, FieldRow, TextField } from "@/components/forms/Form";
+import { FormDialog, SaveForm } from "@/components/forms/SaveForm";
+import { useSaveForm } from "@/components/forms/useSaveForm";
 import { Section } from "@/components/layout/Page";
-import { useAction } from "@/core/api/useAction";
 import { Deadline } from "../Deadline";
-import { addMilestone, changeMilestone, deleteMilestone } from "../data/api";
-import type { Milestone, MilestoneDetails, Project } from "../data/project";
+import {
+  type Milestone,
+  type MilestoneDetails,
+  type MilestoneForm,
+  milestoneFormSchema,
+} from "../data/project";
 import styles from "../projects.module.css";
 
-type MilestonesProps = { project: Project; onChange: (project: Project) => void };
+export type MilestoneActions = {
+  /** Adds a milestone, or changes the one with this ID. */
+  onSaveMilestone: (details: MilestoneDetails, id?: string) => Promise<unknown>;
+  onFinishMilestone: (id: string, done: boolean) => void;
+  onDeleteMilestone: (id: string) => void;
+};
+
+type MilestonesProps = MilestoneActions & { milestones: Milestone[] };
 
 /** The milestones of a project. Each can be finished, changed and deleted. */
-export function Milestones({ project, onChange }: MilestonesProps) {
+export function Milestones(props: MilestonesProps) {
+  const { milestones, onSaveMilestone, onFinishMilestone, onDeleteMilestone } = props;
   const [edited, setEdited] = useState<Milestone>();
-  const { isBusy, error, run } = useAction();
-
-  const save = (change: () => Promise<Project>) => run(async () => onChange(await change()));
-
-  function remove(milestone: Milestone) {
-    const question = `Delete the milestone "${milestone.name}"? This cannot be undone.`;
-    if (window.confirm(question)) save(() => deleteMilestone(project.id, milestone.id));
-  }
-
+  const [leaving, setLeaving] = useState<Milestone>();
   return (
     <Section title="Milestones">
-      {project.milestones.length === 0 && <Note>No milestones yet. Add the first step below.</Note>}
+      {milestones.length === 0 && <Note>No milestones yet. Add the first step below.</Note>}
       <Rows>
-        {project.milestones.map((milestone) => (
+        {milestones.map((milestone) => (
           <MilestoneRow
             key={milestone.id}
             milestone={milestone}
-            onFinish={(done) => save(() => changeMilestone(project.id, milestone.id, { done }))}
+            onFinish={(done) => onFinishMilestone(milestone.id, done)}
             onEdit={() => setEdited(milestone)}
-            onDelete={() => remove(milestone)}
+            onDelete={() => setLeaving(milestone)}
           />
         ))}
       </Rows>
-      {error && !edited && <ErrorMessage error={error} />}
-      <MilestoneForm
-        // A new milestone empties the form.
-        key={project.milestones.length}
-        action="Add milestone"
-        isBusy={isBusy}
-        onSave={(details) => save(() => addMilestone(project.id, details))}
-      />
+      <NewMilestone onSave={onSaveMilestone} />
       {edited && (
-        <Dialog title="Edit milestone" onClose={() => setEdited(undefined)}>
-          <MilestoneForm
-            milestone={edited}
-            action="Save milestone"
-            isBusy={isBusy}
-            onSave={async (details) => {
-              const change = () => changeMilestone(project.id, edited.id, details);
-              if (await save(change)) setEdited(undefined);
-            }}
-          />
-          {error && <ErrorMessage error={error} />}
-        </Dialog>
+        <MilestoneDialog
+          milestone={edited}
+          onSave={onSaveMilestone}
+          onClose={() => setEdited(undefined)}
+        />
+      )}
+      {leaving && (
+        <ConfirmDialog
+          title={`Delete “${leaving.name}”?`}
+          confirm="Delete milestone"
+          onConfirm={() => onDeleteMilestone(leaving.id)}
+          onClose={() => setLeaving(undefined)}
+        >
+          This cannot be undone.
+        </ConfirmDialog>
       )}
     </Section>
   );
@@ -99,39 +100,62 @@ function MilestoneRow({ milestone, onFinish, onEdit, onDelete }: MilestoneRowPro
   );
 }
 
-type MilestoneFormProps = {
-  milestone?: Milestone;
-  action: string;
-  isBusy: boolean;
-  onSave: (details: MilestoneDetails) => void;
-};
+type OnSave = MilestoneActions["onSaveMilestone"];
 
-function MilestoneForm({ milestone, action, isBusy, onSave }: MilestoneFormProps) {
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    onSave({ name: String(form.get("name")), due_on: String(form.get("due_on")) || null });
-  }
+function detailsOf({ name, due_on }: MilestoneForm): MilestoneDetails {
+  return { name, due_on: due_on || null };
+}
+
+function NewMilestone({ onSave }: { onSave: OnSave }) {
+  const form = useSaveForm({
+    schema: milestoneFormSchema,
+    startValues: { name: "", due_on: "" },
+    onSave: (values) => onSave(detailsOf(values)),
+    isEmptiedAfterSaving: true,
+  });
   return (
-    <Form onSubmit={submit} aria-label={action}>
-      <FieldRow>
-        <TextField
-          label="Milestone"
-          name="name"
-          required
-          maxLength={200}
-          defaultValue={milestone?.name}
-        />
-        <TextField
-          label="Due date (optional)"
-          name="due_on"
-          type="date"
-          defaultValue={milestone?.due_on ?? ""}
-        />
-      </FieldRow>
-      <Button type="submit" disabled={isBusy}>
-        {action}
-      </Button>
-    </Form>
+    <SaveForm
+      form={form}
+      action="Add milestone"
+      errorTitle="We could not add the milestone"
+      variant="default"
+    >
+      <MilestoneFields field={form.field} />
+    </SaveForm>
+  );
+}
+
+type MilestoneDialogProps = { milestone: Milestone; onSave: OnSave; onClose: () => void };
+
+function MilestoneDialog({ milestone, onSave, onClose }: MilestoneDialogProps) {
+  const form = useSaveForm({
+    schema: milestoneFormSchema,
+    startValues: { name: milestone.name, due_on: milestone.due_on ?? "" },
+    onSave: async (values) => {
+      await onSave(detailsOf(values), milestone.id);
+      onClose();
+    },
+  });
+  return (
+    <FormDialog
+      title="Edit milestone"
+      action="Save milestone"
+      errorTitle="We could not save the milestone"
+      form={form}
+      onClose={onClose}
+    >
+      <MilestoneFields field={form.field} />
+    </FormDialog>
+  );
+}
+
+type FieldOf = ReturnType<typeof useSaveForm<MilestoneForm>>["field"];
+
+function MilestoneFields({ field }: { field: FieldOf }) {
+  return (
+    <FieldRow>
+      <TextField label="Milestone" required maxLength={200} {...field("name")} />
+      <TextField label="Due date (optional)" type="date" {...field("due_on")} />
+    </FieldRow>
   );
 }

@@ -13,7 +13,7 @@ import { Icon } from "@/components/icons/Icon";
 import { type Crumb, PageHeader } from "@/components/layout/Page";
 import { StateTag } from "@/components/records/StateTag";
 import { STATE_LOOKS } from "@/components/records/states";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { ClaimForm, type NewClaim } from "./ClaimForm";
 import type { Claim, Meaning } from "./claims";
 import styles from "./claims.module.css";

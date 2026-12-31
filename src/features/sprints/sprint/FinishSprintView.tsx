@@ -11,7 +11,7 @@ import { Icon } from "@/components/icons/Icon";
 import { PageHeader, Section } from "@/components/layout/Page";
 import screen from "@/components/layout/screen.module.css";
 import { StateTag } from "@/components/records/StateTag";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { type Finishing, type SprintTicket, unfinished } from "../data/plan";
 
 type FinishSprintViewProps = {

@@ -7,7 +7,7 @@ import { Icon } from "@/components/icons/Icon";
 import { PageHeader, Split } from "@/components/layout/Page";
 import { StepPath } from "@/components/layout/StepPath";
 import { DecisionStrip, WhyStrip } from "@/components/records/Trail";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { DecisionPanel } from "./DecisionPanel";
 import { Changes, ChecksAndRuns, Commits, Told } from "./ReviewMain";
 import type { Decision, ReviewData, ReviewPlaces } from "./reviews";

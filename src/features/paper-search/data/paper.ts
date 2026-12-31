@@ -1,24 +1,33 @@
+/** Papers as the server sends them, and the words for them. */
+
+import { z } from "zod";
+import { webLinkOrNull } from "@/core/safeLink";
+
 /** A paper as shown in lists. Unknown is `null`, never zero. */
-export type PaperSummary = {
-  id: string;
-  title: string | null;
-  year: number | null;
-  authors: string[];
-  venue: string | null;
-  cited_by_count: number | null;
-  retracted: boolean | null;
-  doi: string | null;
-  source_url: string;
-};
+const summarySchema = z.object({
+  id: z.string(),
+  title: z.string().nullable(),
+  year: z.number().nullable(),
+  authors: z.array(z.string()),
+  venue: z.string().nullable(),
+  cited_by_count: z.number().nullable(),
+  retracted: z.boolean().nullable(),
+  doi: webLinkOrNull,
+  source_url: webLinkOrNull,
+});
 
-export type Paper = PaperSummary & {
-  abstract: string | null;
-  open_url: string | null;
-  reference_ids: string[];
-  fetched_at: string;
-};
+export const paperSchema = summarySchema.extend({
+  abstract: z.string().nullable(),
+  open_url: webLinkOrNull,
+  reference_ids: z.array(z.string()),
+  fetched_at: z.string(),
+});
 
-export type PaperList = { total: number; papers: PaperSummary[] };
+export const paperListSchema = z.object({ total: z.number(), papers: z.array(summarySchema) });
+
+export type PaperSummary = z.infer<typeof summarySchema>;
+export type Paper = z.infer<typeof paperSchema>;
+export type PaperList = z.infer<typeof paperListSchema>;
 
 export function titleOf(paper: PaperSummary): string {
   return paper.title ?? "Untitled paper";

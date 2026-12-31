@@ -6,7 +6,7 @@ import { Dialog } from "@/components/feedback/Dialog";
 import { LoadedView } from "@/components/feedback/LoadedView";
 import { Choice, TextField } from "@/components/forms/Form";
 import { PageHeader, Section } from "@/components/layout/Page";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { formatDayOf, formatMoment } from "@/core/dates";
 import type { AutomaticBackup, BackupData, StoredBackup } from "./accounts";
 import styles from "./accounts.module.css";

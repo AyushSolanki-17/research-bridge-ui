@@ -1,4 +1,4 @@
-import type { ProjectKind } from "@/features/projects/data/project";
+import type { ProjectKind } from "@/features/projects";
 import { menuGroups } from "@/shell/menuGroups";
 import { ProjectMenu } from "@/shell/ProjectMenu";
 import { samplePlaces } from "@/shell/samples";

@@ -1,3 +1,4 @@
+import type { UseFormRegisterReturn } from "react-hook-form";
 import {
   Choice,
   ChoiceGroup,
@@ -6,106 +7,66 @@ import {
   TextAreaField,
   TextField,
 } from "@/components/forms/Form";
-import type { Project } from "@/features/projects/data/project";
-import type { Sprint } from "@/features/sprints/data/sprint";
-import { fetchTickets } from "./data/api";
-import {
-  findByKeys,
-  PRIORITY_NAMES,
-  type Priority,
-  SIDE_NAMES,
-  type Side,
-  sidesOf,
-  type Ticket,
-  type TicketDetails,
-} from "./data/ticket";
-import type { TicketDialogProps } from "./TicketDialog";
+import type { Project } from "@/features/projects";
+import type { Sprint } from "@/features/sprints";
+import { PRIORITY_NAMES, prioritySchema, SIDE_NAMES, sidesOf } from "./data/ticket";
+import type { TicketForm } from "./data/ticketForm";
 
-const PRIORITIES: Priority[] = ["high", "normal", "low"];
+type TicketFieldsProps = {
+  project: Project;
+  sprints: Sprint[];
+  field: (name: keyof TicketForm) => UseFormRegisterReturn & { error: string | undefined };
+};
 
-export function TicketFields({ project, sprints, ticket, filter }: TicketDialogProps) {
+export function TicketFields({ project, sprints, field }: TicketFieldsProps) {
   const key = `${project.short_name}-1`;
   return (
     <>
-      <TextField label="Title" name="title" required maxLength={200} defaultValue={ticket?.title} />
-      <SideField project={project} chosen={ticket?.side ?? filter?.side} />
+      <TextField label="Title" required maxLength={200} {...field("title")} />
+      <SideField project={project} field={field} />
       {project.parts.includes("research") && (
-        <TextField
-          label="Reason (optional)"
-          name="reason"
-          maxLength={5000}
-          defaultValue={ticket?.reason}
-        />
+        <TextField label="Reason (optional)" maxLength={5000} {...field("reason")} />
       )}
-      <TextAreaField
-        label="Checks, one on each line"
-        name="checks"
-        rows={3}
-        defaultValue={ticket?.checks.join("\n")}
-      />
+      <TextAreaField label="Checks, one on each line" rows={3} {...field("checks")} />
       <TextAreaField
         label="Description (optional)"
-        name="description"
         rows={4}
         maxLength={20000}
-        defaultValue={ticket?.description}
+        {...field("description")}
       />
-      <PlanFields
-        sprints={sprints}
-        ticket={ticket}
-        sprintId={ticket?.sprint?.id ?? filter?.sprint}
-      />
+      <PlanFields sprints={sprints} field={field} />
       <TextField
         label="Needs these tickets first (optional)"
-        name="needs"
         placeholder={`${key}, ${project.short_name}-2`}
-        defaultValue={ticket?.needs.map((need) => need.key).join(", ")}
+        {...field("needs")}
       />
-      <TextField
-        label="Part of ticket (optional)"
-        name="parent"
-        placeholder={key}
-        defaultValue={ticket?.parent?.key}
-      />
+      <TextField label="Part of ticket (optional)" placeholder={key} {...field("parent")} />
     </>
   );
 }
 
-function SideField({ project, chosen }: { project: Project; chosen: Side | undefined }) {
+function SideField({ project, field }: Pick<TicketFieldsProps, "project" | "field">) {
+  const { error, ...side } = field("side");
   return (
-    <ChoiceGroup legend="Side">
-      {sidesOf(project).map((side) => (
-        <Choice
-          key={side}
-          type="radio"
-          name="side"
-          value={side}
-          required
-          label={SIDE_NAMES[side]}
-          defaultChecked={side === chosen}
-        />
+    <ChoiceGroup legend="Side" error={error}>
+      {sidesOf(project).map((name) => (
+        <Choice key={name} type="radio" value={name} label={SIDE_NAMES[name]} {...side} />
       ))}
     </ChoiceGroup>
   );
 }
 
-type PlanFieldsProps = {
-  sprints: Sprint[];
-  ticket: Ticket | undefined;
-  sprintId: string | undefined;
-};
-
-function PlanFields({ sprints, ticket, sprintId }: PlanFieldsProps) {
+function PlanFields({ sprints, field }: Pick<TicketFieldsProps, "sprints" | "field">) {
   return (
     <FieldRow>
-      <SelectField label="Priority" name="priority" defaultValue={ticket?.priority ?? "normal"}>
-        {PRIORITIES.map((priority) => (
+      <SelectField label="Priority" {...field("priority")}>
+        {prioritySchema.options.map((priority) => (
           <option key={priority} value={priority}>
             {PRIORITY_NAMES[priority]}
           </option>
         ))}
       </SelectField>
-      <SelectField label="Sprint" name="sprint" defaultValue={sprintId ?? ""}>
+      <SelectField label="Sprint" {...field("sprint")}>
         <option value="">No sprint</option>
         {sprints.map((sprint) => (
           <option key={sprint.id} value={sprint.id}>
@@ -115,28 +76,4 @@ function PlanFields({ sprints, ticket, sprintId }: PlanFieldsProps) {
       </SelectField>
     </FieldRow>
   );
-}
-
-/** Reads the fields. Throws when a ticket that the person named does not exist. */
-export async function readDetails(form: FormData, projectId: string): Promise<TicketDetails> {
-  const read = (name: string) => String(form.get(name) ?? "").trim();
-  const [needs, parents] = [read("needs"), read("parent")];
-  const known = needs || parents ? await fetchTickets(projectId) : [];
-  const [parentId, ...otherParents] = findByKeys(parents, known);
-  if (otherParents.length > 0) throw new Error("A ticket can be part of only one other ticket.");
-  const side = (Object.keys(SIDE_NAMES) as Side[]).find((name) => name === read("side"));
-  return {
-    title: read("title"),
-    description: read("description"),
-    side: side ?? "shared",
-    checks: read("checks")
-      .split("\n")
-      .map((check) => check.trim())
-      .filter(Boolean),
-    priority: PRIORITIES.find((name) => name === read("priority")) ?? "normal",
-    ...(form.has("reason") && { reason: read("reason") }),
-    needs: findByKeys(needs, known),
-    parent_id: parentId ?? null,
-    sprint_id: read("sprint") || null,
-  };
 }

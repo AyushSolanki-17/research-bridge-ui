@@ -1,22 +1,17 @@
-"use client";
-
 import Link from "next/link";
 import { ButtonLink } from "@/components/actions/Button";
 import { Row, Rows } from "@/components/data/Rows";
 import { Tag } from "@/components/data/Tag";
-import { ErrorMessage, Loading, Note } from "@/components/feedback/Messages";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Note } from "@/components/feedback/Messages";
 import { PageHeader } from "@/components/layout/Page";
-import { useLoaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { Deadline } from "../Deadline";
-import { fetchProjects } from "../data/api";
 import { KIND_NAMES, type Project } from "../data/project";
 import styles from "../projects.module.css";
 
-/** Every project, with its next deadline. */
-export function ProjectsView() {
-  const { state } = useLoaded(fetchProjects);
-  if (state.status === "loading") return <Loading>Loading projects…</Loading>;
-  if (state.status === "failed") return <ErrorMessage error={state.error} />;
+/** View: every project, with its next deadline. */
+export function ProjectsView({ data }: { data: Loaded<Project[]> }) {
   return (
     <>
       <PageHeader
@@ -27,19 +22,31 @@ export function ProjectsView() {
           </ButtonLink>
         }
       />
-      {state.value.length === 0 && (
-        <Note>
-          There are no projects yet. Start one with a name and the goal you want to reach.
-        </Note>
-      )}
-      <div className={styles.list}>
-        <Rows>
-          {state.value.map((project) => (
-            <ProjectRow key={project.id} project={project} />
-          ))}
-        </Rows>
-      </div>
+      <LoadedView
+        data={data}
+        label="Loading projects…"
+        errorTitle="We could not load your projects"
+      >
+        {(projects) => <ProjectRows projects={projects} />}
+      </LoadedView>
     </>
+  );
+}
+
+function ProjectRows({ projects }: { projects: Project[] }) {
+  if (projects.length === 0) {
+    return (
+      <Note>There are no projects yet. Start one with a name and the goal you want to reach.</Note>
+    );
+  }
+  return (
+    <div className={styles.list}>
+      <Rows>
+        {projects.map((project) => (
+          <ProjectRow key={project.id} project={project} />
+        ))}
+      </Rows>
+    </div>
   );
 }
 

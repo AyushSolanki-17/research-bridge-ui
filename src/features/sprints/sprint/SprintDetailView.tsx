@@ -6,7 +6,7 @@ import { PageHeader, Split } from "@/components/layout/Page";
 import { type PathStep, StepPath } from "@/components/layout/StepPath";
 import screen from "@/components/layout/screen.module.css";
 import { StateTag } from "@/components/records/StateTag";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { formatDay } from "@/core/dates";
 import type { SprintDetail } from "../data/plan";
 import { SprintDetailSide } from "./SprintDetailSide";

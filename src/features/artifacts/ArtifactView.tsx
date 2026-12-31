@@ -3,7 +3,7 @@ import { LoadedView } from "@/components/feedback/LoadedView";
 import { Icon } from "@/components/icons/Icon";
 import { PageHeader, Split } from "@/components/layout/Page";
 import { MadeBy } from "@/components/records/MadeBy";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { formatMoment } from "@/core/dates";
 import { ArtifactContent, Comparison } from "./ArtifactContent";
 import { ArtifactNotes } from "./ArtifactNotes";

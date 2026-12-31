@@ -8,7 +8,7 @@ import { LoadedView } from "@/components/feedback/LoadedView";
 import { Note } from "@/components/feedback/Messages";
 import { type Crumb, PageHeader, Section, Split } from "@/components/layout/Page";
 import { StateTag } from "@/components/records/StateTag";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import {
   doneOf,
   type Epic,

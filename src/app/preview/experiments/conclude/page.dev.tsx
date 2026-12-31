@@ -2,7 +2,7 @@
 
 import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
 import { Variants } from "@/components/preview/Variants";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { type ConcludePage, ConcludeView } from "@/features/experiments/ConcludeView";
 import { SAMPLE_CONCLUDE, SAMPLE_CRUMBS, SAMPLE_NEXT } from "@/features/experiments/samples";
 

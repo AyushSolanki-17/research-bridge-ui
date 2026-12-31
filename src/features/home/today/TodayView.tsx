@@ -4,7 +4,7 @@ import { useState } from "react";
 import { LoadedView } from "@/components/feedback/LoadedView";
 import { Segmented } from "@/components/forms/Segmented";
 import { PageHeader, Split } from "@/components/layout/Page";
-import type { Loaded } from "@/core/api/useLoaded";
+import type { Loaded } from "@/core/api/loaded";
 import { formatDay } from "@/core/dates";
 import { describeWaiting, greeting } from "../data/summary";
 import type { Area, TodayData } from "../data/today";

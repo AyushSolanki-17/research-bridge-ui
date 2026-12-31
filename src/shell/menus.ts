@@ -4,7 +4,7 @@
  */
 
 import type { IconName } from "@/components/icons/Icon";
-import type { Part } from "@/features/projects/data/project";
+import type { Part } from "@/features/projects";
 import { type GroupName, type MenuPlace, menuGroups } from "./menuGroups";
 
 export type Place = {

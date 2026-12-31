@@ -1,22 +1,30 @@
-import { useCallback, useState } from "react";
+import type { ReactNode } from "react";
 import { Button } from "@/components/actions/Button";
-import { ErrorMessage, Loading, Note } from "@/components/feedback/Messages";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Note } from "@/components/feedback/Messages";
 import { Section } from "@/components/layout/Page";
-import { fetchCitations } from "../data/api";
+import type { Loaded } from "@/core/api/loaded";
 import type { Paper, PaperList } from "../data/paper";
-import { type Answer, useAnswer } from "../data/useAnswer";
 import { PaperRows } from "../PaperRows";
 import styles from "../papers.module.css";
 
 const PAPERS_PER_PAGE = 50;
 const LAST_PAGE = 200; // OpenAlex stops at 10,000 results.
 
-type Direction = "references" | "citations";
-type LinkedPapersProps = { paper: Paper; references: Answer<PaperList> };
+export type Direction = "references" | "citations";
+
+export type Linked = {
+  references: Loaded<PaperList>;
+  citations: Loaded<PaperList>;
+  citationPage: number;
+  direction: Direction;
+  onDirection: (direction: Direction) => void;
+  onCitationPage: (page: number) => void;
+};
 
 /** Two tabs: the papers this one cites, and the papers that cite it. */
-export function LinkedPapers({ paper, references }: LinkedPapersProps) {
-  const [direction, setDirection] = useState<Direction>("references");
+export function LinkedPapers({ paper, ...linked }: Linked & { paper: Paper }) {
+  const { direction, onDirection } = linked;
   const tabs: { id: Direction; label: string }[] = [
     { id: "references", label: `Papers it cites (${paper.reference_ids.length.toLocaleString()})` },
     {
@@ -32,61 +40,75 @@ export function LinkedPapers({ paper, references }: LinkedPapersProps) {
             key={tab.id}
             variant={tab.id === direction ? "primary" : "default"}
             aria-pressed={tab.id === direction}
-            onClick={() => setDirection(tab.id)}
+            onClick={() => onDirection(tab.id)}
           >
             {tab.label}
           </Button>
         ))}
       </div>
       {direction === "references" ? (
-        <References answer={references} />
+        <References data={linked.references} />
       ) : (
-        <Citations paperId={paper.id} />
+        <Citations
+          data={linked.citations}
+          page={linked.citationPage}
+          onPage={linked.onCitationPage}
+        />
       )}
     </Section>
   );
 }
 
-function References({ answer }: { answer: Answer<PaperList> }) {
-  const { data } = answer;
-  const missing = data ? data.total - data.papers.length : 0;
+function References({ data }: { data: Loaded<PaperList> }) {
+  return (
+    <LinkedList data={data} errorTitle="We could not load the papers it cites">
+      {({ total, papers }) =>
+        total > papers.length && (
+          <Note>{total - papers.length} listed in the record could not be found in OpenAlex.</Note>
+        )
+      }
+    </LinkedList>
+  );
+}
+
+type CitationsProps = { data: Loaded<PaperList>; page: number; onPage: (page: number) => void };
+
+function Citations({ data, page, onPage }: CitationsProps) {
+  const total = data.status === "ready" ? data.value.total : 0;
+  const pages = Math.min(Math.ceil(total / PAPERS_PER_PAGE), LAST_PAGE);
   return (
     <>
-      {missing > 0 && <Note>{missing} listed in the record could not be found in OpenAlex.</Note>}
-      <Results answer={answer} />
+      <LinkedList data={data} errorTitle="We could not load the papers that cite it" />
+      {pages > 1 && <PageButtons page={page} pages={pages} onChange={onPage} />}
     </>
   );
 }
 
-function Citations({ paperId }: { paperId: string }) {
-  const [page, setPage] = useState(1);
-  const load = useCallback(
-    (signal: AbortSignal) => fetchCitations(paperId, page, signal),
-    [paperId, page],
-  );
-  const answer = useAnswer(load);
-  const pages = Math.min(Math.ceil((answer.data?.total ?? 0) / PAPERS_PER_PAGE), LAST_PAGE);
-  return (
-    <>
-      <Results answer={answer} />
-      {pages > 1 && <PageButtons page={page} pages={pages} onChange={setPage} />}
-    </>
-  );
-}
+type LinkedListProps = {
+  data: Loaded<PaperList>;
+  errorTitle: string;
+  /** Says something about the list, above it. */
+  children?: (list: PaperList) => ReactNode;
+};
 
-/** Loading, failed, empty or a list. */
-function Results({ answer }: { answer: Answer<PaperList> }) {
-  const { data, error } = answer;
-  if (error) return <ErrorMessage error={error} />;
-  if (!data) return <Loading>Loading papers…</Loading>;
-  if (data.total === 0) {
-    return (
-      <Note>
-        OpenAlex lists none. That can mean its record is incomplete, not that there are none.
-      </Note>
-    );
-  }
-  return <PaperRows papers={data.papers} />;
+/** Loading, failed, empty or a list. The rest of the page keeps working. */
+function LinkedList({ data, errorTitle, children }: LinkedListProps) {
+  return (
+    <LoadedView data={data} label="Loading papers…" errorTitle={errorTitle}>
+      {(list) => (
+        <>
+          {children?.(list)}
+          {list.total === 0 ? (
+            <Note>
+              OpenAlex lists none. That can mean its record is incomplete, not that there are none.
+            </Note>
+          ) : (
+            <PaperRows papers={list.papers} />
+          )}
+        </>
+      )}
+    </LoadedView>
+  );
 }
 
 type PageButtonsProps = { page: number; pages: number; onChange: (page: number) => void };

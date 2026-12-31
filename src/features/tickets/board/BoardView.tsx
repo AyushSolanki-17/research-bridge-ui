@@ -1,42 +1,48 @@
-"use client";
-
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Button } from "@/components/actions/Button";
-import { ErrorMessage, Loading, Note } from "@/components/feedback/Messages";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Note } from "@/components/feedback/Messages";
 import { PageHeader } from "@/components/layout/Page";
-import { STATES, type Ticket } from "../data/ticket";
+import type { Loaded } from "@/core/api/loaded";
+import type { Project } from "@/features/projects";
+import type { Sprint } from "@/features/sprints";
+import { STATES, type Ticket, type TicketFilter, type TicketMove } from "../data/ticket";
+import { newTicketForm, type TicketForm } from "../data/ticketForm";
 import { TicketDialog } from "../TicketDialog";
 import styles from "../tickets.module.css";
 import { BoardColumn, type Place } from "./BoardColumn";
-import { BoardFilter, readFilter } from "./BoardFilter";
-import { useBoard } from "./useBoard";
+import { BoardFilter } from "./BoardFilter";
 import { useDrag } from "./useDrag";
+import { useKeepFocus } from "./useKeepFocus";
 
-/** The tickets of a project in four columns. */
-export function BoardView({ projectId }: { projectId: string }) {
-  const address = useSearchParams();
-  const router = useRouter();
-  const path = usePathname();
-  const filter = readFilter(new URLSearchParams(address.toString()));
-  const board = useBoard(projectId, filter);
-  const drag = useDrag(board.tickets, (ticket, place) => board.move({ ticket, ...place }));
+type Frame = { project: Project; sprints: Sprint[] };
+
+type BoardProps = {
+  tickets: Loaded<Ticket[]>;
+  filter: TicketFilter;
+  isMoving: boolean;
+  onFilter: (filter: TicketFilter) => void;
+  onMove: (move: TicketMove) => void;
+  onSave: (form: TicketForm) => Promise<unknown>;
+};
+
+/** View: the tickets of a project in four columns. */
+export function BoardView({ frame, ...board }: BoardProps & { frame: Loaded<Frame> }) {
+  return (
+    <LoadedView
+      data={frame}
+      label="Loading the board…"
+      errorTitle="We could not load the board"
+      wayOut={{ label: "Open your projects", href: "/projects" }}
+    >
+      {(value) => <Board {...value} {...board} />}
+    </LoadedView>
+  );
+}
+
+function Board({ project, sprints, filter, onFilter, onSave, ...board }: Frame & BoardProps) {
   const [isAdding, setIsAdding] = useState(false);
-
-  if (board.frame.status === "loading") return <Loading>Loading the board…</Loading>;
-  if (board.frame.status === "failed") return <ErrorMessage error={board.frame.error} />;
-  const { project, sprints } = board.frame.value;
-
-  function choose(name: string, value: string) {
-    const chosen = new URLSearchParams(address.toString());
-    if (value) chosen.set(name, value);
-    else chosen.delete(name);
-    router.replace(`${path}?${chosen}`, { scroll: false });
-  }
-
-  const move = (ticket: Ticket, place: Place) =>
-    board.move({ ticket, ...place }, { keepFocus: true });
-
+  const hasReason = project.parts.includes("research");
   return (
     <>
       <PageHeader
@@ -51,42 +57,64 @@ export function BoardView({ projectId }: { projectId: string }) {
           </Button>
         }
       />
-      <BoardFilter project={project} sprints={sprints} filter={filter} onChoose={choose} />
-      {board.error && <ErrorMessage error={board.error} />}
-      <p role="status" className={styles.news}>
-        {board.news}
-      </p>
-      {board.state.status === "loading" && <Loading>Loading the tickets…</Loading>}
-      {board.state.status === "failed" && <ErrorMessage error={board.state.error} />}
-      {board.state.status === "ready" && board.tickets.length === 0 && (
-        <Note>No tickets here. Add one, or show other tickets.</Note>
+      <BoardFilter project={project} sprints={sprints} filter={filter} onChoose={onFilter} />
+      <LoadedView
+        data={board.tickets}
+        label="Loading the tickets…"
+        errorTitle="We could not load the tickets"
+      >
+        {(tickets) => <Columns {...board} tickets={tickets} showReason={hasReason} />}
+      </LoadedView>
+      {isAdding && (
+        <TicketDialog
+          title="New ticket"
+          action="Add ticket"
+          project={project}
+          sprints={sprints}
+          startValues={newTicketForm(filter, hasReason)}
+          onSave={onSave}
+          onClose={() => setIsAdding(false)}
+        />
       )}
+    </>
+  );
+}
+
+type ColumnsProps = Pick<BoardProps, "isMoving" | "onMove"> & {
+  tickets: Ticket[];
+  showReason: boolean;
+};
+
+function Columns({ tickets, showReason, isMoving, onMove }: ColumnsProps) {
+  const drag = useDrag(tickets, (ticket, place) => onMove({ ticket, ...place }));
+  const keepFocusOn = useKeepFocus(tickets, isMoving);
+  const byState = useMemo(() => Map.groupBy(tickets, (ticket) => ticket.state), [tickets]);
+
+  function moveWithButton(ticket: Ticket, place: Place) {
+    keepFocusOn(ticket.id);
+    onMove({ ticket, ...place });
+  }
+
+  return (
+    <>
+      {tickets.length === 0 && <Note>No tickets here. Add one, or show other tickets.</Note>}
       <div className={styles.board}>
         {STATES.map((state) => (
           <BoardColumn
             key={state}
             state={state}
-            tickets={board.tickets.filter((ticket) => ticket.state === state)}
-            showReason={project.parts.includes("research")}
-            isBusy={board.isBusy}
+            tickets={byState.get(state) ?? []}
+            showReason={showReason}
+            isBusy={isMoving}
             target={drag.target?.to === state ? drag.target : undefined}
             onDragStart={drag.start}
             onDragOver={drag.aim}
             onDragEnd={drag.end}
             onDrop={drag.drop}
-            onMove={move}
+            onMove={moveWithButton}
           />
         ))}
       </div>
-      {isAdding && (
-        <TicketDialog
-          project={project}
-          sprints={sprints}
-          filter={filter}
-          onClose={() => setIsAdding(false)}
-          onSaved={board.reload}
-        />
-      )}
     </>
   );
 }

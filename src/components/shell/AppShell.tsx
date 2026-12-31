@@ -39,7 +39,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className={styles.app}>
       <nav className={`navd ${styles.rail}`} aria-label="Areas">
-        <Link href="/" className={styles.logo} aria-label="Research Bridge home">
+        <Link href="/" className={styles.logo} aria-label="RB — Research Bridge home">
           RB
         </Link>
         {AREAS.map((entry) => (

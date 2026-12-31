@@ -13,7 +13,7 @@ The parts are in [`src/components/ui`](../../src/components/ui).
 | `Chain` | The strip from question to paper section. A step without a record says "Not recorded" |
 | `LinkedRecords` | Linked records by kind, with "Add a link" |
 | `MadeBy` | A person, an agent and its model, a script or AI |
-| `Tabs`, `Menu`, `ReasonBox`, `CopyBox` | Controls that work with a keyboard |
+| `Tabs`, `Menu`, `FilterMenu`, `ReasonBox`, `CopyBox` | Controls that work with a keyboard |
 | `SidePanel` | The column of facts on the right |
 | `EmptyState`, `Skeleton` | Nothing yet, and still loading |
 | `Icon` | The line icons |

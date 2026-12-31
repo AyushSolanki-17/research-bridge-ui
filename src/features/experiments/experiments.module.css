@@ -1,0 +1,111 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.count {
+  margin-left: auto;
+  color: var(--mut);
+  font-size: var(--text-small);
+}
+
+.name {
+  display: flex;
+  flex-direction: column;
+  min-width: 10rem;
+  font-weight: 500;
+}
+
+.quiet {
+  color: var(--mut);
+  font-size: var(--text-small);
+  font-weight: 400;
+}
+
+.foot {
+  padding: var(--space-4) var(--space-6);
+  color: var(--mut);
+  font-size: var(--text-small);
+}
+
+.why {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) var(--space-6);
+  border-bottom: 1px solid var(--line);
+  color: var(--mut);
+  font-size: var(--text-small);
+  overflow-wrap: anywhere;
+}
+
+.why strong {
+  color: var(--ink2);
+}
+
+.warnings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--orgl);
+  background: var(--orgb);
+  overflow-wrap: anywhere;
+}
+
+.warnings strong {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.text {
+  max-width: 84ch;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.results li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  padding: var(--space-2) 0;
+  overflow-wrap: anywhere;
+}
+
+.results li + li {
+  border-top: 1px solid var(--line2);
+}
+
+.results strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.problem {
+  padding: 0 var(--space-6);
+  color: var(--redt);
+}
+
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.change {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
+
+/* One choice on each line, so that each is read by itself. */
+.outcomes > fieldset {
+  flex-direction: column;
+}

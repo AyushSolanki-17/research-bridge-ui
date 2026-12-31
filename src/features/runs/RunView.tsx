@@ -12,6 +12,7 @@ import { type Correction, MarkNotValid, Recounted, RunHistory } from "./RunSide"
 import { RunState } from "./RunStatus";
 import {
   type ClaimUse,
+  hasOpenRecount,
   isCorrected,
   isNotRepeatable,
   type Run,
@@ -56,7 +57,6 @@ type RunPageProps = Omit<RunViewProps, "data"> & { data: RunPageData };
 
 function RunPage({ data, links, onCorrect, onInvalidate }: RunPageProps) {
   const { run, events, repeated, claims, reports } = data;
-  const hasRecountCard = run.recount !== null && run.recount.sent !== run.recount.counted;
   const canInvalidate = run.state !== "not_valid" && run.state !== "running";
   return (
     <>
@@ -95,7 +95,7 @@ function RunPage({ data, links, onCorrect, onInvalidate }: RunPageProps) {
               onInvalidate={onInvalidate}
             />
             <RunHistory run={run} />
-            {canInvalidate && !hasRecountCard && (
+            {canInvalidate && !hasOpenRecount(run) && (
               <div className={styles.sources}>
                 <MarkNotValid onInvalidate={onInvalidate} />
               </div>

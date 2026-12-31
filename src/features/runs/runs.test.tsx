@@ -69,6 +69,19 @@ describe("runs", () => {
     expect(screen.getByText("Accuracy changed from 81.4 to 80.1")).toBeDefined();
     expect(screen.getByText("Accuracy counted again by us")).toBeDefined();
     expect(screen.queryByRole("button", { name: "Save correction" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Not valid" })).toBeDefined();
+  });
+
+  it("does not turn a non-http commit url into a link", () => {
+    show({
+      ...SAMPLE_PAGE,
+      run: {
+        ...SAMPLE_PAGE.run,
+        commit: { sha: "a41c9e200000", url: "javascript:alert(1)" },
+      },
+    });
+    expect(screen.queryByRole("link", { name: /a41c9e2/ })).toBeNull();
+    expect(screen.getByText("a41c9e2")).toBeDefined();
   });
 
   it("says why a run without a commit or seed looks different", () => {

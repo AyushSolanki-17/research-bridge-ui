@@ -163,6 +163,21 @@ export type CompareData = {
 
 export type StoredFile = RunFile & { run_number: number; run_href: string };
 
+/** Whether the run shows the correction form, which also holds the "Not valid" button. */
+export function hasOpenRecount(run: Run): boolean {
+  const recount = run.recount;
+  if (run.state !== "finished" || !recount || recount.sent === recount.counted) return false;
+  const result = run.results.find((item) => item.name === recount.name);
+  return result !== undefined && result.value !== recount.counted;
+}
+
+/** Whether a link from the server uses http or https. */
+export function isSafeHttpUrl(url: string): boolean {
+  if (!URL.canParse(url)) return false;
+  const protocol = new URL(url).protocol;
+  return protocol === "http:" || protocol === "https:";
+}
+
 /** The ending of a file name, such as "jsonl". */
 export function fileKind(name: string): string {
   const dot = name.lastIndexOf(".");

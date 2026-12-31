@@ -118,7 +118,7 @@ function KeyRow({ item, onRevoke }: { item: ScriptKey; onRevoke: () => void }) {
               Ended
             </Tag>
           )}
-          <Button size="small" aria-label={`Cancel the key ${item.name}`} onClick={onRevoke}>
+          <Button size="small" aria-label={`Cancel key ${item.name}`} onClick={onRevoke}>
             Cancel key
           </Button>
         </>

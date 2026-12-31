@@ -5,7 +5,14 @@ import { Note } from "@/components/ui/Messages";
 import { Section } from "@/components/ui/Page";
 import { KeyFacts, Row, Rows } from "@/components/ui/Rows";
 import { formatMoment } from "@/lib/dates";
-import { fileSize, type RecordRef, type Run, type RunEvent, shortHash } from "./runs";
+import {
+  fileSize,
+  isSafeHttpUrl,
+  type RecordRef,
+  type Run,
+  type RunEvent,
+  shortHash,
+} from "./runs";
 import styles from "./runs.module.css";
 
 /** What the script sent, one line for each event. */
@@ -37,13 +44,14 @@ function recordLink(record: RecordRef | null): ReactNode {
 function commitValue(run: Run): ReactNode {
   if (!run.commit) return "Not recorded";
   const sha = <code>{shortHash(run.commit.sha)}</code>;
-  const link = run.commit.url ? (
-    <a href={run.commit.url} rel="noreferrer">
-      {sha} in GitHub
-    </a>
-  ) : (
-    sha
-  );
+  const link =
+    run.commit.url && isSafeHttpUrl(run.commit.url) ? (
+      <a href={run.commit.url} rel="noreferrer">
+        {sha} in GitHub
+      </a>
+    ) : (
+      sha
+    );
   if (!run.has_uncommitted_changes) return link;
   return (
     <>

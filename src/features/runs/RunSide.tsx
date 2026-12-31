@@ -7,7 +7,7 @@ import { ReasonBox } from "@/components/ui/ReasonBox";
 import { Row, Rows } from "@/components/ui/Rows";
 import { formatMoment } from "@/lib/dates";
 import type { RepeatedAnswer, Run, RunResult } from "./runs";
-import { SOURCE_WORDS } from "./runs";
+import { hasOpenRecount, SOURCE_WORDS } from "./runs";
 import styles from "./runs.module.css";
 
 export type Correction = { result: string; value: number; reason: string };
@@ -24,7 +24,7 @@ export function Recounted({ run, repeated, onCorrect, onInvalidate }: RecountPro
   const recount = run.recount;
   if (!recount || recount.sent === recount.counted) return null;
   const result = run.results.find((item) => item.name === recount.name);
-  const isOpen = result !== undefined && result.value !== recount.counted;
+  const isOpen = hasOpenRecount(run);
   return (
     <Section title="We counted the score again" tone={isOpen ? "needs" : "plain"}>
       <p>
@@ -46,7 +46,7 @@ export function Recounted({ run, repeated, onCorrect, onInvalidate }: RecountPro
           </ul>
         </details>
       )}
-      {isOpen && run.state === "finished" && (
+      {isOpen && result && (
         <CorrectionForm
           result={result}
           value={recount.counted}

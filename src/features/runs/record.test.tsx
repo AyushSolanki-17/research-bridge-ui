@@ -43,6 +43,7 @@ describe("recording a run", () => {
   it("says when a key ends soon or has ended", () => {
     show({ ...SAMPLE_RECORD, keys: [ENDING_KEY] });
     expect(screen.getByText("Ends soon")).toBeDefined();
+    expect(screen.getByRole("button", { name: `Cancel key ${ENDING_KEY.name}` })).toBeDefined();
     expect(keyEnd("2020-01-01", new Date())).toBe("ended");
   });
 

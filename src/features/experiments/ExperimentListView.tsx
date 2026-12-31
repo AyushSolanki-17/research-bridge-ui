@@ -5,9 +5,9 @@ import { useState } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { DataTable } from "@/components/ui/DataTable";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { FilterMenu } from "@/components/ui/FilterMenu";
 import { Icon } from "@/components/ui/Icon";
 import { LoadedView } from "@/components/ui/LoadedView";
-import { Menu } from "@/components/ui/Menu";
 import { Note } from "@/components/ui/Messages";
 import { type Crumb, PageHeader } from "@/components/ui/Page";
 import { StateTag } from "@/components/ui/StateTag";
@@ -68,27 +68,6 @@ function matches(row: ExperimentRow, filters: Filters): boolean {
   );
 }
 
-type FilterProps = {
-  name: string;
-  choices: { value: string; label: string }[];
-  chosen: string | undefined;
-  onChoose: (value: string | undefined) => void;
-};
-
-function Filter({ name, choices, chosen, onChoose }: FilterProps) {
-  const current = choices.find((choice) => choice.value === chosen);
-  return (
-    <Menu
-      label={current ? `${name}: ${current.label}` : name}
-      name={`Filter by ${name.toLowerCase()}${current ? `, now ${current.label}` : ""}`}
-      items={[
-        { label: "All", onChoose: () => onChoose(undefined) },
-        ...choices.map(({ value, label }) => ({ label, onChoose: () => onChoose(value) })),
-      ]}
-    />
-  );
-}
-
 function choicesOf(looks: Record<string, readonly [string, ...unknown[]]>) {
   return Object.entries(looks).map(([value, [label]]) => ({ value, label }));
 }
@@ -121,19 +100,19 @@ function FilteredTable({ rows }: { rows: ExperimentRow[] }) {
   return (
     <>
       <div className={styles.filters}>
-        <Filter
+        <FilterMenu
           name="State"
           choices={choicesOf(STATE_LOOKS.experiment)}
           chosen={filters.state}
           onChoose={set("state")}
         />
-        <Filter
+        <FilterMenu
           name="Outcome"
           choices={choicesOf(STATE_LOOKS.outcome)}
           chosen={filters.outcome}
           onChoose={set("outcome")}
         />
-        <Filter
+        <FilterMenu
           name="Question"
           choices={questionsOf(rows)}
           chosen={filters.question}

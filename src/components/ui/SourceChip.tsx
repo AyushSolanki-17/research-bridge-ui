@@ -4,7 +4,7 @@ import styles from "./SourceChip.module.css";
 
 /** Where a statement or a number comes from. `href` opens that exact place. */
 export type Source =
-  | { kind: "paper"; paper: string; page: number; href: string }
+  | { kind: "paper"; paper: string; page: number | string; href: string }
   | { kind: "run"; run: string; value: string; href: string };
 
 export function SourceChip({ source }: { source: Source }) {

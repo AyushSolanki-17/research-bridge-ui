@@ -1,0 +1,35 @@
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  padding: var(--space-3) var(--space-6);
+  border-bottom: 1px solid var(--line);
+  color: var(--mut);
+  font-size: var(--text-small);
+}
+
+.counts b {
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.name {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 13rem;
+  font-weight: 500;
+}
+
+.note {
+  color: var(--mut);
+  font-size: var(--text-small);
+  font-weight: 400;
+}
+
+.again {
+  color: var(--orgt);
+  font-size: var(--text-small);
+  font-weight: 500;
+}

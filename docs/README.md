@@ -25,6 +25,9 @@ Start here to find how anything works.
 | [Shared parts and preview pages](features/shared-parts.md) | Working |
 | [First start and project kinds](features/first-start.md) | Screens only, not connected |
 | [Project settings and preferences](features/settings.md) | Screens only, not connected |
+| [Runs](features/runs.md) | Screens only, not connected |
+| [Keys for scripts](features/keys.md) | Screens only, not connected |
+| [Signing in and people](features/accounts.md) | Screens only, not connected |
 | [Questions, hypotheses and decisions](features/research.md) | Screens only, not connected |
 | [Experiments](features/experiments.md) | Screens only, not connected |
 | [Claims and their proof](features/claims.md) | Screens only, not connected |

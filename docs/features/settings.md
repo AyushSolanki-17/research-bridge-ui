@@ -12,7 +12,7 @@ A person changes a project's name, kind, repositories and keys, archives or dele
 ## Rules and limits
 
 - Deleting asks for the short name again.
-- A new key is shown once, with a button to copy it.
+- Keys for scripts are under "Run tracking", the same section as on the record screen. See [keys](keys.md).
 - The types are in [`settings.ts`](../../src/features/settings/settings.ts).
 
 ## Checks

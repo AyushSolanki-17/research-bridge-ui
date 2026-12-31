@@ -1,9 +1,9 @@
 /** What a person can set for one project, and for themselves. */
 
+import type { ScriptKey } from "@/features/keys/keys";
 import type { ProjectKind } from "@/features/projects/project";
 
 export type Repository = { id: string; name: string; detail: string };
-export type ScriptKey = { id: string; name: string; detail: string };
 
 export type ProjectSettings = {
   name: string;
@@ -13,6 +13,8 @@ export type ProjectSettings = {
   state: "active" | "archived";
   repositories: Repository[];
   keys: ScriptKey[];
+  /** The address that scripts send runs to. */
+  server_address: string;
 };
 
 export type SettingsDetails = Pick<ProjectSettings, "name" | "short_name" | "kind" | "uses_epics">;

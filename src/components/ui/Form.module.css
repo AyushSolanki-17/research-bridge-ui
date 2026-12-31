@@ -100,6 +100,11 @@
   transform: scale(1);
 }
 
+.choice input:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
 .choice input[type="radio"] {
   border-radius: 50%;
 }

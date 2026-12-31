@@ -4,6 +4,8 @@ import { useState } from "react";
 import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
 import { Variants } from "@/components/preview/Variants";
 import { Note } from "@/components/ui/Messages";
+import type { NewKey } from "@/features/keys/keys";
+import { NEW_KEY } from "@/features/keys/samples";
 import { ProjectSettingsView } from "@/features/settings/ProjectSettingsView";
 import { SAMPLE_SETTINGS } from "@/features/settings/samples";
 import type { ProjectSettings } from "@/features/settings/settings";
@@ -20,13 +22,13 @@ export default function ProjectSettingsPreview() {
     onSave: (details: object) => setLast(JSON.stringify(details)),
     onConnect: () => setLast("Connect"),
     onDisconnect: (id: string) => setLast(`Disconnect ${id}`),
-    onMakeKey: () => setLast("Make a key"),
+    onMakeKey: (request: object) => setLast(JSON.stringify(request)),
     onRevokeKey: (id: string) => setLast(`Revoke ${id}`),
     onArchive: () => setLast("Archive"),
     onUnarchive: () => setLast("Bring back"),
     onDelete: (name: string) => setLast(`Delete ${name}`),
   };
-  const view = (value: ProjectSettings, newKey?: string) => (
+  const view = (value: ProjectSettings, newKey?: NewKey) => (
     <ProjectSettingsView
       data={{ status: "ready", value }}
       {...(newKey && { newKey })}
@@ -38,7 +40,7 @@ export default function ProjectSettingsPreview() {
       <Variants
         variants={{
           Ready: view(SAMPLE_SETTINGS),
-          "New key": view(SAMPLE_SETTINGS, "rb_example_key_not_real"),
+          "New key": view(SAMPLE_SETTINGS, NEW_KEY),
           Empty: view({ ...SAMPLE_SETTINGS, repositories: [], keys: [] }),
           Archived: view({ ...SAMPLE_SETTINGS, state: "archived" }),
           "Long text": view(LONG),

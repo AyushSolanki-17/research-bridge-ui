@@ -1,5 +1,6 @@
 /** Made-up settings for the preview pages. */
 
+import { SAMPLE_KEY } from "@/features/keys/samples";
 import type { PreferencesData, ProjectSettings } from "./settings";
 
 export const SAMPLE_SETTINGS: ProjectSettings = {
@@ -12,7 +13,8 @@ export const SAMPLE_SETTINGS: ProjectSettings = {
     { id: "r1", name: "ldm-code", detail: "GitHub · read and write" },
     { id: "r2", name: "ldm-paper", detail: "GitHub · read only" },
   ],
-  keys: [{ id: "k1", name: "Lab workstation", detail: "Made 3 December · last used today" }],
+  keys: [SAMPLE_KEY],
+  server_address: "http://localhost:8000",
 };
 
 export const SAMPLE_PREFERENCES: PreferencesData = {

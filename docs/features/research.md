@@ -21,6 +21,10 @@ Each view gets its data and its save functions as props. A save function may ret
 - A decision is never edited. It can be replaced once; both stay visible.
 - Dropping a question asks for the reason.
 
+## Fields that the server must add
+
+The screens expect these, and the server does not send them yet. A question also has `answer_behind`: the IDs of the evidence and experiments behind its answer.
+
 ## Checks
 
 `src/features/research/research.test.tsx`. By hand: `make try`, then open the three previews at 1280px and 400px, in light and dark.

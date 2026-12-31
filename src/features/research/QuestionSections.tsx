@@ -102,15 +102,29 @@ export function EvidenceSoFar({ evidence, allHref }: { evidence: Evidence[]; all
 
 type AnswerProps = {
   question: Question;
+  /** The evidence and experiments that an answer can rest on. */
+  choices: { id: string; title: string }[];
   onWrite: () => void;
   onDrop: (reason: string) => Saved;
 };
 
-export function Answer({ question, onWrite, onDrop }: AnswerProps) {
+export function Answer({ question, choices, onWrite, onDrop }: AnswerProps) {
   if (question.state === "answered") {
     return (
       <Section title="Answer">
         <p className={styles.text}>{question.answer}</p>
+        {question.answer_behind.length > 0 && (
+          <>
+            <h3>Behind it</h3>
+            <ul className={styles.list}>
+              {question.answer_behind.map((id) => (
+                <li key={id} className={styles.text}>
+                  {choices.find((choice) => choice.id === id)?.title ?? "Record not found"}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </Section>
     );
   }

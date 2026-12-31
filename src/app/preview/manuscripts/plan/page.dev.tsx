@@ -18,7 +18,9 @@ const LONG: PaperPlan = {
 };
 
 export default function PaperPlanPreview() {
-  const view = (data: Loaded<PaperPlan>) => <PaperPlanView data={data} crumbs={SAMPLE_CRUMBS} />;
+  const view = (data: Loaded<PaperPlan>) => (
+    <PaperPlanView data={data} crumbs={SAMPLE_CRUMBS} onEditSection={() => undefined} />
+  );
   return (
     <Variants
       variants={{

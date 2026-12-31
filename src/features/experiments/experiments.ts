@@ -22,6 +22,8 @@ export type Experiment = {
   state: ExperimentState;
   outcome: Outcome | null;
   conclusion: string | null;
+  /** IDs of the runs that the conclusion rests on. */
+  based_on: string[];
   plan_version: number;
   warnings: string[];
   version: number;

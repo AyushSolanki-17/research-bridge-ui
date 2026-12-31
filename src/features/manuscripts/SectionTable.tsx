@@ -1,33 +1,39 @@
 import Link from "next/link";
+import { Button } from "@/components/ui/Button";
 import { DataTable } from "@/components/ui/DataTable";
 import { Icon } from "@/components/ui/Icon";
 import { StateTag } from "@/components/ui/StateTag";
 import { formatDay } from "@/lib/dates";
-import type { Section } from "./manuscripts";
+import type { Author, Section } from "./manuscripts";
 import styles from "./manuscripts.module.css";
 
-/** What is known about a section beyond the plan itself. */
-export type SectionDetail = {
-  href?: string;
-  question?: { text: string; href: string };
-  note?: string;
-  isChanged?: boolean;
-  who?: string;
-  due?: string;
-  claimsHref?: string;
-  unproved?: number;
+/** The addresses that belong to a section. */
+export type SectionLinks = { href?: string; claimsHref?: string };
+
+type Question = { id: string; text: string; href: string };
+
+type TableProps = {
+  sections: Section[];
+  authors: Author[];
+  questions: Question[];
+  links: Record<string, SectionLinks>;
+  onEdit: (section: Section) => void;
 };
 
-export type SectionDetails = Record<string, SectionDetail>;
+type NameProps = { section: Section; href: string | undefined; question: Question | undefined };
 
-function Name({ section, detail }: { section: Section; detail: SectionDetail }) {
+function Name({ section, href, question }: NameProps) {
   const title = `${section.order} ${section.name}`;
-  const { href, question, note, isChanged } = detail;
+  const unsourced = section.sentences_without_source;
   return (
     <span className={styles.name}>
       {href ? <Link href={href}>{title}</Link> : <span>{title}</span>}
-      {note && <span className={styles.note}>{note}</span>}
-      {isChanged && (
+      {unsourced > 0 && (
+        <span className={styles.note}>
+          {unsourced} {unsourced === 1 ? "sentence" : "sentences"} without a source
+        </span>
+      )}
+      {section.read_again && (
         <span className={styles.again}>
           <Icon name="refresh" />
           Read again: a claim changed
@@ -44,15 +50,15 @@ function Name({ section, detail }: { section: Section; detail: SectionDetail }) 
   );
 }
 
-function Claims({ section, detail }: { section: Section; detail: SectionDetail }) {
+function Claims({ section, href }: { section: Section; href: string | undefined }) {
   const count = section.claims.length;
   if (count === 0) return "0";
-  const words = detail.unproved ? `${count}, ${detail.unproved} without proof` : String(count);
-  return detail.claimsHref ? <Link href={detail.claimsHref}>{words}</Link> : words;
+  const unproved = section.claims_without_proof;
+  const words = unproved ? `${count}, ${unproved} without proof` : String(count);
+  return href ? <Link href={href}>{words}</Link> : words;
 }
 
-export function SectionTable({ sections, details }: TableProps) {
-  const detailOf = (section: Section) => details[section.id] ?? {};
+export function SectionTable({ sections, authors, questions, links, onEdit }: TableProps) {
   return (
     <DataTable
       label="Sections"
@@ -61,7 +67,13 @@ export function SectionTable({ sections, details }: TableProps) {
       columns={[
         {
           heading: "Section",
-          cell: (section) => <Name section={section} detail={detailOf(section)} />,
+          cell: (section) => (
+            <Name
+              section={section}
+              href={links[section.id]?.href}
+              question={questions.find((item) => item.id === section.question_id)}
+            />
+          ),
         },
         {
           heading: "State",
@@ -71,21 +83,34 @@ export function SectionTable({ sections, details }: TableProps) {
             </span>
           ),
         },
-        { heading: "Who", cell: (section) => detailOf(section).who ?? "Not set" },
+        {
+          heading: "Who",
+          cell: (section) =>
+            authors.find((author) => author.id === section.writer_id)?.name ?? "Not set",
+        },
         {
           heading: "Claims",
-          cell: (section) => <Claims section={section} detail={detailOf(section)} />,
+          cell: (section) => <Claims section={section} href={links[section.id]?.claimsHref} />,
         },
         {
           heading: "Due",
-          cell: (section) => {
-            const due = detailOf(section).due;
-            return <span className={styles.whole}>{due ? formatDay(due) : "Not set"}</span>;
-          },
+          cell: ({ due }) => (
+            <span className={styles.whole}>{due ? formatDay(due) : "Not set"}</span>
+          ),
+        },
+        {
+          heading: "Plan",
+          cell: (section) => (
+            <Button
+              size="small"
+              aria-label={`Edit ${section.order} ${section.name}`}
+              onClick={() => onEdit(section)}
+            >
+              Edit
+            </Button>
+          ),
         },
       ]}
     />
   );
 }
-
-type TableProps = { sections: Section[]; details: SectionDetails };

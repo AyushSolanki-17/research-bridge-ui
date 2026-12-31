@@ -22,17 +22,14 @@ import { PaperSides } from "./PaperSides";
 export type NoteRow = {
   note: Note;
   author: string;
-  /** The ticket or question the note belongs to. */
-  link?: { id: string; label: string; href: string };
 };
 
 export type PaperPage = {
   paper: Paper;
   href: string;
   notes: NoteRow[];
-  questions: { id: string; text: string }[];
-  questionHref?: string;
-  targets: { id: string; label: string }[];
+  questions: { id: string; text: string; href: string }[];
+  tickets: { id: string; key: string; href: string }[];
 };
 
 export type PaperActions = {
@@ -82,13 +79,12 @@ function ReadyPaper({ page, crumbs = [], onAddNote, onLinkQuestion, onRemove }: 
           <>
             <div ref={form}>
               <Section title="New note">
-                <NoteForm targets={page.targets} onSave={onAddNote} />
+                <NoteForm targets={targetsOf(page)} onSave={onAddNote} />
               </Section>
             </div>
             <PaperSides
               paper={page.paper}
               questions={page.questions}
-              {...(page.questionHref && { questionHref: page.questionHref })}
               onLinkQuestion={onLinkQuestion}
             />
           </>
@@ -103,17 +99,33 @@ function ReadyPaper({ page, crumbs = [], onAddNote, onLinkQuestion, onRemove }: 
   );
 }
 
+/** What a note can belong to, and where each one is. */
+function targetsOf({ questions, tickets }: PaperPage) {
+  return [
+    ...questions.map(({ id, text, href }) => ({
+      id,
+      label: `Question: ${text}`,
+      href,
+      kind: "question" as const,
+    })),
+    ...tickets.map(({ id, key, href }) => ({ id, label: key, href, kind: "ticket" as const })),
+  ];
+}
+
 function Notes({ page }: { page: PaperPage }) {
   const [linked, setLinked] = useState<string>();
   if (page.notes.length === 0) return <Quiet>No notes on this paper yet.</Quiet>;
-  const links = new Map(page.notes.flatMap((row) => (row.link ? [[row.link.id, row.link]] : [])));
-  const shown = page.notes.filter((row) => !linked || row.link?.id === linked);
+  const targets = targetsOf(page);
+  const linkOf = ({ note }: NoteRow) =>
+    targets.find((target) => target.id === (note.ticket_id ?? note.question_id));
+  const used = targets.filter((target) => page.notes.some((row) => linkOf(row)?.id === target.id));
+  const shown = page.notes.filter((row) => !linked || linkOf(row)?.id === linked);
   return (
     <>
       <div className={styles.filters}>
         <FilterMenu
           name="Linked to"
-          choices={[...links.values()].map(({ id, label }) => ({ value: id, label }))}
+          choices={used.map(({ id, label }) => ({ value: id, label }))}
           chosen={linked}
           onChoose={setLinked}
         />
@@ -121,30 +133,34 @@ function Notes({ page }: { page: PaperPage }) {
           {notesIn(shown.length)}
         </span>
       </div>
-      {shown.map(({ note, author, link }) => (
-        <article key={note.id} className={styles.note}>
-          <p>{note.text}</p>
-          <div className={styles.marks}>
-            {note.page && (
-              <SourceChip
-                source={{
-                  kind: "paper",
-                  paper: page.paper.authors[0] ?? titleOf(page.paper),
-                  page: note.page,
-                  href: page.href,
-                }}
-              />
-            )}
-            {link && (
-              <Link href={link.href}>
-                <Tag tone="blue">{link.label}</Tag>
-              </Link>
-            )}
-            <MadeBy maker={{ by: "person", name: author }} />
-            <span>{formatDay(note.made_at.slice(0, 10))}</span>
-          </div>
-        </article>
-      ))}
+      {shown.map((row) => {
+        const { note, author } = row;
+        const link = linkOf(row);
+        return (
+          <article key={note.id} className={styles.note}>
+            <p>{note.text}</p>
+            <div className={styles.marks}>
+              {note.page && (
+                <SourceChip
+                  source={{
+                    kind: "paper",
+                    paper: page.paper.authors[0] ?? titleOf(page.paper),
+                    page: note.page,
+                    href: page.href,
+                  }}
+                />
+              )}
+              {link && (
+                <Link href={link.href}>
+                  <Tag tone="blue">{link.label}</Tag>
+                </Link>
+              )}
+              <MadeBy maker={{ by: "person", name: author }} />
+              <span>{formatDay(note.made_at.slice(0, 10))}</span>
+            </div>
+          </article>
+        );
+      })}
     </>
   );
 }

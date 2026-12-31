@@ -8,13 +8,12 @@ import { licenceOf, type Paper } from "./library";
 
 type PaperSidesProps = {
   paper: Paper;
-  questions: { id: string; text: string }[];
-  questionHref?: string;
+  questions: { id: string; text: string; href: string }[];
   onLinkQuestion: (questionId: string | null) => void | Promise<void>;
 };
 
 /** What is known about the paper, and the question it is read for. */
-export function PaperSides({ paper, questions, questionHref, onLinkQuestion }: PaperSidesProps) {
+export function PaperSides({ paper, questions, onLinkQuestion }: PaperSidesProps) {
   const [error, setError] = useState<Error>();
 
   const linked = questions.find((question) => question.id === paper.question_id);
@@ -37,8 +36,8 @@ export function PaperSides({ paper, questions, questionHref, onLinkQuestion }: P
           { name: "Venue", value: paper.venue ?? "Not known" },
           { name: "Licence", value: licenceOf(paper) },
           { name: "DOI", value: <a href={`https://doi.org/${paper.doi}`}>{paper.doi}</a> },
-          ...(linked && questionHref
-            ? [{ name: "Linked question", value: <Link href={questionHref}>{linked.text}</Link> }]
+          ...(linked
+            ? [{ name: "Linked question", value: <Link href={linked.href}>{linked.text}</Link> }]
             : []),
         ]}
       />

@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { ButtonLink } from "@/components/ui/Button";
+import { Dialog } from "@/components/ui/Dialog";
 import { LoadedView } from "@/components/ui/LoadedView";
 import { MadeBy } from "@/components/ui/MadeBy";
 import { Note } from "@/components/ui/Messages";
@@ -10,13 +12,21 @@ import { Row, Rows } from "@/components/ui/Rows";
 import { StateTag } from "@/components/ui/StateTag";
 import { formatDay } from "@/lib/dates";
 import type { Loaded } from "@/lib/useLoaded";
-import { countsOf, type Manuscript, wordsFor } from "./manuscripts";
+import {
+  countsOf,
+  type Manuscript,
+  type Section as PaperSection,
+  type SectionPlan,
+  wordsFor,
+} from "./manuscripts";
 import styles from "./manuscripts.module.css";
-import { type SectionDetails, SectionTable } from "./SectionTable";
+import { SectionForm } from "./SectionForm";
+import { type SectionLinks, SectionTable } from "./SectionTable";
 
 export type PaperPlan = {
   manuscript: Manuscript;
-  details: SectionDetails;
+  links: Record<string, SectionLinks>;
+  questions: { id: string; text: string; href: string }[];
   /** Claims that need a step, each with the step. */
   needsLook: { id: string; claim: string; why: string; action: { label: string; href: string } }[];
   /** The claims that rest on one run. */
@@ -26,18 +36,25 @@ export type PaperPlan = {
   dossierHref?: string;
 };
 
-type PaperPlanViewProps = { data: Loaded<PaperPlan>; crumbs?: Crumb[] };
+type PaperPlanViewProps = {
+  data: Loaded<PaperPlan>;
+  crumbs?: Crumb[];
+  onEditSection: (sectionId: string, plan: SectionPlan) => void | Promise<void>;
+};
 
 /** What is left before a paper can be sent, in counts. */
-export function PaperPlanView({ data, crumbs = [] }: PaperPlanViewProps) {
+export function PaperPlanView({ data, crumbs = [], onEditSection }: PaperPlanViewProps) {
   return (
     <LoadedView data={data} label="Loading the paper plan…">
-      {(plan) => <ReadyPlan plan={plan} crumbs={crumbs} />}
+      {(plan) => <ReadyPlan plan={plan} crumbs={crumbs} onEditSection={onEditSection} />}
     </LoadedView>
   );
 }
 
-function ReadyPlan({ plan, crumbs }: { plan: PaperPlan; crumbs: Crumb[] }) {
+type ReadyProps = Pick<PaperPlanViewProps, "onEditSection"> & { plan: PaperPlan; crumbs: Crumb[] };
+
+function ReadyPlan({ plan, crumbs, onEditSection }: ReadyProps) {
+  const [editing, setEditing] = useState<PaperSection>();
   const { manuscript, dossierHref } = plan;
   const due = manuscript.deadline ? `due ${formatDay(manuscript.deadline)}` : "no deadline";
   return (
@@ -66,15 +83,32 @@ function ReadyPlan({ plan, crumbs }: { plan: PaperPlan; crumbs: Crumb[] }) {
         {manuscript.sections.length === 0 ? (
           <Note>This paper has no sections yet.</Note>
         ) : (
-          <SectionTable sections={manuscript.sections} details={plan.details} />
+          <SectionTable
+            sections={manuscript.sections}
+            authors={manuscript.authors}
+            questions={plan.questions}
+            links={plan.links}
+            onEdit={setEditing}
+          />
         )}
       </Split>
+      {editing && (
+        <Dialog title={`Plan ${editing.name}`} onClose={() => setEditing(undefined)}>
+          <SectionForm
+            section={editing}
+            authors={manuscript.authors}
+            questions={plan.questions}
+            onSave={(changes) => onEditSection(editing.id, changes)}
+            onDone={() => setEditing(undefined)}
+          />
+        </Dialog>
+      )}
     </>
   );
 }
 
-function toReadAgain({ details }: PaperPlan) {
-  const count = Object.values(details).filter((detail) => detail.isChanged).length;
+function toReadAgain({ manuscript }: PaperPlan) {
+  const count = manuscript.sections.filter((section) => section.read_again).length;
   return { count, words: count === 1 ? "section to read again" : "sections to read again" };
 }
 

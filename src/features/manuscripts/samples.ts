@@ -8,9 +8,24 @@ const section = (
   name: string,
   state: Section["state"] = "not_started",
   claims: string[] = [],
-): Section => ({ id: `s${order}`, name, order, state, claims });
+  more: Partial<Section> = {},
+): Section => ({
+  id: `s${order}`,
+  name,
+  order,
+  state,
+  claims,
+  writer_id: "a1",
+  due: null,
+  question_id: null,
+  read_again: false,
+  claims_without_proof: 0,
+  sentences_without_source: 0,
+  ...more,
+});
 
 const QUESTION = {
+  id: "q1",
   text: "Does windowed attention keep accuracy above 16k tokens?",
   href: "/projects/ldm/questions/q1",
 };
@@ -22,12 +37,21 @@ export const SAMPLE_PLAN: PaperPlan = {
     venue: "Journal of Text Systems",
     state: "writing",
     sections: [
-      section(1, "Introduction"),
-      section(2, "Earlier work", "draft"),
-      section(3, "Method", "ready", ["c5"]),
-      section(4, "Results", "draft", ["c1", "c2", "c3"]),
-      section(5, "Limits"),
-      section(6, "Conclusion"),
+      section(1, "Introduction", "not_started", [], { due: "2027-02-20" }),
+      section(2, "Earlier work", "draft", [], {
+        due: "2027-01-31",
+        question_id: "q1",
+        sentences_without_source: 1,
+      }),
+      section(3, "Method", "ready", ["c5"], { question_id: "q1" }),
+      section(4, "Results", "draft", ["c1", "c2", "c3"], {
+        due: "2027-01-31",
+        question_id: "q1",
+        read_again: true,
+        claims_without_proof: 1,
+      }),
+      section(5, "Limits", "not_started", [], { writer_id: "a2", due: "2027-02-20" }),
+      section(6, "Conclusion", "not_started", [], { due: "2027-03-01" }),
     ],
     authors: [
       { id: "a1", name: "Asha Rao", order: 1, role: "First author" },
@@ -43,27 +67,12 @@ export const SAMPLE_PLAN: PaperPlan = {
     ],
     version: 4,
   },
-  details: {
-    s1: { who: "Asha", due: "2027-02-20" },
-    s2: {
-      who: "Asha",
-      due: "2027-01-31",
-      note: "1 sentence without a source",
-      href: "/projects/ldm/paper/earlier-work",
-      question: QUESTION,
-    },
-    s3: { who: "Asha", question: QUESTION, claimsHref: "/projects/ldm/claims" },
-    s4: {
-      who: "Asha",
-      due: "2027-01-31",
-      isChanged: true,
-      question: QUESTION,
-      claimsHref: "/projects/ldm/claims",
-      unproved: 1,
-    },
-    s5: { who: "Tom", due: "2027-02-20" },
-    s6: { who: "Asha", due: "2027-03-01" },
+  links: {
+    s2: { href: "/projects/ldm/paper/earlier-work" },
+    s3: { claimsHref: "/projects/ldm/claims" },
+    s4: { claimsHref: "/projects/ldm/claims" },
   },
+  questions: [QUESTION],
   needsLook: [
     {
       id: "c3",
@@ -111,7 +120,8 @@ export const EMPTY_PLAN: PaperPlan = {
     authors: [],
     to_check: [],
   },
-  details: {},
+  links: {},
+  questions: [],
   needsLook: [],
   oneRun: [],
   beforeSending: [],

@@ -15,6 +15,8 @@ export type Question = {
   expected_output: string;
   assumptions: string;
   answer: string | null;
+  /** IDs of the evidence and experiments behind the answer. */
+  answer_behind: string[];
   dropped_because: string | null;
   version: number;
 };

@@ -1,18 +1,35 @@
 import { type FormEvent, useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { Form, TextAreaField, TextField } from "@/components/ui/Form";
+import { Form, SelectField, TextAreaField, TextField } from "@/components/ui/Form";
 import { ErrorMessage, Warning } from "@/components/ui/Messages";
+import type { Reasons } from "./epics";
 
-export type NewEpic = { title: string; goal: string; done_when: string; stop_when: string };
+export type NewEpic = {
+  title: string;
+  goal: string;
+  done_when: string;
+  stop_when: string;
+  question_id: string | null;
+  decision_id: string | null;
+};
 
-type EpicFormProps = {
+const EMPTY: NewEpic = {
+  title: "",
+  goal: "",
+  done_when: "",
+  stop_when: "",
+  question_id: null,
+  decision_id: null,
+};
+
+type EpicFormProps = Reasons & {
   /** A rejected promise keeps the form open with its words. */
   onSave: (epic: NewEpic) => void | Promise<void>;
   onDone: () => void;
 };
 
-export function EpicForm({ onSave, onDone }: EpicFormProps) {
-  const [epic, setEpic] = useState<NewEpic>({ title: "", goal: "", done_when: "", stop_when: "" });
+export function EpicForm({ questions, decisions, onSave, onDone }: EpicFormProps) {
+  const [epic, setEpic] = useState<NewEpic>(EMPTY);
   const [isMissing, setIsMissing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<Error>();
@@ -51,6 +68,30 @@ export function EpicForm({ onSave, onDone }: EpicFormProps) {
         value={epic.stop_when}
         onChange={set("stop_when")}
       />
+      <SelectField
+        label="Research question"
+        value={epic.question_id ?? ""}
+        onChange={(event) => setEpic({ ...epic, question_id: event.target.value || null })}
+      >
+        <option value="">No question</option>
+        {questions.map((item) => (
+          <option key={item.id} value={item.id}>
+            {item.title}
+          </option>
+        ))}
+      </SelectField>
+      <SelectField
+        label="Decision"
+        value={epic.decision_id ?? ""}
+        onChange={(event) => setEpic({ ...epic, decision_id: event.target.value || null })}
+      >
+        <option value="">No decision</option>
+        {decisions.map((item) => (
+          <option key={item.id} value={item.id}>
+            {item.title}
+          </option>
+        ))}
+      </SelectField>
       {isMissing && <Warning>Give the epic a name first.</Warning>}
       {error && <ErrorMessage error={error} />}
       <Button type="submit" variant="primary" disabled={isSaving}>

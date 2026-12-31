@@ -47,53 +47,44 @@ export const SAMPLE_PAPERS: PaperRow[] = [
   { paper: UNKNOWN, href: "/projects/ldm/papers/p3" },
 ];
 
-const LINKS = {
-  ticket: { id: "t13", label: "LDM-13", href: "/projects/ldm/tickets/t13" },
-  question: { id: "q1", label: "Question: windows above 16k", href: QUESTION.href },
-};
+type NoteLink = Partial<Pick<NoteRow["note"], "question_id" | "ticket_id">>;
 
-const note = (id: string, text: string, page: string | null, link?: NoteRow["link"]): NoteRow => ({
+const note = (id: string, text: string, page: string | null, link: NoteLink = {}): NoteRow => ({
   note: {
     id,
     text,
     page,
+    question_id: null,
+    ticket_id: null,
     made_by: "u1",
     made_at: "2026-12-05T10:00:00Z",
     version: 1,
+    ...link,
   },
   author: "Asha Rao",
-  ...(link && { link }),
 });
 
 export const SAMPLE_PAPER: PaperPage = {
   paper: WINDOWS,
   href: "/projects/ldm/papers/p1",
   notes: [
-    note(
-      "n1",
-      "Table 3 is what I need to repeat. Use the corrected values from March 2025.",
-      "6",
-      LINKS.ticket,
-    ),
-    note(
-      "n2",
-      "They assume facts are close together. Silva questions exactly this.",
-      "4",
-      LINKS.question,
-    ),
+    note("n1", "Table 3 is what I need to repeat. Use the corrected values from March 2025.", "6", {
+      ticket_id: "t13",
+    }),
+    note("n2", "They assume facts are close together. Silva questions exactly this.", "4", {
+      question_id: "q1",
+    }),
     note("n3", "Ask Lena whether 3 repeats are enough.", "5"),
     note("n4", "Overlapping windows are named as future work. Could be our next step.", null),
   ],
-  questions: [{ id: "q1", text: QUESTION.text }],
-  questionHref: QUESTION.href,
-  targets: [LINKS.question, LINKS.ticket],
+  questions: [{ id: "q1", ...QUESTION }],
+  tickets: [{ id: "t13", key: "LDM-13", href: "/projects/ldm/tickets/t13" }],
 };
 
 export const UNKNOWN_PAPER: PaperPage = {
   ...SAMPLE_PAPER,
   paper: UNKNOWN,
   notes: [],
-  questionHref: "",
 };
 
 export const SAMPLE_CRUMBS = [

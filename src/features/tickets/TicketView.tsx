@@ -14,20 +14,15 @@ import { fetchTicket } from "./api";
 import { TicketDialog } from "./TicketDialog";
 import { TicketLinks, TicketMarks } from "./TicketFacts";
 import { TicketHistory } from "./TicketHistory";
-import { type TicketLinked, TicketRecords } from "./TicketRecords";
+import { TicketRecords } from "./TicketRecords";
 import { TicketSteps } from "./TicketSteps";
 import type { TicketWithHistory } from "./ticket";
 import styles from "./tickets.module.css";
 
-type TicketViewProps = {
-  projectId: string;
-  ticketId: string;
-  /** Left out until the server's records are connected. */
-  linked?: TicketLinked;
-};
+type TicketViewProps = { projectId: string; ticketId: string };
 
 /** One ticket: what it is, its next step, what holds it up, and its history. */
-export function TicketView({ projectId, ticketId, linked }: TicketViewProps) {
+export function TicketView({ projectId, ticketId }: TicketViewProps) {
   const load = useCallback(
     async (signal?: AbortSignal) => {
       const [ticket, project, sprints] = await Promise.all([
@@ -64,7 +59,7 @@ export function TicketView({ projectId, ticketId, linked }: TicketViewProps) {
         aside={
           <>
             <TicketDetailsPanel ticket={ticket} project={project} />
-            {linked && <TicketRecords linked={linked} />}
+            {ticket.linked && <TicketRecords projectId={project.id} linked={ticket.linked} />}
           </>
         }
       >

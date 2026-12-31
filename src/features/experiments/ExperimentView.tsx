@@ -114,6 +114,15 @@ function ReadyExperiment({ page, crumbs = [], ...rest }: ReadyProps) {
   );
 }
 
+function namesOfRuns({ based_on }: Experiment, runs: Run[]): string {
+  return based_on
+    .map((id) => {
+      const run = runs.find((item) => item.id === id);
+      return run ? `Run ${run.number}` : "a run that was not found";
+    })
+    .join(", ");
+}
+
 function describeData({ name, version, place }: DataSource): string {
   return [name, version && `version ${version}`, place].filter(Boolean).join(", ");
 }
@@ -165,6 +174,7 @@ function Sides({
       <Section title="Conclusion">
         {experiment.outcome && <StateTag kind="outcome" state={experiment.outcome} />}
         {experiment.conclusion && <p className={styles.text}>{experiment.conclusion}</p>}
+        {experiment.based_on.length > 0 && <p>Based on {namesOfRuns(experiment, runs)}.</p>}
         {!experiment.conclusion && (
           <Note>Not written yet.{isStillRunning && " A run is still going."}</Note>
         )}

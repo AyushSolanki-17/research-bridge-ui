@@ -9,12 +9,19 @@ import { type Crumb, PageHeader, Section, Split } from "@/components/ui/Page";
 import { Row, Rows } from "@/components/ui/Rows";
 import { StateTag } from "@/components/ui/StateTag";
 import type { Loaded } from "@/lib/useLoaded";
-import { doneOf, type Epic, type SprintGroup, sprintState, ticketsOf } from "./epics";
+import {
+  doneOf,
+  type Epic,
+  type Reasons,
+  reasonsOf,
+  type SprintGroup,
+  sprintState,
+  ticketsOf,
+} from "./epics";
 import styles from "./epics.module.css";
 
-export type EpicPage = {
+export type EpicPage = Reasons & {
   epic: Epic;
-  why: { title: string; href: string }[];
   boardHref: string;
   addTicketHref: string;
   /** Turns a ticket's or sprint's ID into its address. */
@@ -36,6 +43,7 @@ export function EpicView({ data, crumbs = [] }: EpicViewProps) {
 
 function ReadyEpic({ page, crumbs }: { page: EpicPage; crumbs: Crumb[] }) {
   const { epic } = page;
+  const why = reasonsOf(epic, page);
   const { done, all } = doneOf(ticketsOf(epic));
   return (
     <>
@@ -53,10 +61,10 @@ function ReadyEpic({ page, crumbs }: { page: EpicPage; crumbs: Crumb[] }) {
           </>
         }
       />
-      {page.why.length > 0 && (
+      {why.length > 0 && (
         <div className={styles.why}>
           <strong>Why this exists</strong>
-          {page.why.map((reason) => (
+          {why.map((reason) => (
             <Link key={reason.href} href={reason.href}>
               {reason.title}
             </Link>

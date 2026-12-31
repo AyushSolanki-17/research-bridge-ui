@@ -17,6 +17,8 @@ export type Note = {
   id: string;
   text: string;
   page: string | null;
+  question_id: string | null;
+  ticket_id: string | null;
   made_by: string;
   made_at: string;
   version: number;

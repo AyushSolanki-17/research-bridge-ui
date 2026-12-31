@@ -8,7 +8,17 @@ export type Section = {
   order: number;
   state: keyof typeof STATE_LOOKS.section;
   claims: string[];
+  /** The ID of the author who writes it. */
+  writer_id: string | null;
+  due: string | null;
+  question_id: string | null;
+  /** A claim in it changed since it was last read. */
+  read_again: boolean;
+  claims_without_proof: number;
+  sentences_without_source: number;
 };
+
+export type SectionPlan = Pick<Section, "writer_id" | "due" | "question_id">;
 
 export type Author = { id: string; name: string; order: number; role: string };
 

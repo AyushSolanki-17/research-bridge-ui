@@ -1,10 +1,8 @@
 /** Made-up claims for the preview pages and tests. */
 
-import { createElement } from "react";
-import { StateTag } from "@/components/ui/StateTag";
 import type { ClaimList, ClaimRow } from "./ClaimListView";
 import type { ClaimPage } from "./ClaimView";
-import { type Claim, type ClaimFlag, FLAG_ADVICE, type Proof } from "./claims";
+import { type Claim, type ClaimFlag, type ClaimUse, FLAG_ADVICE, type Proof } from "./claims";
 
 const proof = (id: string, target: string, more: Partial<Proof> = {}): Proof => ({
   id,
@@ -92,8 +90,30 @@ export const EVERY_FLAG_CLAIMS: ClaimList = {
   ),
 };
 
+const USED_IN: ClaimUse[] = [
+  { kind: "section", id: "s4", title: "Section 4, Results", detail: "Paper plan", state: "draft" },
+  {
+    kind: "artifact",
+    id: "a1",
+    title: "Dossier, version 2",
+    detail: "Shared on 21 Dec",
+    state: null,
+  },
+  { kind: "epic", id: "ep1", title: "Long documents", detail: null, state: null },
+  { kind: "idea", id: "i1", title: "Overlap the windows by 64 tokens", detail: null, state: null },
+];
+
+const event = (id: string, text: string, detail: string, at: string) => ({ id, text, detail, at });
+
+const HISTORY = [
+  event("h3", "Result changed", "80.1 replaced 81.4", "2026-12-31T14:02:00Z"),
+  event("h2", "Proof linked", "Tanaka et al., by Asha", "2026-12-20T10:00:00Z"),
+  event("h1", "Claim written", "By Asha", "2026-12-20T09:00:00Z"),
+];
+
 export const SAMPLE_CLAIM: ClaimPage = {
-  claim: CHANGED_CLAIM,
+  claim: { ...CHANGED_CLAIM, used_in: USED_IN, history: HISTORY },
+  projectHref: "/projects/ldm",
   chain: [
     { kind: "question", record: { title: "Windowed attention above 16k", href: "#q" } },
     { kind: "decision", record: { title: "Use the LongForm dataset", href: "#d" } },
@@ -121,46 +141,6 @@ export const SAMPLE_CLAIM: ClaimPage = {
       target: { title: "Silva", href: "/papers/W2" },
     },
   ],
-  usedIn: [
-    {
-      kind: "Sections",
-      records: [
-        {
-          id: "s4",
-          title: "Section 4, Results",
-          detail: "Paper plan",
-          href: "/projects/ldm/paper",
-          end: createElement(StateTag, { kind: "section", state: "draft" }),
-        },
-      ],
-    },
-    {
-      kind: "Artifacts",
-      records: [
-        {
-          id: "a1",
-          title: "Dossier, version 2",
-          detail: "Shared on 21 Dec",
-          href: "/projects/ldm/artifacts/a1",
-        },
-      ],
-    },
-    {
-      kind: "Epic",
-      records: [{ id: "ep1", title: "Long documents", href: "/projects/ldm/epics/ep1" }],
-    },
-    {
-      kind: "Ideas",
-      records: [
-        { id: "i1", title: "Overlap the windows by 64 tokens", href: "/projects/ldm/ideas/i1" },
-      ],
-    },
-  ],
-  history: [
-    { id: "h3", title: "Result changed", detail: "80.1 replaced 81.4 · today, 14:02" },
-    { id: "h2", title: "Proof linked", detail: "Tanaka et al. · Asha, 20 Dec" },
-    { id: "h1", title: "Claim written", detail: "Asha, 20 Dec" },
-  ],
   questions: QUESTIONS,
   correctionHref: "/projects/ldm/runs/r7",
 };
@@ -168,7 +148,7 @@ export const SAMPLE_CLAIM: ClaimPage = {
 export const AGREED_CLAIM: ClaimPage = {
   ...SAMPLE_CLAIM,
   claim: {
-    ...CHANGED_CLAIM,
+    ...SAMPLE_CLAIM.claim,
     text: "Windowed attention halves memory with a loss of about two points.",
     flags: [],
     proofs: [proof("p1", "r7", { value_when_linked: "80.1", value_now: "80.1" }), PAPER_PROOF],
@@ -180,16 +160,14 @@ export const AGREED_CLAIM: ClaimPage = {
 
 export const EVERY_FLAG_CLAIM: ClaimPage = {
   ...SAMPLE_CLAIM,
-  claim: { ...CHANGED_CLAIM, flags: EVERY_FLAG },
+  claim: { ...SAMPLE_CLAIM.claim, flags: EVERY_FLAG },
 };
 
 export const UNPROVED_CLAIM: ClaimPage = {
   ...SAMPLE_CLAIM,
-  claim: NO_PROOF,
+  claim: { ...NO_PROOF, used_in: [], history: [] },
   chain: [{ kind: "question" }, { kind: "claim", record: { title: "Out of memory", href: "#c" } }],
   opposing: [],
-  usedIn: [],
-  history: [],
 };
 
 export const SAMPLE_CRUMBS = [

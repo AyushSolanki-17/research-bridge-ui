@@ -22,6 +22,7 @@ const question = (id: string, text: string, more: Partial<Question> = {}): Quest
   expected_output: "One table, one figure, one claim in section 4",
   assumptions: "A loss of up to one point is acceptable",
   answer: null,
+  answer_behind: [],
   dropped_because: null,
   version: 1,
   ...more,
@@ -43,6 +44,7 @@ export const ANSWERED_QUESTION = question(
 
 const DROPPED_QUESTION = question("q3", "Does the order of windows matter?", {
   state: "dropped",
+  answer_behind: [],
   dropped_because: "Outside this paper.",
 });
 

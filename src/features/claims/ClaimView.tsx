@@ -5,7 +5,6 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 import { Chain, type Step } from "@/components/ui/Chain";
 import { Dialog } from "@/components/ui/Dialog";
 import { Icon } from "@/components/ui/Icon";
-import { LinkedRecords, type RecordGroup } from "@/components/ui/LinkedRecords";
 import { LoadedView } from "@/components/ui/LoadedView";
 import { ErrorMessage, Note } from "@/components/ui/Messages";
 import { type Crumb, PageHeader, Section, Split } from "@/components/ui/Page";
@@ -15,19 +14,19 @@ import { Tag } from "@/components/ui/Tag";
 import type { Loaded } from "@/lib/useLoaded";
 import { ClaimForm, type NewClaim } from "./ClaimForm";
 import { Attention, CurrentValues } from "./ClaimSections";
-import { type Claim, changedProofs, proofsAgainst, proofsFor } from "./claims";
+import { ClaimUses } from "./ClaimUses";
+import { type ClaimWithHistory, changedProofs, proofsAgainst, proofsFor } from "./claims";
 import styles from "./claims.module.css";
 import { ProofList, ProofQuote, type Target, type Targets } from "./ProofList";
 
 export type ClaimPage = {
-  claim: Claim;
+  claim: ClaimWithHistory;
+  /** The address that the claim's uses are under. */
+  projectHref: string;
   chain: Step[];
   targets: Targets;
   /** A passage that may speak against the claim and is not linked yet. */
   opposing: { id: string; quote: string; page: string; target: Target }[];
-  /** Sections, artifacts, the epic and ideas that use the claim. */
-  usedIn: RecordGroup[];
-  history: { id: string; title: string; detail: string }[];
   questions: { id: string; text: string }[];
   /** Said once the claim and its proof agree again. */
   agreement?: string;
@@ -122,7 +121,11 @@ function ReadyClaim({ page, crumbs = [], ...actions }: ReadyProps) {
       <div className={styles.chain}>
         <Chain steps={page.chain} current="claim" />
       </div>
-      <Split aside={<Uses page={page} onAddLink={actions.onAddLink} />}>
+      <Split
+        aside={
+          <ClaimUses claim={claim} projectHref={page.projectHref} onAddLink={actions.onAddLink} />
+        }
+      >
         <Attention
           claim={claim}
           targets={targets}
@@ -176,25 +179,5 @@ function Against({ page, onLink }: { page: ClaimPage; onLink: (id: string) => vo
         </>
       )}
     </Section>
-  );
-}
-
-function Uses({ page, onAddLink }: { page: ClaimPage; onAddLink?: (() => void) | undefined }) {
-  return (
-    <>
-      <LinkedRecords
-        title="Used in"
-        groups={page.usedIn}
-        {...(onAddLink && { onAdd: onAddLink })}
-      />
-      <Section title="History">
-        {page.history.length === 0 && <Note>No history yet.</Note>}
-        <Rows>
-          {page.history.map((entry) => (
-            <Row key={entry.id} title={entry.title} detail={entry.detail} />
-          ))}
-        </Rows>
-      </Section>
-    </>
   );
 }

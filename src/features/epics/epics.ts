@@ -20,6 +20,8 @@ export type Epic = {
   goal: string;
   done_when: string;
   stop_when: string;
+  question_id: string | null;
+  decision_id: string | null;
   state: keyof typeof STATE_LOOKS.epic;
   stopped_reason: string | null;
   tickets_by_sprint: SprintGroup[];
@@ -27,6 +29,18 @@ export type Epic = {
   outcomes: Record<string, Outcome[]>;
   version: number;
 };
+
+/** A question or decision that an epic can exist for. */
+export type Reason = { id: string; title: string; href: string };
+
+export type Reasons = { questions: Reason[]; decisions: Reason[] };
+
+export function reasonsOf(epic: Epic, { questions, decisions }: Reasons): Reason[] {
+  return [
+    ...questions.filter((item) => item.id === epic.question_id),
+    ...decisions.filter((item) => item.id === epic.decision_id),
+  ];
+}
 
 export function doneOf(tickets: EpicTicket[]) {
   return { done: tickets.filter((ticket) => ticket.state === "done").length, all: tickets.length };

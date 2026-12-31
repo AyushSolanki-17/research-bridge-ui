@@ -35,6 +35,8 @@ const epic = (id: string, title: string, more: Partial<Epic> = {}): Epic => ({
   stop_when: "No size stays within one point after 3 runs each. That is a result too.",
   state: "in_progress",
   stopped_reason: null,
+  question_id: null,
+  decision_id: null,
   tickets_by_sprint: [],
   outcomes: {},
   version: 1,
@@ -42,6 +44,8 @@ const epic = (id: string, title: string, more: Partial<Epic> = {}): Epic => ({
 });
 
 const WINDOWED = epic("e1", "Windowed attention", {
+  question_id: "q1",
+  decision_id: "d0",
   tickets_by_sprint: [
     sprint("s1", "Working baseline", tickets(9, 4, 4)),
     sprint("s2", "Window experiments", tickets(13, 6, 1)),
@@ -52,14 +56,24 @@ const WINDOWED = epic("e1", "Windowed attention", {
   },
 });
 
-const WHY = { title: "Does windowed attention keep accuracy?", href: "/projects/ldm/questions/q1" };
+const REASONS = {
+  questions: [
+    {
+      id: "q1",
+      title: "Does windowed attention keep accuracy?",
+      href: "/projects/ldm/questions/q1",
+    },
+  ],
+  decisions: [{ id: "d0", title: "Use the LongForm dataset", href: "/projects/ldm/decisions/d0" }],
+};
 
 export const SAMPLE_EPICS: EpicList = {
+  ...REASONS,
   usesEpics: true,
   settingsHref: "/projects/ldm/settings",
   unplaced: { count: 2, href: "/projects/ldm/board" },
   rows: [
-    { epic: WINDOWED, href: "/projects/ldm/epics/e1", why: WHY },
+    { epic: WINDOWED, href: "/projects/ldm/epics/e1" },
     {
       epic: epic("e2", "Public release", {
         state: "not_started",
@@ -76,7 +90,7 @@ export const SAMPLE_EPICS: EpicList = {
 
 export const SAMPLE_EPIC: EpicPage = {
   epic: WINDOWED,
-  why: [WHY, { title: "Use the LongForm dataset", href: "/projects/ldm/decisions/d0" }],
+  ...REASONS,
   boardHref: "/projects/ldm/board",
   addTicketHref: "/projects/ldm/board",
   ticketHrefs: "/projects/ldm/tickets",
@@ -94,7 +108,6 @@ export const BIG_EPIC: EpicPage = {
 
 export const EMPTY_EPIC: EpicPage = {
   ...SAMPLE_EPIC,
-  why: [],
   epic: epic("e4", "A new goal", { state: "not_started", goal: "", done_when: "", stop_when: "" }),
 };
 

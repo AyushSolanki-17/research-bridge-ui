@@ -35,6 +35,20 @@ export type Claim = {
   version: number;
 };
 
+export type ClaimUse = {
+  kind: "section" | "artifact" | "epic" | "idea";
+  id: string;
+  title: string;
+  detail: string | null;
+  /** Only a section has one here. */
+  state: keyof typeof STATE_LOOKS.section | null;
+};
+
+export type ClaimEvent = { id: string; at: string; text: string; detail: string };
+
+/** One claim as its own page gets it. */
+export type ClaimWithHistory = Claim & { used_in: ClaimUse[]; history: ClaimEvent[] };
+
 /** One sentence for each flag: what is wrong, and the next step. */
 export const FLAG_ADVICE: Record<ClaimFlag, string> = {
   no_proof: "Nothing proves this claim yet: link a run result or a quote from a paper.",

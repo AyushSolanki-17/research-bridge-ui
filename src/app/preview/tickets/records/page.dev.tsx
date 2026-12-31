@@ -9,10 +9,10 @@ export default function TicketRecordsPreview() {
   return (
     <Variants
       variants={{
-        Ready: <TicketRecords linked={SAMPLE_LINKED} />,
-        "No links": <TicketRecords linked={{}} />,
+        Ready: <TicketRecords projectId="ldm" linked={SAMPLE_LINKED} />,
+        "No links": <TicketRecords projectId="ldm" linked={{}} />,
         "Long text": (
-          <TicketRecords linked={{ claims: [{ id: "c", title: LONG_TEXT, href: "#" }] }} />
+          <TicketRecords projectId="ldm" linked={{ claims: [{ id: "c", title: LONG_TEXT }] }} />
         ),
       }}
     />

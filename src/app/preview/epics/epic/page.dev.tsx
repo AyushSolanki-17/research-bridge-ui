@@ -8,7 +8,7 @@ import type { Loaded } from "@/lib/useLoaded";
 
 const LONG: EpicPage = {
   ...SAMPLE_EPIC,
-  why: [{ title: LONG_TEXT, href: "#" }],
+  questions: [{ id: "q1", title: LONG_TEXT, href: "#" }],
   epic: { ...SAMPLE_EPIC.epic, title: LONG_TEXT, goal: LONG_TEXT, stop_when: LONG_TEXT },
 };
 

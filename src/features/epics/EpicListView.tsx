@@ -13,13 +13,13 @@ import { Row, Rows } from "@/components/ui/Rows";
 import { StateTag } from "@/components/ui/StateTag";
 import type { Loaded } from "@/lib/useLoaded";
 import { EpicForm, type NewEpic } from "./EpicForm";
-import { type Epic, ticketsOf } from "./epics";
+import { type Epic, type Reasons, reasonsOf, ticketsOf } from "./epics";
 import styles from "./epics.module.css";
 import { Progress } from "./Progress";
 
-export type EpicRow = { epic: Epic; href: string; why?: { title: string; href: string } };
+export type EpicRow = { epic: Epic; href: string };
 
-export type EpicList = {
+export type EpicList = Reasons & {
   usesEpics: boolean;
   settingsHref: string;
   rows: EpicRow[];
@@ -55,9 +55,14 @@ export function EpicListView({ data, crumbs = [], onAdd }: EpicListViewProps) {
       <LoadedView data={data} label="Loading epics…">
         {(list) => (list.usesEpics ? <Epics list={list} /> : <TurnedOff list={list} />)}
       </LoadedView>
-      {isAdding && (
+      {isAdding && data.status === "ready" && (
         <Dialog title="New epic" onClose={() => setIsAdding(false)}>
-          <EpicForm onSave={onAdd} onDone={() => setIsAdding(false)} />
+          <EpicForm
+            questions={data.value.questions}
+            decisions={data.value.decisions}
+            onSave={onAdd}
+            onDone={() => setIsAdding(false)}
+          />
         </Dialog>
       )}
     </>
@@ -106,7 +111,7 @@ function Epics({ list }: { list: EpicList }) {
           Make one for a goal that takes more than one sprint.
         </EmptyState>
       ) : (
-        <EpicTable rows={rows} />
+        <EpicTable list={list} />
       )}
       <Split aside={<Explanation settingsHref={list.settingsHref} />}>
         {unplaced && unplaced.count > 0 && (
@@ -125,11 +130,11 @@ function Epics({ list }: { list: EpicList }) {
   );
 }
 
-function EpicTable({ rows }: { rows: EpicRow[] }) {
+function EpicTable({ list }: { list: EpicList }) {
   return (
     <DataTable
       label="Epics"
-      items={rows}
+      items={list.rows}
       keyOf={(row) => row.epic.id}
       columns={[
         {
@@ -143,12 +148,14 @@ function EpicTable({ rows }: { rows: EpicRow[] }) {
         },
         {
           heading: "Why",
-          cell: ({ why }) =>
-            why ? (
+          cell: ({ epic }) => {
+            const [why] = reasonsOf(epic, list);
+            return why ? (
               <Link href={why.href}>{why.title}</Link>
             ) : (
               <span className={styles.quiet}>Not linked</span>
-            ),
+            );
+          },
         },
         {
           heading: "Sprints",

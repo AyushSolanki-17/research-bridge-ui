@@ -22,6 +22,10 @@ The types, with the field names of the server, are in [`experiments.ts`](../../s
 - In "Based on", finished runs with a commit and a seed and no uncommitted code start ticked. Running and not valid runs are not offered.
 - The pages to plan an experiment and to record a run do not exist yet; the buttons only take their address.
 
+## Fields that the server must add
+
+The screens expect these, and the server does not send them yet. An experiment also has `based_on` (IDs of runs). A result has `range` and `run_count`, and a run has `settings` as names and values.
+
 ## Checks
 
 `src/features/experiments/experiments.test.tsx`. By hand: `make try`, then open the three previews at 1280px and 400px, in light and dark.

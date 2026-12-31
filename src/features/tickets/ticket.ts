@@ -39,7 +39,24 @@ export type HistoryLine = {
   changes: { field: string; before: FieldValue; after: FieldValue }[];
 };
 
-export type TicketWithHistory = Ticket & { history: HistoryLine[] };
+export type LinkedKind = "epic" | "notes" | "claims" | "runs" | "artifacts";
+
+export type TicketRecord = {
+  id: string;
+  title: string;
+  detail?: string | null;
+  /** A note is read on its paper's page. */
+  paper_id?: string;
+};
+
+/** What else belongs to a ticket. */
+export type TicketLinked = Partial<Record<LinkedKind, TicketRecord[]>>;
+
+export type TicketWithHistory = Ticket & {
+  history: HistoryLine[];
+  /** Left out by a server that does not send it yet. */
+  linked?: TicketLinked;
+};
 
 /** What a person writes about a ticket. */
 export type TicketDetails = Pick<

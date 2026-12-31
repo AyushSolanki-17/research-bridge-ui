@@ -113,7 +113,12 @@ function ReadyQuestion({ page, paths, crumbs = [], ...actions }: ReadyProps) {
           evidence={page.evidence}
           {...(page.allEvidenceHref && { allHref: page.allEvidenceHref })}
         />
-        <Answer question={question} onWrite={() => setOpen("answer")} onDrop={actions.onDrop} />
+        <Answer
+          question={question}
+          choices={behindChoices(page)}
+          onWrite={() => setOpen("answer")}
+          onDrop={actions.onDrop}
+        />
         <Section title="Claims from this question">
           <LinkedRows records={page.claims} empty="No claims from this question yet." />
         </Section>
@@ -128,6 +133,10 @@ function ReadyQuestion({ page, paths, crumbs = [], ...actions }: ReadyProps) {
   );
 }
 
+function behindChoices({ evidence, experiments }: QuestionPage) {
+  return [...evidence.map((item) => ({ id: item.id, title: item.quote })), ...experiments];
+}
+
 type DialogProps = QuestionActions & { open: Open; page: QuestionPage; onClose: () => void };
 
 function QuestionDialog({ open, page, onClose, ...actions }: DialogProps) {
@@ -139,13 +148,9 @@ function QuestionDialog({ open, page, onClose, ...actions }: DialogProps) {
     );
   }
   if (open === "answer") {
-    const choices = [
-      ...page.evidence.map((item) => ({ id: item.id, title: item.quote })),
-      ...page.experiments,
-    ];
     return (
       <Dialog title="Write an answer" onClose={onClose}>
-        <AnswerForm choices={choices} onSave={actions.onAnswer} onDone={onClose} />
+        <AnswerForm choices={behindChoices(page)} onSave={actions.onAnswer} onDone={onClose} />
       </Dialog>
     );
   }

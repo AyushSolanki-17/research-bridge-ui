@@ -23,6 +23,7 @@ const experiment = (id: string, title: string, more: Partial<Experiment> = {}): 
   state: "running",
   outcome: null,
   conclusion: null,
+  based_on: [],
   plan_version: 2,
   warnings: [],
   version: 3,
@@ -40,6 +41,7 @@ const BASELINE = experiment("x3", "Baseline with full attention", {
   state: "concluded",
   outcome: "supports",
   conclusion: "Full attention reaches 82.2 on LongForm at 16k.",
+  based_on: ["r8"],
   plan_version: 1,
 });
 const PLANNED = experiment("x4", "Overlapping windows", {

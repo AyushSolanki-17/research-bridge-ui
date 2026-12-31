@@ -124,3 +124,10 @@
     padding-inline: var(--space-5);
   }
 }
+
+.headingIcon {
+  display: inline-flex;
+  margin-right: var(--space-3);
+  vertical-align: -0.125rem;
+  color: var(--mut);
+}

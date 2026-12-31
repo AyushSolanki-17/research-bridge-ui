@@ -16,7 +16,15 @@ The parts are in [`src/components/ui`](../../src/components/ui).
 | `Tabs`, `Menu`, `FilterMenu`, `ReasonBox`, `CopyBox` | Controls that work with a keyboard |
 | `SidePanel` | The column of facts on the right |
 | `EmptyState`, `Skeleton` | Nothing yet, and still loading |
+| `StepPath` | The numbered strip above a screen that is one step of a longer way |
+| `DecisionStrip`, `WhyStrip` in [`Trail`](../../src/components/ui/Trail.tsx) | Which decision is open, and why its work exists |
+| `ReportedByAgent` | The mark on text that an agent wrote about its own work |
+| `FilterMenu` | A small button that narrows a list |
+| [`screen.module.css`](../../src/components/ui/screen.module.css) | Small layout classes: filter bar, stacked cell, note, counts |
 | `Icon` | The line icons |
+| `Tag` | A status in words. A known word gets its icon |
+| `Segmented` | A few views of one thing, side by side |
+| `AgentBlock` | The agent that speaks on a screen: picture, name and model |
 
 Preview pages are at `/preview/...` while developing, such as `/preview/shared/states`, `/preview/shared/controls` and `/preview/shared/records`. Each sample shows in the light and the dark colours, from [`Preview`](../../src/components/preview/Preview.tsx).
 

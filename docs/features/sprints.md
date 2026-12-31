@@ -14,6 +14,19 @@ A person sees which sprints can start and which wait, adds sprints and changes t
 - Tickets are put into a sprint in the ticket's own window.
 - A sprint cannot be deleted yet.
 
+## Planning screens (not connected)
+
+These take their data as props and can be seen only on their preview pages. The running sprints page is still `SprintsView`.
+
+| Screen | For | Preview |
+|---|---|---|
+| [`SprintFlowView`](../../src/features/sprints/SprintFlowView.tsx) | What can run together and what waits | `/preview/sprints/flow` |
+| [`SprintDetailView`](../../src/features/sprints/SprintDetailView.tsx) | One sprint, its epic, tickets, branches and pull requests | `/preview/sprints/sprint` |
+| [`FinishSprintView`](../../src/features/sprints/FinishSprintView.tsx) | Where unfinished tickets go | `/preview/sprints/finish` |
+| [`TimelineView`](../../src/features/sprints/TimelineView.tsx) | Sprints, milestones and paper deadlines, also as a list | `/preview/sprints/timeline` |
+
+The timeline can be shown by month or by week. Its warning offers "See options", which has no screen yet. A sprint cannot be finished while an agent works on one of its tickets. Tests: `src/features/sprints/plan.test.tsx`.
+
 ## Checks
 
 `src/features/sprints/sprints.test.tsx`. By hand: open the sprints of a project whose tickets need each other.

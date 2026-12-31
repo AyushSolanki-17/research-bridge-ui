@@ -1,7 +1,12 @@
 import type { ReactNode } from "react";
 import styles from "./DataTable.module.css";
 
-export type Column<Item> = { heading: string; cell: (item: Item) => ReactNode };
+export type Column<Item> = {
+  heading: string;
+  cell: (item: Item) => ReactNode;
+  /** Keeps the heading for screen readers only, as over a column of buttons. */
+  isHeadingHidden?: boolean;
+};
 
 type DataTableProps<Item> = {
   label: string;
@@ -20,7 +25,9 @@ export function DataTable<Item>({ label, items, columns, keyOf }: DataTableProps
           <tr>
             {columns.map((column) => (
               <th key={column.heading} scope="col">
-                {column.heading}
+                <span className={column.isHeadingHidden ? styles.hidden : undefined}>
+                  {column.heading}
+                </span>
               </th>
             ))}
           </tr>

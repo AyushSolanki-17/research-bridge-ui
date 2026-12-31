@@ -1,0 +1,209 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.5625rem;
+  padding: var(--space-2) var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.total {
+  display: flex;
+  gap: var(--space-3);
+  margin-left: auto;
+  color: var(--mut);
+  font-size: var(--text-small);
+}
+
+.line {
+  padding: var(--space-4) var(--space-6);
+  color: var(--mut);
+  font-size: var(--text-small);
+}
+
+.small {
+  color: var(--mut);
+  font-size: var(--text-small);
+  overflow-wrap: anywhere;
+}
+
+.long {
+  overflow-wrap: anywhere;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Long names would make a button wider than the screen. */
+.buttons button {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.asked {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+
+.asked svg {
+  flex: none;
+  color: var(--mut);
+}
+
+.stacked {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.stacked small {
+  color: var(--mut);
+  font-size: var(--text-small);
+  font-weight: 400;
+}
+
+/* A long title wraps inside its column and does not stretch the table. */
+.title {
+  display: inline-block;
+  max-width: 24rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.open {
+  width: fit-content;
+  min-height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.open:hover,
+.open[aria-pressed="true"] {
+  text-decoration: underline;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17.5rem, 100%), 1fr));
+  gap: var(--space-4);
+  overflow-wrap: anywhere;
+}
+
+.takers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9.375rem, 100%), 1fr));
+  gap: var(--space-4);
+}
+
+.taker {
+  padding: var(--space-4) 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  overflow-wrap: anywhere;
+}
+
+.taker:has(:checked) {
+  border-color: var(--btn);
+  box-shadow: inset 0 0 0 1px var(--btn);
+}
+
+.note {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-4) 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: var(--space-2);
+  background: var(--soft);
+  overflow-wrap: anywhere;
+}
+
+.note > svg {
+  flex: none;
+  margin-top: 0.125rem;
+}
+
+.note > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.good {
+  border-color: var(--greenl);
+  background: var(--greenb);
+}
+
+.warn {
+  border-color: var(--orgl);
+  background: var(--orgb);
+}
+
+.banner {
+  border-width: 0 0 1px;
+  border-radius: 0;
+  padding-inline: var(--space-6);
+}
+
+@media (max-width: 40rem) {
+  .filters,
+  .line,
+  .banner {
+    padding-inline: var(--space-5);
+  }
+}
+
+/* A status word stays on one line. */
+.whole {
+  white-space: nowrap;
+}
+
+.connected li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--line2);
+}
+
+.connected li:first-child {
+  border-top: 0;
+}
+
+.message {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.message > :first-child {
+  flex: 1 1 16rem;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  overflow-wrap: anywhere;
+}
+
+.answer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}

@@ -1,12 +1,8 @@
-/** Which places exist, and which of them belong to the screen that is open. */
+/** Which places of the app have a screen, and which of them belong to the screen that is open. */
 
-import type { IconName } from "@/components/ui/Icon";
-import type { MenuPlace } from "./menuGroups";
+import type { AreaId, Links } from "./menus";
 
-export type Place = { label: string; href: string; icon?: IconName };
-export type Area = "home" | "projects" | "discover" | "settings";
-
-export function areaOf(path: string): Area {
+export function areaOf(path: string): AreaId {
   if (path.startsWith("/projects")) return "projects";
   if (path.startsWith("/discover") || path.startsWith("/papers")) return "discover";
   if (path.startsWith("/settings")) return "settings";
@@ -19,28 +15,24 @@ export function projectIdOf(path: string): string {
   return id === "new" ? "" : id;
 }
 
-export function projectPlaces(projectId: string): MenuPlace[] {
-  const base = `/projects/${projectId}`;
-  return [
-    { group: "Plan", label: "Overview", href: base, icon: "overview" },
-    { group: "Plan", label: "Board", href: `${base}/board`, icon: "board" },
-    { group: "Plan", label: "Tickets", href: `${base}/tickets`, icon: "list" },
-    { group: "Plan", label: "Sprints", href: `${base}/sprints`, icon: "sprints" },
-  ];
-}
-
-export const AREA_PLACES: Record<Area, { title: string; places: Place[] }> = {
-  home: { title: "Home", places: [{ label: "Today", href: "/" }] },
-  projects: {
-    title: "Projects",
-    places: [
-      { label: "All projects", href: "/projects" },
-      { label: "New project", href: "/projects/new" },
-    ],
-  },
-  discover: { title: "Discover", places: [{ label: "Find papers", href: "/discover" }] },
-  settings: {
-    title: "Settings",
-    places: [{ label: "Appearance", href: "/settings/appearance" }],
-  },
+export const APP_LINKS: Links = {
+  home: "/",
+  projects: "/projects",
+  discover: "/discover",
+  settings: "/settings/appearance",
+  today: "/",
+  allProjects: "/projects",
+  newProject: "/projects/new",
+  findPapers: "/discover",
+  appearance: "/settings/appearance",
 };
+
+export function projectLinks(projectId: string): Links {
+  const base = `/projects/${projectId}`;
+  return {
+    overview: base,
+    board: `${base}/board`,
+    tickets: `${base}/tickets`,
+    sprints: `${base}/sprints`,
+  };
+}

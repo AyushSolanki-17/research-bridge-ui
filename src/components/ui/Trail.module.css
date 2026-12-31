@@ -1,0 +1,48 @@
+.strip,
+.why {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-4);
+  min-height: 2rem;
+  padding: var(--space-1) var(--space-6);
+  border-bottom: 1px solid var(--line);
+  color: var(--mut);
+  font-size: var(--text-small);
+  overflow-wrap: anywhere;
+}
+
+.strip {
+  background: var(--soft);
+}
+
+.strip b {
+  color: var(--ink);
+}
+
+.next {
+  margin-left: auto;
+}
+
+@media (max-width: 40rem) {
+  .strip,
+  .why {
+    padding-inline: var(--space-5);
+  }
+}
+
+.progress {
+  display: inline-flex;
+  gap: 0.1875rem;
+}
+
+.progress > span {
+  width: 0.875rem;
+  height: 0.25rem;
+  border-radius: 0.125rem;
+  background: var(--line);
+}
+
+.progress > .reached {
+  background: var(--mark);
+}

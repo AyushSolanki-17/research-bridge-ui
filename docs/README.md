@@ -25,6 +25,12 @@ Start here to find how anything works.
 | [Shared parts and preview pages](features/shared-parts.md) | Working |
 | [First start and project kinds](features/first-start.md) | Screens only, not connected |
 | [Project settings and preferences](features/settings.md) | Screens only, not connected |
+| [Agents](features/agents.md) | Screens only, not connected |
+| [Reviews and work records](features/reviews.md) | Screens only, not connected |
+| [Artifacts and templates](features/artifacts.md) | Screens only, not connected |
+| [Code and pull requests](features/code.md) | Screens only, not connected |
+| [Decision records](features/decision-records.md) | Screens only, not connected |
+| [Import a backlog](features/imports.md) | Screens only, not connected |
 | [Runs](features/runs.md) | Screens only, not connected |
 | [Keys for scripts](features/keys.md) | Screens only, not connected |
 | [Signing in and people](features/accounts.md) | Screens only, not connected |

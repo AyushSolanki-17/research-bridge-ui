@@ -1,0 +1,181 @@
+"use client";
+
+import Link from "next/link";
+import { useRef, useState } from "react";
+import { Button } from "@/components/ui/Button";
+import { Dialog } from "@/components/ui/Dialog";
+import { FilterMenu } from "@/components/ui/FilterMenu";
+import { Icon } from "@/components/ui/Icon";
+import { LoadedView } from "@/components/ui/LoadedView";
+import { MadeBy } from "@/components/ui/MadeBy";
+import { ErrorMessage, Note as Quiet } from "@/components/ui/Messages";
+import { type Crumb, PageHeader, Section, Split } from "@/components/ui/Page";
+import { SourceChip } from "@/components/ui/SourceChip";
+import { Tag } from "@/components/ui/Tag";
+import { formatDay } from "@/lib/dates";
+import type { Loaded } from "@/lib/useLoaded";
+import { type Note, notesIn, type Paper, titleOf } from "./library";
+import styles from "./library.module.css";
+import { type NewNote, NoteForm } from "./NoteForm";
+import { PaperSides } from "./PaperSides";
+
+export type NoteRow = {
+  note: Note;
+  author: string;
+  /** The ticket or question the note belongs to. */
+  link?: { id: string; label: string; href: string };
+};
+
+export type PaperPage = {
+  paper: Paper;
+  href: string;
+  notes: NoteRow[];
+  questions: { id: string; text: string }[];
+  questionHref?: string;
+  targets: { id: string; label: string }[];
+};
+
+export type PaperActions = {
+  onAddNote: (note: NewNote) => void | Promise<void>;
+  onLinkQuestion: (questionId: string | null) => void | Promise<void>;
+  /** Removes the paper together with its notes. */
+  onRemove: () => void | Promise<void>;
+};
+
+type PaperViewProps = PaperActions & { data: Loaded<PaperPage>; crumbs?: Crumb[] };
+
+/** One paper with the notes on it. */
+export function PaperView({ data, ...rest }: PaperViewProps) {
+  return (
+    <LoadedView data={data} label="Loading the paper…">
+      {(page) => <ReadyPaper page={page} {...rest} />}
+    </LoadedView>
+  );
+}
+
+type ReadyProps = Omit<PaperViewProps, "data"> & { page: PaperPage };
+
+function ReadyPaper({ page, crumbs = [], onAddNote, onLinkQuestion, onRemove }: ReadyProps) {
+  const [isRemoving, setIsRemoving] = useState(false);
+  const form = useRef<HTMLDivElement>(null);
+  return (
+    <>
+      <PageHeader
+        title="Notes"
+        crumbs={crumbs}
+        summary={`${titleOf(page.paper)} · ${notesIn(page.notes.length)}`}
+        actions={
+          <>
+            <Button onClick={() => setIsRemoving(true)}>Remove paper</Button>
+            <Button
+              variant="primary"
+              onClick={() => form.current?.querySelector("textarea")?.focus()}
+            >
+              <Icon name="plus" />
+              Write a note
+            </Button>
+          </>
+        }
+      />
+      <Split
+        aside={
+          <>
+            <div ref={form}>
+              <Section title="New note">
+                <NoteForm targets={page.targets} onSave={onAddNote} />
+              </Section>
+            </div>
+            <PaperSides
+              paper={page.paper}
+              questions={page.questions}
+              {...(page.questionHref && { questionHref: page.questionHref })}
+              onLinkQuestion={onLinkQuestion}
+            />
+          </>
+        }
+      >
+        <Notes page={page} />
+      </Split>
+      {isRemoving && (
+        <RemoveDialog page={page} onRemove={onRemove} onClose={() => setIsRemoving(false)} />
+      )}
+    </>
+  );
+}
+
+function Notes({ page }: { page: PaperPage }) {
+  const [linked, setLinked] = useState<string>();
+  if (page.notes.length === 0) return <Quiet>No notes on this paper yet.</Quiet>;
+  const links = new Map(page.notes.flatMap((row) => (row.link ? [[row.link.id, row.link]] : [])));
+  const shown = page.notes.filter((row) => !linked || row.link?.id === linked);
+  return (
+    <>
+      <div className={styles.filters}>
+        <FilterMenu
+          name="Linked to"
+          choices={[...links.values()].map(({ id, label }) => ({ value: id, label }))}
+          chosen={linked}
+          onChoose={setLinked}
+        />
+        <span className={styles.quiet} role="status">
+          {notesIn(shown.length)}
+        </span>
+      </div>
+      {shown.map(({ note, author, link }) => (
+        <article key={note.id} className={styles.note}>
+          <p>{note.text}</p>
+          <div className={styles.marks}>
+            {note.page && (
+              <SourceChip
+                source={{
+                  kind: "paper",
+                  paper: titleOf(page.paper),
+                  page: note.page,
+                  href: page.href,
+                }}
+              />
+            )}
+            {link && (
+              <Link href={link.href}>
+                <Tag tone="blue">{link.label}</Tag>
+              </Link>
+            )}
+            <MadeBy maker={{ by: "person", name: author }} />
+            <span>{formatDay(note.made_at.slice(0, 10))}</span>
+          </div>
+        </article>
+      ))}
+    </>
+  );
+}
+
+type RemoveProps = { page: PaperPage; onRemove: PaperActions["onRemove"]; onClose: () => void };
+
+function RemoveDialog({ page, onRemove, onClose }: RemoveProps) {
+  const [error, setError] = useState<Error>();
+  const count = page.notes.length;
+
+  async function remove() {
+    setError(undefined);
+    try {
+      await onRemove();
+      onClose();
+    } catch (failure) {
+      setError(failure instanceof Error ? failure : new Error("We could not remove this paper."));
+    }
+  }
+
+  return (
+    <Dialog title="Remove this paper?" onClose={onClose}>
+      <p>
+        {count === 0
+          ? "It has no notes. You can add it again by its DOI."
+          : `${notesIn(count)} on it ${count === 1 ? "is" : "are"} removed with it.`}
+      </p>
+      {error && <ErrorMessage error={error} />}
+      <Button variant="danger" onClick={remove}>
+        {count === 0 ? "Remove paper" : `Remove paper and ${notesIn(count)}`}
+      </Button>
+    </Dialog>
+  );
+}

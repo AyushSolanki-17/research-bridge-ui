@@ -29,6 +29,8 @@ Start here to find how anything works.
 | [Experiments](features/experiments.md) | Screens only, not connected |
 | [Claims and their proof](features/claims.md) | Screens only, not connected |
 | [Paper plan](features/manuscripts.md) | Screens only, not connected |
+| [Papers and notes](features/library.md) | Screens only, not connected |
+| [Epics](features/epics.md) | Screens only, not connected |
 
 ## Feature file template
 

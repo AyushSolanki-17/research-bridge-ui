@@ -30,3 +30,8 @@
   background: var(--act);
   font-weight: 600;
 }
+
+/* The last step fills what is left of its row. */
+.strip li:last-child {
+  grid-column-end: -1;
+}

@@ -3,9 +3,15 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 import { Form, TextField } from "@/components/ui/Form";
 import { ErrorMessage } from "@/components/ui/Messages";
 import { KeyFacts } from "@/components/ui/Rows";
-import { formatMoment } from "@/lib/dates";
+import { formatDayOf, formatMoment } from "@/lib/dates";
 import type { Loaded } from "@/lib/useLoaded";
-import { type OpenInvitation, ROLE_MEANS, ROLE_WORDS, type SignInDetails } from "./accounts";
+import {
+  initials,
+  type OpenInvitation,
+  ROLE_MEANS,
+  ROLE_WORDS,
+  type SignInDetails,
+} from "./accounts";
 import styles from "./accounts.module.css";
 import { SignedOutFrame } from "./SignedOutFrame";
 
@@ -15,6 +21,8 @@ type InvitationViewProps = {
   isSaving?: boolean;
   signInHref: string;
   onAccept: (details: SignInDetails) => void;
+  /** Left out until an invitation can be declined. */
+  onDecline?: (() => void) | undefined;
 };
 
 /** What an invitation link opens: who invites, the role, and a new password. */
@@ -44,7 +52,8 @@ const DEAD_LINKS = {
 
 type InvitationProps = Omit<InvitationViewProps, "data"> & { invitation: OpenInvitation };
 
-function Invitation({ invitation, error, isSaving, signInHref, onAccept }: InvitationProps) {
+function Invitation(props: InvitationProps) {
+  const { invitation, error, isSaving, signInHref, onAccept, onDecline } = props;
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -66,19 +75,34 @@ function Invitation({ invitation, error, isSaving, signInHref, onAccept }: Invit
     onAccept({ email, password });
   }
 
+  const inviter = invitation.invited_by ?? "The owner";
+  const sent = [
+    invitation.invited_by_email,
+    invitation.sent_at && `sent ${formatDayOf(invitation.sent_at)}`,
+  ].filter(Boolean);
   return (
     <>
-      <p className={styles.wrap}>
-        <strong>{invitation.invited_by ?? "The owner"}</strong> invites you, {invitation.name}, to
-        this server.
-      </p>
-      <KeyFacts
-        facts={[
-          { name: "Your role", value: <strong>{ROLE_WORDS[invitation.role]}</strong> },
-          { name: "This role", value: ROLE_MEANS[invitation.role] },
-          { name: "Link works until", value: formatMoment(invitation.expires_at) },
-        ]}
-      />
+      <div className={styles.inviter}>
+        <span className={styles.avatar} aria-hidden="true">
+          {initials(inviter)}
+        </span>
+        <p className={styles.wrap}>
+          <strong>{inviter}</strong> invites you, {invitation.name}, to{" "}
+          {invitation.project ? "a project" : "this server"}.
+          {sent.length > 0 && <span className={styles.below}>{sent.join(" · ")}</span>}
+        </p>
+      </div>
+      {invitation.project && (
+        <p className={styles.wrap}>
+          <strong>{invitation.project}</strong>
+        </p>
+      )}
+      {invitation.message && (
+        <blockquote className={styles.message}>“{invitation.message}”</blockquote>
+      )}
+      <div className={styles.wrap}>
+        <KeyFacts facts={factsOf(invitation)} />
+      </div>
       <Form onSubmit={accept}>
         <TextField
           label="Email"
@@ -99,10 +123,32 @@ function Invitation({ invitation, error, isSaving, signInHref, onAccept }: Invit
           onChange={(event) => setPassword(event.target.value)}
         />
         {error && <ErrorMessage error={error} />}
-        <Button type="submit" variant="primary" disabled={isSaving}>
-          {isSaving ? "Joining…" : "Accept and open"}
-        </Button>
+        <div className={styles.buttons}>
+          <Button type="submit" variant="primary" disabled={isSaving}>
+            {isSaving ? "Joining…" : "Accept and open"}
+          </Button>
+          {onDecline && <Button onClick={onDecline}>Decline</Button>}
+        </div>
       </Form>
+      <p className={styles.muted}>
+        {inviter} can remove your access at any time.
+        {onDecline && " Wrong address? Decline, and the invitation is deleted."}
+      </p>
     </>
   );
+}
+
+function factsOf(invitation: Extract<OpenInvitation, { state: "open" }>) {
+  const optional = [
+    { name: "You will see", value: invitation.will_see },
+    { name: "You can", value: invitation.can },
+    { name: "You cannot", value: invitation.cannot },
+  ].filter((fact) => fact.value);
+  return [
+    { name: "Your role", value: <strong>{ROLE_WORDS[invitation.role]}</strong> },
+    ...(optional.length > 0
+      ? optional
+      : [{ name: "This role", value: ROLE_MEANS[invitation.role] }]),
+    { name: "Link works until", value: formatMoment(invitation.expires_at) },
+  ];
 }

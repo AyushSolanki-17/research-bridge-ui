@@ -6,7 +6,7 @@ import { Variants } from "@/components/preview/Variants";
 import { Note } from "@/components/ui/Messages";
 import { RunFilesView } from "@/features/runs/RunFilesView";
 import type { StoredFile } from "@/features/runs/runs";
-import { SAMPLE_FILES } from "@/features/runs/samples";
+import { CHANGED_FILES, SAMPLE_FILES } from "@/features/runs/samples";
 
 export default function RunFilesPreview() {
   const [last, setLast] = useState("");
@@ -21,7 +21,8 @@ export default function RunFilesPreview() {
     <>
       <Variants
         variants={{
-          Ready: view(SAMPLE_FILES),
+          Ready: view(CHANGED_FILES),
+          "Server today": view(SAMPLE_FILES),
           Empty: view([]),
           "Long text": view(SAMPLE_FILES.map((file) => ({ ...file, place: LONG_TEXT }))),
           Loading: <RunFilesView data={LOADING} {...actions} />,

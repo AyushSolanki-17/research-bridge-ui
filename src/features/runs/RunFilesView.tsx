@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { useState } from "react";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { DataTable } from "@/components/ui/DataTable";
 import { Dialog } from "@/components/ui/Dialog";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SelectField } from "@/components/ui/Form";
 import { LoadedView } from "@/components/ui/LoadedView";
 import { PageHeader } from "@/components/ui/Page";
+import { formatDayOf } from "@/lib/dates";
 import type { Loaded } from "@/lib/useLoaded";
 import { fileKind, fileSize, type StoredFile } from "./runs";
 import styles from "./runs.module.css";
@@ -123,6 +124,21 @@ function Files({ files, onOpen }: FilesProps) {
           },
         ]}
       />
+      {shown.map(
+        (file) =>
+          file.changed && (
+            <div key={`${file.run_number}-${file.name}`} className={styles.note}>
+              <span className={styles.noteTitle}>One file changed after its run</span>
+              <span>
+                <code>{file.name}</code> from Run {file.run_number} has a new fingerprint since{" "}
+                {formatDayOf(file.changed.at)}. {file.changed.reason}
+              </span>
+              <ButtonLink href={file.changed.history_href} size="small">
+                See history
+              </ButtonLink>
+            </div>
+          ),
+      )}
     </>
   );
 }

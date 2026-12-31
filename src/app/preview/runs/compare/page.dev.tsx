@@ -6,7 +6,7 @@ import { Variants } from "@/components/preview/Variants";
 import { Note } from "@/components/ui/Messages";
 import { CompareRunsView } from "@/features/runs/CompareRunsView";
 import type { CompareData } from "@/features/runs/runs";
-import { FORTY_RUNS, SAMPLE_COMPARE } from "@/features/runs/samples";
+import { FORTY_RUNS, FULL_COMPARE, SAMPLE_COMPARE } from "@/features/runs/samples";
 
 export default function ComparePreview() {
   const [last, setLast] = useState("");
@@ -23,7 +23,8 @@ export default function ComparePreview() {
     <>
       <Variants
         variants={{
-          Ready: view(SAMPLE_COMPARE),
+          Ready: view(FULL_COMPARE),
+          "Server today": view(SAMPLE_COMPARE),
           "40 runs": view(FORTY_RUNS),
           Empty: view({ ...SAMPLE_COMPARE, runs: [], chosen: [] }),
           "Long text": view({ ...SAMPLE_COMPARE, title: LONG_TEXT }),

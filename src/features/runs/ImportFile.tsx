@@ -11,14 +11,29 @@ export type ImportProps = {
   /** Asks the server what the file holds. Nothing is saved. */
   onPreviewFile: (file: File) => void;
   onImport: (file: File, roles: Record<string, ImportColumnRole>) => void;
+  /** Left out while runs cannot be brought from another tracker. Its buttons are then hidden. */
+  onImportTracker?: ((tracker: Tracker) => void) | undefined;
 };
 
+export const TRACKERS = ["MLflow", "Weights and Biases", "Trackio"] as const;
+export type Tracker = (typeof TRACKERS)[number];
+
 /** Choose a file, see what is new, already here or wrong, and only then bring it in. */
-export function ImportFile({ preview, importError, onPreviewFile, onImport }: ImportProps) {
+export function ImportFile(props: ImportProps) {
+  const { preview, importError, onPreviewFile, onImport, onImportTracker } = props;
   const [file, setFile] = useState<File>();
   const [roles, setRoles] = useState<Record<string, ImportColumnRole>>({});
   return (
     <div className={styles.form}>
+      {onImportTracker && (
+        <div className={styles.actions}>
+          {TRACKERS.map((tracker) => (
+            <Button key={tracker} onClick={() => onImportTracker(tracker)}>
+              {tracker}
+            </Button>
+          ))}
+        </div>
+      )}
       <label className={styles.file}>
         File: a run file, CSV or JSON lines
         <input

@@ -229,3 +229,36 @@ export const SAMPLE_IMPORT: ImportPreview = {
     { line: 7, message: "This line has one column too few." },
   ],
 };
+
+/** The same screens with everything the server may add. */
+export const FULL_PAGE: RunPageData = {
+  ...SAMPLE_PAGE,
+  run: {
+    ...SAMPLE_RUN,
+    results: SAMPLE_RUN.results.map((result) => ({
+      ...result,
+      baseline: { label: "Full attention", value: result.value + 1 },
+    })),
+  },
+  comparison: { id: "c1", title: "Window sizes", href: HERE, rows: 1 },
+};
+
+export const FULL_COMPARE: CompareData = {
+  ...SAMPLE_COMPARE,
+  baseline: { run_id: "r3", label: "Full attention" },
+  accuracy_note:
+    "One run for each window. With 544 test documents, each accuracy can be off by about 3 points.",
+};
+
+export const CHANGED_FILES: StoredFile[] = SAMPLE_FILES.map((file, index) =>
+  index === 0
+    ? {
+        ...file,
+        changed: {
+          at: "2027-01-22T09:00:00Z",
+          reason: "It matches your correction.",
+          history_href: HERE,
+        },
+      }
+    : file,
+);

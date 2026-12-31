@@ -6,7 +6,7 @@ import { Variants } from "@/components/preview/Variants";
 import { Note } from "@/components/ui/Messages";
 import type { OpenInvitation, SignInDetails } from "@/features/accounts/accounts";
 import { InvitationView } from "@/features/accounts/InvitationView";
-import { SAMPLE_INVITATION } from "@/features/accounts/samples";
+import { FULL_INVITATION, SAMPLE_INVITATION } from "@/features/accounts/samples";
 
 export default function InvitationPreview() {
   const [last, setLast] = useState("");
@@ -21,7 +21,14 @@ export default function InvitationPreview() {
     <>
       <Variants
         variants={{
-          Ready: view(SAMPLE_INVITATION),
+          Ready: (
+            <InvitationView
+              {...props}
+              data={{ status: "ready", value: FULL_INVITATION }}
+              onDecline={() => setLast("Decline")}
+            />
+          ),
+          "Server today": view(SAMPLE_INVITATION),
           Used: view({ state: "used" }),
           Ended: view({ state: "expired" }),
           Cancelled: view({ state: "cancelled" }),

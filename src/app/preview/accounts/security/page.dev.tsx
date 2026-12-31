@@ -6,7 +6,7 @@ import { Variants } from "@/components/preview/Variants";
 import { Note } from "@/components/ui/Messages";
 import type { PasswordChange, SecurityData } from "@/features/accounts/accounts";
 import { SecurityView } from "@/features/accounts/SecurityView";
-import { SAMPLE_SECURITY } from "@/features/accounts/samples";
+import { FULL_SECURITY, SAMPLE_SECURITY } from "@/features/accounts/samples";
 
 export default function SecurityPreview() {
   const [last, setLast] = useState("");
@@ -21,7 +21,15 @@ export default function SecurityPreview() {
     <>
       <Variants
         variants={{
-          Ready: view(SAMPLE_SECURITY),
+          Ready: (
+            <SecurityView
+              {...props}
+              data={{ status: "ready", value: FULL_SECURITY }}
+              onSignOutSession={(id) => setLast(`Sign out ${id}`)}
+              onManageSecondStep={() => setLast("Second step")}
+            />
+          ),
+          "Server today": view(SAMPLE_SECURITY),
           "Wrong password": view(SAMPLE_SECURITY, new Error("That current password is not right.")),
           "No other session": view({
             ...SAMPLE_SECURITY,

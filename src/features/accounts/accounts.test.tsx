@@ -1,6 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { BackupView } from "./BackupView";
 import { InvitationView } from "./InvitationView";
 import { PeopleView } from "./PeopleView";
 import { SignInView } from "./SignInView";
@@ -64,5 +65,26 @@ describe("accounts", () => {
     render(<PeopleView data={{ status: "ready", value }} {...actions()} />);
     expect(screen.getByText("People are off in personal mode")).toBeDefined();
     expect(screen.queryByRole("table")).toBeNull();
+  });
+
+  it("shows the other ways in only when something is behind them", () => {
+    const data = { status: "ready" as const, value: SERVER_SESSION };
+    const { rerender } = render(<SignInView data={data} onSignIn={vi.fn()} />);
+    expect(screen.queryByRole("button", { name: "Continue with Google" })).toBeNull();
+    rerender(<SignInView data={data} onSignIn={vi.fn()} onProvider={vi.fn()} />);
+    expect(screen.getByRole("button", { name: "Continue with Google" })).toBeDefined();
+  });
+
+  it("asks before a backup replaces newer work", async () => {
+    const onRestore = vi.fn();
+    const person = userEvent.setup();
+    const backup = { id: "b1", at: "2026-12-19T21:14:00Z", size: "1 GB", contains: "Everything" };
+    render(
+      <BackupView data={{ status: "ready", value: { backups: [backup] } }} onRestore={onRestore} />,
+    );
+    await person.click(screen.getByRole("button", { name: /Restore the backup from/ }));
+    expect(onRestore).not.toHaveBeenCalled();
+    await person.click(screen.getByRole("button", { name: "Restore" }));
+    expect(onRestore).toHaveBeenCalledWith("b1", true);
   });
 });

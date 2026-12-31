@@ -34,6 +34,11 @@ export function RunNumbers({ run }: { run: Run }) {
                 )}
               </span>
               <span className={styles.muted}>{certainty(result, run.recount?.documents)}</span>
+              {result.baseline && (
+                <span className={styles.muted}>
+                  {result.baseline.label}: {withUnit(result.baseline.value, result.unit)}
+                </span>
+              )}
             </div>
           );
         })}

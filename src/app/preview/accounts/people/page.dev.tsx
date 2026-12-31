@@ -6,7 +6,7 @@ import { Variants } from "@/components/preview/Variants";
 import { Note } from "@/components/ui/Messages";
 import type { InvitationRequest, NewInvitation, PeopleData } from "@/features/accounts/accounts";
 import { PeopleView } from "@/features/accounts/PeopleView";
-import { SAMPLE_PEOPLE } from "@/features/accounts/samples";
+import { FULL_PEOPLE, SAMPLE_PEOPLE } from "@/features/accounts/samples";
 
 export default function PeoplePreview() {
   const [last, setLast] = useState("");
@@ -24,7 +24,17 @@ export default function PeoplePreview() {
     <>
       <Variants
         variants={{
-          Owner: view(SAMPLE_PEOPLE),
+          Owner: (
+            <PeopleView
+              {...props}
+              data={{ status: "ready", value: FULL_PEOPLE }}
+              onSeeAs={(role) => setLast(`See as ${role}`)}
+              links={["Share for review", "Paper plan", "Dossier", "Comments", "What changed"].map(
+                (label) => ({ label, href: "/preview/accounts/people" }),
+              )}
+            />
+          ),
+          "Server today": view(SAMPLE_PEOPLE),
           "Last owner": view({
             ...SAMPLE_PEOPLE,
             people: SAMPLE_PEOPLE.people.slice(0, 1),

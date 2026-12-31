@@ -116,3 +116,57 @@
   color: var(--blue);
   text-decoration: underline;
 }
+
+.inviter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--soft);
+  font-weight: 600;
+}
+
+.message {
+  margin: 0;
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.down {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--orgl);
+  border-radius: var(--radius-card);
+  background: var(--orgb);
+}
+
+.note button {
+  align-self: flex-start;
+  margin-top: var(--space-3);
+}
+
+/* Wide enough for an address. The table scrolls in its own box when it must. */
+.personCell {
+  display: block;
+  min-width: 11rem;
+  overflow-wrap: anywhere;
+}

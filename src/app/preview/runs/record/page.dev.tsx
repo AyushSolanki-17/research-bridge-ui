@@ -21,6 +21,8 @@ export default function RecordRunPreview() {
     preview: hasPreview ? SAMPLE_IMPORT : undefined,
     cancelHref: HERE,
     changeHref: HERE,
+    steps: { decision: HERE, plan: HERE },
+    onImportTracker: (tracker: string) => setLast(`Bring from ${tracker}`),
     addressGuideHref: HERE,
     onMakeKey: (request: KeyRequest) => setNewKey({ ...NEW_KEY, ...request }),
     onRevokeKey: (id: string) => setLast(`Cancel key ${id}`),

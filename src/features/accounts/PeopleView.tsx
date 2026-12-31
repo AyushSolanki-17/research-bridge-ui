@@ -1,15 +1,16 @@
 import { type FormEvent, useState } from "react";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { CopyBox } from "@/components/ui/CopyBox";
 import { type Column, DataTable } from "@/components/ui/DataTable";
 import { Dialog } from "@/components/ui/Dialog";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { Choice, ChoiceGroup, Form, TextField } from "@/components/ui/Form";
+import { Choice, ChoiceGroup, Form, TextAreaField, TextField } from "@/components/ui/Form";
 import { Icon } from "@/components/ui/Icon";
 import { LoadedView } from "@/components/ui/LoadedView";
+import { Menu } from "@/components/ui/Menu";
 import { ErrorMessage, Note } from "@/components/ui/Messages";
 import { PageHeader, Section, Split } from "@/components/ui/Page";
-import { formatMoment } from "@/lib/dates";
+import { formatDayOf, formatMoment } from "@/lib/dates";
 import type { Loaded } from "@/lib/useLoaded";
 import {
   type Invitation,
@@ -20,9 +21,11 @@ import {
   PERSONAL_MODE_TITLE,
   type PeopleData,
   type Person,
+  ROLE_CAN,
   ROLE_MEANS,
-  ROLE_WORDS,
   type Role,
+  rolesOffered,
+  roleWord,
 } from "./accounts";
 import styles from "./accounts.module.css";
 
@@ -31,6 +34,8 @@ export type PeopleActions = {
   onCancelInvitation: (id: string) => void;
   onChangeRole: (id: string, role: Role) => void;
   onRemove: (id: string) => void;
+  /** Left out until the owner can look at the app as another role. */
+  onSeeAs?: ((role: Role) => void) | undefined;
 };
 
 type PeopleViewProps = PeopleActions & {
@@ -38,13 +43,35 @@ type PeopleViewProps = PeopleActions & {
   /** An invitation that was just made. Its link is shown until the person leaves. */
   newInvitation?: NewInvitation | undefined;
   error?: Error | undefined;
+  /** The other pages about the same project, when they exist. */
+  links?: { label: string; href: string }[] | undefined;
 };
 
 /** Who uses this server, their roles, and the links that let others in. */
-export function PeopleView({ data, ...rest }: PeopleViewProps) {
+export function PeopleView({ data, links = [], ...rest }: PeopleViewProps) {
   return (
     <>
-      <PageHeader title="People" />
+      <PageHeader
+        title="People"
+        actions={
+          <>
+            {links.map((link) => (
+              <ButtonLink key={link.label} href={link.href} size="small">
+                {link.label}
+              </ButtonLink>
+            ))}
+            {rest.onSeeAs && data.status === "ready" && data.value.me.role === "owner" && (
+              <Menu
+                label="See as another role"
+                items={rolesOffered(data.value.has_narrow_roles).map((role) => ({
+                  label: roleWord(role, data.value.has_narrow_roles),
+                  onChoose: () => rest.onSeeAs?.(role),
+                }))}
+              />
+            )}
+          </>
+        }
+      />
       <LoadedView data={data} label="Loading the people…">
         {(value) => <People data={value} {...rest} />}
       </LoadedView>
@@ -65,24 +92,23 @@ function People({ data, newInvitation, error, ...actions }: PeopleProps) {
       {error && <ErrorMessage error={error} />}
       <DataTable
         label="People"
-        items={data.people}
-        keyOf={(person) => person.id}
-        columns={personColumns(data, actions.onChangeRole, setRemoving)}
+        items={linesOf(data)}
+        keyOf={(line) => line.id}
+        columns={personColumns(data, actions, setRemoving)}
       />
       {data.people.some((person) => isLastOwner(data.people, person)) && isOwner && (
         <p className={styles.foot}>
-          The last owner cannot be removed or become a member. Make another person an owner first.
+          The last owner cannot be removed or get another role. Make another person an owner first.
         </p>
-      )}
-      {data.invitations.length > 0 && (
-        <Invitations invitations={data.invitations} onCancel={actions.onCancelInvitation} />
       )}
     </>
   );
   return (
     <>
       {isOwner ? (
-        <Split aside={<Invite newInvitation={newInvitation} onInvite={actions.onInvite} />}>
+        <Split
+          aside={<Invite data={data} newInvitation={newInvitation} onInvite={actions.onInvite} />}
+        >
           {list}
         </Split>
       ) : (
@@ -109,45 +135,72 @@ function People({ data, newInvitation, error, ...actions }: PeopleProps) {
   );
 }
 
+type Line =
+  | { id: string; person: Person; invitation?: undefined }
+  | { id: string; invitation: Invitation; person?: undefined };
+
+/** People first, then the invitations that nobody has used yet. */
+function linesOf(data: PeopleData): Line[] {
+  return [
+    ...data.people.map((person) => ({ id: person.id, person })),
+    ...data.invitations.map((invitation) => ({ id: invitation.id, invitation })),
+  ];
+}
+
 function personColumns(
   data: PeopleData,
-  onChangeRole: PeopleActions["onChangeRole"],
+  actions: Pick<PeopleActions, "onChangeRole" | "onCancelInvitation">,
   onRemove: (person: Person) => void,
-): Column<Person>[] {
+): Column<Line>[] {
   const isOwner = data.me.role === "owner";
-  const columns: Column<Person>[] = [
+  const word = (role: Role) => roleWord(role, data.has_narrow_roles);
+  const columns: Column<Line>[] = [
     {
       heading: "Person",
-      cell: (person) => (
-        <span className={styles.wrap}>
-          {person.name}
-          {person.id === data.me.id && " (you)"}
-          {person.email && <span className={styles.below}>{person.email}</span>}
+      cell: ({ person, invitation }) => (
+        <span className={styles.personCell}>
+          {person ? person.name : invitation.name}
+          {person?.id === data.me.id && " (you)"}
+          {person?.email && <span className={styles.below}>{person.email}</span>}
         </span>
       ),
     },
     {
       heading: "Role",
-      cell: (person) =>
-        isOwner && !isLastOwner(data.people, person) ? (
+      cell: ({ person, invitation }) => {
+        if (!person) return word(invitation.role);
+        if (!isOwner || isLastOwner(data.people, person)) return word(person.role);
+        return (
           <select
             className={styles.role}
             aria-label={`Role of ${person.name}`}
             value={person.role}
-            onChange={(event) =>
-              onChangeRole(person.id, event.target.value === "owner" ? "owner" : "member")
-            }
+            onChange={(event) => actions.onChangeRole(person.id, event.target.value as Role)}
           >
-            <option value="owner">{ROLE_WORDS.owner}</option>
-            <option value="member">{ROLE_WORDS.member}</option>
+            {rolesOffered(data.has_narrow_roles).map((role) => (
+              <option key={role} value={role}>
+                {word(role)}
+              </option>
+            ))}
           </select>
-        ) : (
-          ROLE_WORDS[person.role]
-        ),
+        );
+      },
     },
+    { heading: "Can", cell: (line) => ROLE_CAN[(line.person ?? line.invitation).role] },
     {
       heading: "Last seen",
-      cell: (person) => (person.last_seen_at ? formatMoment(person.last_seen_at) : "Never"),
+      cell: ({ person, invitation }) => {
+        if (person) return person.last_seen_at ? formatMoment(person.last_seen_at) : "Never";
+        return (
+          <span>
+            Never
+            <span className={styles.below}>
+              Invited {formatDayOf(invitation.created_at)}, until{" "}
+              {formatDayOf(invitation.expires_at)}
+            </span>
+          </span>
+        );
+      },
     },
   ];
   if (!isOwner) return columns;
@@ -155,61 +208,54 @@ function personColumns(
     ...columns,
     {
       heading: "Remove",
-      cell: (person) =>
-        !isLastOwner(data.people, person) && (
-          <Button
-            size="small"
-            aria-label={`Remove ${person.name}`}
-            onClick={() => onRemove(person)}
-          >
-            Remove
-          </Button>
-        ),
+      cell: ({ person, invitation }) => {
+        if (!person) {
+          return (
+            <Button
+              size="small"
+              aria-label={`Cancel the invitation of ${invitation.name}`}
+              onClick={() => actions.onCancelInvitation(invitation.id)}
+            >
+              Cancel
+            </Button>
+          );
+        }
+        return (
+          !isLastOwner(data.people, person) && (
+            <Button
+              size="small"
+              aria-label={`Remove ${person.name}`}
+              onClick={() => onRemove(person)}
+            >
+              Remove
+            </Button>
+          )
+        );
+      },
     },
   ];
 }
 
-type InvitationsProps = { invitations: Invitation[]; onCancel: (id: string) => void };
-
-function Invitations({ invitations, onCancel }: InvitationsProps) {
-  return (
-    <Section title="Invitations not used yet" count={invitations.length}>
-      <ul className={styles.stack}>
-        {invitations.map((invitation) => (
-          <li key={invitation.id} className={styles.invitation}>
-            <span className={styles.wrap}>
-              {invitation.name} · {ROLE_WORDS[invitation.role]}
-              <span className={styles.below}>
-                Works until {formatMoment(invitation.expires_at)}
-              </span>
-            </span>
-            <Button
-              size="small"
-              aria-label={`Cancel the invitation of ${invitation.name}`}
-              onClick={() => onCancel(invitation.id)}
-            >
-              Cancel
-            </Button>
-          </li>
-        ))}
-      </ul>
-    </Section>
-  );
-}
-
 type InviteProps = {
+  data: PeopleData;
   newInvitation: NewInvitation | undefined;
   onInvite: (request: InvitationRequest) => void;
 };
 
-function Invite({ newInvitation, onInvite }: InviteProps) {
+function Invite({ data, newInvitation, onInvite }: InviteProps) {
   const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
   const [role, setRole] = useState<Role>("member");
+  const sendsEmail = data.sends_email ?? false;
 
   function invite(event: FormEvent) {
     event.preventDefault();
-    onInvite({ name: name.trim(), role });
+    const request = { name: name.trim(), role };
+    onInvite(sendsEmail ? { ...request, email, message: message.trim() } : request);
     setName("");
+    setEmail("");
+    setMessage("");
   }
 
   return (
@@ -221,8 +267,18 @@ function Invite({ newInvitation, onInvite }: InviteProps) {
           value={name}
           onChange={(event) => setName(event.target.value)}
         />
+        {sendsEmail && (
+          <TextField
+            label="Email"
+            type="email"
+            required
+            placeholder="name@example.edu"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+          />
+        )}
         <ChoiceGroup legend="Role">
-          {(["member", "owner"] as const).map((choice) => (
+          {rolesOffered(data.has_narrow_roles).map((choice) => (
             <Choice
               key={choice}
               type="radio"
@@ -231,22 +287,32 @@ function Invite({ newInvitation, onInvite }: InviteProps) {
               onChange={() => setRole(choice)}
               label={
                 <>
-                  {ROLE_WORDS[choice]}
+                  {roleWord(choice, data.has_narrow_roles)}
                   <span className={styles.below}>{ROLE_MEANS[choice]}</span>
                 </>
               }
             />
           ))}
         </ChoiceGroup>
+        {sendsEmail && (
+          <TextAreaField
+            label="Message"
+            rows={3}
+            value={message}
+            onChange={(event) => setMessage(event.target.value)}
+          />
+        )}
         <Button type="submit" variant="primary">
           <Icon name="plus" />
-          Make an invitation link
+          {sendsEmail ? "Send invitation" : "Make an invitation link"}
         </Button>
       </Form>
       {newInvitation ? (
         <CopyBox label={`Invitation link for ${newInvitation.name}`} text={newInvitation.link} />
       ) : (
-        <Note>You send the link yourself. It works once, for 7 days.</Note>
+        <Note>
+          {sendsEmail ? "The link" : "You send the link yourself. It"} works once, for 7 days.
+        </Note>
       )}
     </Section>
   );

@@ -28,3 +28,7 @@ A person sees what a number is, where it came from, how to get it again and what
 ## Checks
 
 `src/features/runs/runs.test.tsx` and `record.test.tsx`. By hand: `make try`, then open the four previews at 1280px and 400px, in light and dark.
+
+## Parts that wait for the server
+
+Shown when the data or the function is passed, and in the previews: the steps from decision to paper with their links, the comparison with a baseline run, the note on accuracy, the comparison table that holds a run, a file that changed after its run, and importing from MLflow, Weights and Biases and Trackio.

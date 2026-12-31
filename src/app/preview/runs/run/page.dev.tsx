@@ -8,6 +8,7 @@ import { RunView } from "@/features/runs/RunView";
 import type { RunPageData } from "@/features/runs/runs";
 import {
   CORRECTED_PAGE,
+  FULL_PAGE,
   NO_NEWS_PAGE,
   RUNNING_PAGE,
   SAMPLE_PAGE,
@@ -32,7 +33,12 @@ const LONG: RunPageData = {
 
 export default function RunPreview() {
   const [last, setLast] = useState("");
-  const links = { repeat: HERE, files: "/preview/runs/files", flaggedClaims: HERE };
+  const links = {
+    repeat: HERE,
+    files: "/preview/runs/files",
+    flaggedClaims: HERE,
+    steps: { decision: HERE, plan: HERE },
+  };
   const withExperiment = { ...links, conclude: HERE };
   const actions = {
     onCorrect: (correction: object) => setLast(JSON.stringify(correction)),
@@ -49,7 +55,8 @@ export default function RunPreview() {
     <>
       <Variants
         variants={{
-          Finished: view(SAMPLE_PAGE),
+          Finished: view(FULL_PAGE),
+          "Server today": view(SAMPLE_PAGE),
           Corrected: view(CORRECTED_PAGE),
           Running: view(RUNNING_PAGE),
           "No news": view(NO_NEWS_PAGE),

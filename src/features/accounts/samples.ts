@@ -73,3 +73,37 @@ export const SAMPLE_SECURITY: SecurityData = {
     },
   ],
 };
+
+/** An invitation with everything the server may add. */
+export const FULL_INVITATION: Extract<OpenInvitation, { state: "open" }> = {
+  ...SAMPLE_INVITATION,
+  role: "guest",
+  invited_by_email: "asha@example.org",
+  sent_at: "2026-12-31T10:00:00Z",
+  project: "Long documents with less memory",
+  message: "Could you read the comparison and the main claim before our meeting?",
+  will_see: "The dossier: question, papers, comparison, evidence, decisions and claims",
+  can: "Read, and comment on any item",
+  cannot: "Edit, see other projects, or see the budget",
+};
+
+export const FULL_PEOPLE: PeopleData = {
+  ...SAMPLE_PEOPLE,
+  has_narrow_roles: true,
+  sends_email: true,
+};
+
+export const FULL_SECURITY: SecurityData = {
+  ...SAMPLE_SECURITY,
+  password_changed_at: "2026-10-02T09:00:00Z",
+  second_step: { label: "An app on your phone", is_on: true },
+  sessions: SAMPLE_SECURITY.sessions.map((session, index) => ({
+    ...session,
+    device: index === 0 ? "Laptop, Firefox" : "Phone, app",
+    place: "Pune, India",
+  })),
+  access_log: [
+    { id: "a1", at: "2026-12-30T14:44:00Z", what: "New sign-in", from: "Windows computer" },
+    { id: "a2", at: "2026-12-30T08:32:00Z", what: "Run 7 corrected", from: "Laptop" },
+  ],
+};

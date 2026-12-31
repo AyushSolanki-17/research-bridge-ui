@@ -21,6 +21,8 @@ export type RunResult = {
   /** The lowest and highest of several runs, or how far one run can be off. */
   range: { low: number; high: number; kind: "runs" | "wilson" } | null;
   run_count: number;
+  /** The same result of the run that the others are measured against. */
+  baseline?: { label: string; value: number } | null;
 };
 
 export type RunFile = {
@@ -96,6 +98,8 @@ export type RunPageData = {
   repeated: RepeatedAnswer[];
   claims: ClaimUse[];
   reports: RecordRef[];
+  /** The comparison table that holds this run. */
+  comparison?: (RecordRef & { rows: number }) | null;
 };
 
 export const SOURCE_WORDS: Record<NumberSource, string> = {
@@ -159,9 +163,18 @@ export type CompareData = {
   runs: Run[];
   chosen: string[];
   differing_settings: string[];
+  /** The run that the others are measured against, such as "Full attention". */
+  baseline?: { run_id: string; label: string } | null;
+  /** How far to trust the differences, in words the server chose. */
+  accuracy_note?: string | null;
 };
 
-export type StoredFile = RunFile & { run_number: number; run_href: string };
+export type StoredFile = RunFile & {
+  run_number: number;
+  run_href: string;
+  /** Set when the file got a new fingerprint after its run. */
+  changed?: { at: string; reason: string; history_href: string } | null;
+};
 
 /** Whether the run shows the correction form, which also holds the "Not valid" button. */
 export function hasOpenRecount(run: Run): boolean {

@@ -129,7 +129,14 @@ function Comparison({ data, onChoose, onExport, hrefOf, recordHref }: Comparison
               {
                 id: "chart",
                 label: "Chart",
-                content: <RunChart runs={chosenRuns} names={names} hrefOf={hrefOf} />,
+                content: (
+                  <RunChart
+                    runs={chosenRuns}
+                    names={names}
+                    hrefOf={hrefOf}
+                    baseline={data.baseline}
+                  />
+                ),
               },
               {
                 id: "differs",
@@ -138,6 +145,7 @@ function Comparison({ data, onChoose, onExport, hrefOf, recordHref }: Comparison
               },
             ]}
           />
+          {data.accuracy_note && <p className={styles.foot}>{data.accuracy_note}</p>}
           {invalid.length > 0 && (
             <p className={styles.foot}>
               Not valid, so left out of averages and the chart:{" "}

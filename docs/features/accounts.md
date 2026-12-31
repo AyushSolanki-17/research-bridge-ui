@@ -13,6 +13,16 @@ A small group sets up a shared server, signs in, invites each other and looks af
 | [`SecurityView`](../../src/features/accounts/SecurityView.tsx): password and sessions | `/preview/accounts/security` |
 | [`BackupView`](../../src/features/accounts/BackupView.tsx) | `/preview/accounts/backup` |
 
+## Parts that wait for the server
+
+Each of these is in the screen and hidden until its function or data is passed. The preview shows them, and "Server today" shows the screen without them.
+
+- Sign in: Google, GitHub, ORCID, university or company, creating an account, recovery by email, and the message that access cannot be checked.
+- Invitation: the inviter's address, date, project, message, what the role sees and may do, and Decline.
+- People: the Reader, Editor and Guest reviewer roles, emailing an invitation with a message, "See as another role" and the links to other pages.
+- Security: the second step, device and place of a session, signing out one session and the access log.
+- Backup: "Back up now", the list with restore, and weekly backups.
+
 ## Rules and limits
 
 - The screens show the server's own message for a wrong password or too many tries.
@@ -21,8 +31,6 @@ A small group sets up a shared server, signs in, invites each other and looks af
 - An invitation's link is shown once, when it is made.
 - The last owner cannot be removed or become a member. A member sees people but cannot change them.
 - In personal mode, People and Security say that they are off.
-- A session is shown by its dates. The server does not say which device it is.
-- The backup screen has no button. The app starts no programs.
 - Not yet given by the server: who sent an invitation (the screen then says "The owner") and when the last backup was made (the screen then shows only the commands).
 - There is no screen yet for the page that a password reset link opens.
 - The types are in [`accounts.ts`](../../src/features/accounts/accounts.ts).

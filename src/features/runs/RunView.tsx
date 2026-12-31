@@ -6,6 +6,7 @@ import { PageHeader, Split } from "@/components/ui/Page";
 import { StateTag } from "@/components/ui/StateTag";
 import { formatMoment } from "@/lib/dates";
 import type { Loaded } from "@/lib/useLoaded";
+import { type ClaimStepLinks, ClaimSteps } from "./ClaimSteps";
 import { RunFiles, ScriptLog, ToRepeatIt } from "./RunDetails";
 import { RunNumbers } from "./RunNumbers";
 import { type Correction, MarkNotValid, Recounted, RunHistory } from "./RunSide";
@@ -29,6 +30,8 @@ export type RunLinksTo = {
   /** Left out when the run has no experiment. */
   conclude?: string;
   flaggedClaims: string;
+  /** Where the steps from decision to paper lead. */
+  steps?: ClaimStepLinks;
 };
 
 type RunViewProps = {
@@ -56,7 +59,7 @@ export function RunView({ data, links, ...actions }: RunViewProps) {
 type RunPageProps = Omit<RunViewProps, "data"> & { data: RunPageData };
 
 function RunPage({ data, links, onCorrect, onInvalidate }: RunPageProps) {
-  const { run, events, repeated, claims, reports } = data;
+  const { run, events, repeated, claims, reports, comparison } = data;
   const canInvalidate = run.state !== "not_valid" && run.state !== "running";
   return (
     <>
@@ -83,6 +86,7 @@ function RunPage({ data, links, onCorrect, onInvalidate }: RunPageProps) {
           </>
         }
       />
+      <ClaimSteps current="result" links={links.steps ?? {}} />
       <CorrectedNote run={run} claims={claims} href={links.flaggedClaims} />
       <WarningNote run={run} />
       <Split
@@ -112,6 +116,17 @@ function RunPage({ data, links, onCorrect, onInvalidate }: RunPageProps) {
           groups={[
             { kind: "Claims that use this run", records: claims.map(claimRecord) },
             { kind: "Reports made from it", records: reports },
+            {
+              kind: "Comparison table",
+              records: comparison
+                ? [
+                    {
+                      ...comparison,
+                      detail: `${comparison.rows} ${comparison.rows === 1 ? "row" : "rows"}`,
+                    },
+                  ]
+                : [],
+            },
           ]}
         />
       </Split>

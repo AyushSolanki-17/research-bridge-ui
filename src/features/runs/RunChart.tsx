@@ -13,7 +13,14 @@ type Point = { run: Run; across: number; up: number };
 
 type Axis = { name: string; unit: string };
 
-type RunChartProps = { runs: Run[]; names: string[]; hrefOf: (run: Run) => string };
+type Baseline = { run_id: string; label: string } | null | undefined;
+
+type RunChartProps = {
+  runs: Run[];
+  names: string[];
+  hrefOf: (run: Run) => string;
+  baseline?: Baseline;
+};
 
 function numberOf(run: Run, name: string): number | undefined {
   return run.results.find((result) => result.name === name)?.value;
@@ -37,7 +44,7 @@ function pointsOf(runs: Run[], across: string, up: string): Point[] {
 }
 
 /** The first result against the second, one point for each run, and the same values as a list. */
-export function RunChart({ runs, names, hrefOf }: RunChartProps) {
+export function RunChart({ runs, names, hrefOf, baseline }: RunChartProps) {
   const [upName, acrossName] = names;
   if (!upName || !acrossName) {
     return (
@@ -57,7 +64,7 @@ export function RunChart({ runs, names, hrefOf }: RunChartProps) {
         </Note>
       ) : (
         <>
-          <Plot points={points} up={up} across={across} />
+          <Plot points={points} up={up} across={across} baselineId={baseline?.run_id} />
           <p className={styles.legend}>
             <span>
               <i className={styles.dot} aria-hidden="true" />
@@ -67,6 +74,12 @@ export function RunChart({ runs, names, hrefOf }: RunChartProps) {
               <i className={styles.ring} aria-hidden="true" />
               Code not committed or no seed
             </span>
+            {baseline && (
+              <span>
+                <i className={styles.square} aria-hidden="true" />
+                {baseline.label}
+              </span>
+            )}
           </p>
           <Rows>
             {points.map((point) => (
@@ -76,7 +89,9 @@ export function RunChart({ runs, names, hrefOf }: RunChartProps) {
                 detail={`${upName} ${withUnit(point.up, up.unit)}, ${acrossName} ${withUnit(
                   point.across,
                   across.unit,
-                )}${isNotRepeatable(point.run) ? ". Code not committed or no seed" : ""}`}
+                )}${isNotRepeatable(point.run) ? ". Code not committed or no seed" : ""}${
+                  point.run.id === baseline?.run_id ? `. ${baseline.label}` : ""
+                }`}
               />
             ))}
           </Rows>
@@ -86,9 +101,9 @@ export function RunChart({ runs, names, hrefOf }: RunChartProps) {
   );
 }
 
-type PlotProps = { points: Point[]; up: Axis; across: Axis };
+type PlotProps = { points: Point[]; up: Axis; across: Axis; baselineId: string | undefined };
 
-function Plot({ points, up, across }: PlotProps) {
+function Plot({ points, up, across, baselineId }: PlotProps) {
   const horizontal = scaleOf(points.map((point) => point.across));
   const vertical = scaleOf(points.map((point) => point.up));
   const isNamed = points.length <= MOST_NAMED_POINTS;
@@ -137,12 +152,24 @@ function Plot({ points, up, across }: PlotProps) {
           const isLeftOfName = x > 70;
           return (
             <g key={point.run.id}>
-              <circle
-                className={isNotRepeatable(point.run) ? styles.unsure : styles.point}
-                cx={`${x}%`}
-                cy={`${100 - vertical.at(point.up)}%`}
-                r="6"
-              />
+              {point.run.id === baselineId ? (
+                // A square, so that the baseline does not rest on colour.
+                <rect
+                  className={styles.base}
+                  x={`${x}%`}
+                  y={`${100 - vertical.at(point.up)}%`}
+                  width="12"
+                  height="12"
+                  transform="translate(-6 -6)"
+                />
+              ) : (
+                <circle
+                  className={isNotRepeatable(point.run) ? styles.unsure : styles.point}
+                  cx={`${x}%`}
+                  cy={`${100 - vertical.at(point.up)}%`}
+                  r="6"
+                />
+              )}
               {isNamed && (
                 <text
                   className={styles.name}

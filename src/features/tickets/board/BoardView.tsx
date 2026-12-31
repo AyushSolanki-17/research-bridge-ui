@@ -98,7 +98,9 @@ function Columns({ tickets, showReason, isMoving, onMove }: ColumnsProps) {
   return (
     <>
       {tickets.length === 0 && <Note>No tickets here. Add one, or show other tickets.</Note>}
-      <div className={styles.board}>
+      {/* On a phone it scrolls sideways, which also has to work with the arrow keys. */}
+      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a part that scrolls must take the focus */}
+      <section className={styles.board} aria-label="Columns" tabIndex={0}>
         {STATES.map((state) => (
           <BoardColumn
             key={state}
@@ -114,7 +116,7 @@ function Columns({ tickets, showReason, isMoving, onMove }: ColumnsProps) {
             onMove={moveWithButton}
           />
         ))}
-      </div>
+      </section>
     </>
   );
 }

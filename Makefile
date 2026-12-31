@@ -1,7 +1,7 @@
 # Short commands for this repository. Run `make` to list them.
 .DEFAULT_GOAL := help
 api ?= http://127.0.0.1:8000
-.PHONY: help setup dev try check fix
+.PHONY: help setup dev try check e2e fix
 
 help: ## List the commands
 	@grep -E '^[a-z-]+:.*## ' $(firstword $(MAKEFILE_LIST)) | awk -F ':.*## ' '{printf "  make %-10s %s\n", $$1, $$2}'
@@ -19,6 +19,9 @@ try: ## Start the app on the first free port from 3100: make try api=http://127.
 
 check: ## Run every check: style, complexity, types, build and tests
 	npm run check
+
+e2e: ## Test the whole product in Chrome: make e2e api=http://127.0.0.1:8100
+	API_URL="$(api)" npx playwright test
 
 fix: ## Correct formatting and simple problems
 	npm run fix

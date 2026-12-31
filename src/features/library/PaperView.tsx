@@ -129,7 +129,7 @@ function Notes({ page }: { page: PaperPage }) {
               <SourceChip
                 source={{
                   kind: "paper",
-                  paper: titleOf(page.paper),
+                  paper: page.paper.authors[0] ?? titleOf(page.paper),
                   page: note.page,
                   href: page.href,
                 }}

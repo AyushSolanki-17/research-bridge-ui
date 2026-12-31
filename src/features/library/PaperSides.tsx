@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useState } from "react";
 import { SelectField } from "@/components/ui/Form";
 import { ErrorMessage } from "@/components/ui/Messages";
@@ -15,6 +16,8 @@ type PaperSidesProps = {
 /** What is known about the paper, and the question it is read for. */
 export function PaperSides({ paper, questions, questionHref, onLinkQuestion }: PaperSidesProps) {
   const [error, setError] = useState<Error>();
+
+  const linked = questions.find((question) => question.id === paper.question_id);
 
   async function link(questionId: string) {
     setError(undefined);
@@ -34,8 +37,8 @@ export function PaperSides({ paper, questions, questionHref, onLinkQuestion }: P
           { name: "Venue", value: paper.venue ?? "Not known" },
           { name: "Licence", value: licenceOf(paper) },
           { name: "DOI", value: <a href={`https://doi.org/${paper.doi}`}>{paper.doi}</a> },
-          ...(questionHref
-            ? [{ name: "Linked question", value: <a href={questionHref}>Open it</a> }]
+          ...(linked && questionHref
+            ? [{ name: "Linked question", value: <Link href={questionHref}>{linked.text}</Link> }]
             : []),
         ]}
       />

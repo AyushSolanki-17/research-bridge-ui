@@ -6,8 +6,10 @@ import { FrameContext } from "@/components/layout/frameContext";
 import type { Crumb } from "@/components/layout/Page";
 import { KIND_NAMES, type Project, useProject, useProjects } from "@/features/projects";
 import { AppFrame, type FrameData } from "./AppFrame";
-import { areaGroups, areaTitle, type PlaceGroup, projectGroups, railPlaces } from "./menus";
+import { areaGroups, areaTitle, type PlaceGroup, railPlaces } from "./menus";
 import { APP_LINKS, areaOf, projectIdOf, projectLinks } from "./navigation";
+import { PreviewFrameContext } from "./previewFrameContext";
+import { projectGroups } from "./projectPlaces";
 import { ServerBanner } from "./ServerBanner";
 
 /** The frame around every screen. On a phone the rail is a bar at the bottom. */
@@ -15,11 +17,13 @@ export function AppShell({ children }: { children: ReactNode }) {
   const path = usePathname();
   const [crumbs, setCrumbs] = useState<Crumb[]>([]);
   const [override, setOverride] = useState<FrameData | null>(null);
-  const controls = useMemo(() => ({ setCrumbs, setOverride }), []);
+  const controls = useMemo(() => ({ setCrumbs }), []);
   const frame = { path, crumbs, children };
   return (
     <FrameContext value={controls}>
-      {override ? <AppFrame data={override}>{children}</AppFrame> : <OwnShell {...frame} />}
+      <PreviewFrameContext value={setOverride}>
+        {override ? <AppFrame data={override}>{children}</AppFrame> : <OwnShell {...frame} />}
+      </PreviewFrameContext>
     </FrameContext>
   );
 }

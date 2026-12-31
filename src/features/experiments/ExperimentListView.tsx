@@ -9,6 +9,7 @@ import { EmptyState } from "@/components/feedback/EmptyState";
 import { LoadedView } from "@/components/feedback/LoadedView";
 import { Note } from "@/components/feedback/Messages";
 import { Icon } from "@/components/icons/Icon";
+import { FilterBar } from "@/components/layout/Bars";
 import { type Crumb, PageHeader } from "@/components/layout/Page";
 import { StateTag } from "@/components/records/StateTag";
 import { STATE_LOOKS } from "@/components/records/states";
@@ -99,7 +100,7 @@ function FilteredTable({ rows }: { rows: ExperimentRow[] }) {
     setFilters({ ...filters, [name]: value });
   return (
     <>
-      <div className={styles.filters}>
+      <FilterBar count={shown.length === 1 ? "1 experiment" : `${shown.length} experiments`}>
         <FilterMenu
           name="State"
           choices={choicesOf(STATE_LOOKS.experiment)}
@@ -118,10 +119,7 @@ function FilteredTable({ rows }: { rows: ExperimentRow[] }) {
           chosen={filters.question}
           onChoose={set("question")}
         />
-        <span className={styles.count} role="status">
-          {shown.length === 1 ? "1 experiment" : `${shown.length} experiments`}
-        </span>
-      </div>
+      </FilterBar>
       {shown.length === 0 ? (
         <Note>No experiment matches these filters.</Note>
       ) : (

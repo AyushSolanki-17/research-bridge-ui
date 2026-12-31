@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { Note } from "@/components/feedback/Messages";
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
 import { RecordView } from "@/features/decision-records/RecordView";
 import type { DecisionRecord } from "@/features/decision-records/records";
 import { PROPOSED_RECORD, REPLACED_RECORD } from "@/features/decision-records/samples";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 const long: DecisionRecord = {
   ...PROPOSED_RECORD,

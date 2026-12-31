@@ -8,6 +8,7 @@ import { LoadedView } from "@/components/feedback/LoadedView";
 import { Note } from "@/components/feedback/Messages";
 import { SelectField } from "@/components/forms/Form";
 import { Icon } from "@/components/icons/Icon";
+import { FilterBar } from "@/components/layout/Bars";
 import { PageHeader } from "@/components/layout/Page";
 import screen from "@/components/layout/screen.module.css";
 import type { Loaded } from "@/core/api/loaded";
@@ -71,7 +72,7 @@ function Preview({ preview, source, cancelHref, onSource, onImport, onFix }: Pre
           </>
         }
       />
-      <div className={screen.filters}>
+      <FilterBar>
         {SOURCES.map(([value, label]) => (
           <Button
             key={value}
@@ -83,7 +84,7 @@ function Preview({ preview, source, cancelHref, onSource, onImport, onFix }: Pre
             {label}
           </Button>
         ))}
-      </div>
+      </FilterBar>
       <ul className={screen.counts}>
         {Object.entries(preview.counts).map(([found, number]) => (
           <li key={found}>

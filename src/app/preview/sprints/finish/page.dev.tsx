@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { Note } from "@/components/feedback/Messages";
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
 import type { Finishing } from "@/features/sprints/data/plan";
 import { SAMPLE_FINISHING } from "@/features/sprints/data/planSamples";
 import { FinishSprintView } from "@/features/sprints/sprint/FinishSprintView";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 const long: Finishing = {
   ...SAMPLE_FINISHING,

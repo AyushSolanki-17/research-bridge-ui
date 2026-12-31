@@ -6,6 +6,7 @@ import { Dialog } from "@/components/feedback/Dialog";
 import { EmptyState } from "@/components/feedback/EmptyState";
 import { LoadedView } from "@/components/feedback/LoadedView";
 import { SelectField } from "@/components/forms/Form";
+import { FilterBar } from "@/components/layout/Bars";
 import { PageHeader } from "@/components/layout/Page";
 import type { Loaded } from "@/core/api/loaded";
 import { formatDayOf } from "@/core/dates";
@@ -76,7 +77,13 @@ function Files({ files, onOpen }: FilesProps) {
   const total = shown.reduce((sum, file) => sum + file.size, 0);
   return (
     <>
-      <div className={styles.filters}>
+      <FilterBar
+        count={
+          <>
+            {shown.length} {shown.length === 1 ? "file" : "files"}, {fileSize(total)}
+          </>
+        }
+      >
         {FILTERS.map(({ name, label, textOf }) => (
           <SelectField
             key={name}
@@ -90,10 +97,7 @@ function Files({ files, onOpen }: FilesProps) {
             ))}
           </SelectField>
         ))}
-        <span className={styles.total}>
-          {shown.length} {shown.length === 1 ? "file" : "files"}, {fileSize(total)}
-        </span>
-      </div>
+      </FilterBar>
       <DataTable
         label="Files"
         items={shown}

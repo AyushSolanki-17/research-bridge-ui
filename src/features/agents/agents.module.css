@@ -1,21 +1,3 @@
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: 2.5625rem;
-  padding: var(--space-2) var(--space-6);
-  border-bottom: 1px solid var(--line);
-}
-
-.total {
-  display: flex;
-  gap: var(--space-3);
-  margin-left: auto;
-  color: var(--mut);
-  font-size: var(--text-small);
-}
-
 .line {
   padding: var(--space-4) var(--space-6);
   color: var(--mut);
@@ -30,18 +12,6 @@
 
 .long {
   overflow-wrap: anywhere;
-}
-
-.buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
-/* Long names would make a button wider than the screen. */
-.buttons button {
-  max-width: 100%;
-  white-space: normal;
 }
 
 .asked {
@@ -159,7 +129,6 @@
 }
 
 @media (max-width: 40rem) {
-  .filters,
   .line,
   .banner {
     padding-inline: var(--space-5);

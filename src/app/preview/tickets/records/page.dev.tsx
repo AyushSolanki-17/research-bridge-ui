@@ -1,9 +1,9 @@
 "use client";
 
-import { LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
 import { SAMPLE_LINKED } from "@/features/tickets/data/samples";
 import { TicketRecords } from "@/features/tickets/ticket/TicketRecords";
+import { LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 export default function TicketRecordsPreview() {
   return (

@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { Note } from "@/components/feedback/Messages";
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
 import type { TimelineData } from "@/features/sprints/data/plan";
 import { SAMPLE_TIMELINE } from "@/features/sprints/data/planSamples";
 import { TimelineView } from "@/features/sprints/timeline/TimelineView";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 const long: TimelineData = {
   warning: LONG_TEXT,

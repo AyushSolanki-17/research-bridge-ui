@@ -3,6 +3,7 @@ import { Button, ButtonLink } from "@/components/actions/Button";
 import { Row, Rows } from "@/components/data/Rows";
 import { Note } from "@/components/feedback/Messages";
 import { Icon } from "@/components/icons/Icon";
+import { ButtonRow } from "@/components/layout/Bars";
 import { Section } from "@/components/layout/Page";
 import {
   ACTION_WORDS,
@@ -69,7 +70,7 @@ function First({ first, total, onAnswer }: FirstProps) {
       }
     >
       <h3 className={styles.first}>{first.title}</h3>
-      <div className={styles.buttons}>
+      <ButtonRow>
         {first.options.map((option, index) => (
           <Button
             key={option.id}
@@ -82,7 +83,7 @@ function First({ first, total, onAnswer }: FirstProps) {
         <ButtonLink href={first.href} variant={first.options.length > 0 ? "ghost" : "primary"}>
           {first.options.length > 0 ? "See what it tried" : ACTION_WORDS[first.kind]}
         </ButtonLink>
-      </div>
+      </ButtonRow>
       <p className={styles.meta}>{first.detail}</p>
     </Section>
   );

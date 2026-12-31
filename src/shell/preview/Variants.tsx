@@ -1,7 +1,7 @@
 import { usePathname } from "next/navigation";
 import { type ReactNode, useContext, useEffect, useState } from "react";
 import { Button } from "@/components/actions/Button";
-import { FrameContext } from "@/components/layout/frameContext";
+import { PreviewFrameContext } from "@/shell/previewFrameContext";
 import styles from "./Preview.module.css";
 import { previewFrame } from "./previewFrame";
 
@@ -14,12 +14,12 @@ export function Variants({ variants }: { variants: Record<string, ReactNode> }) 
   const [isShown, setIsShown] = useState(false);
   useEffect(() => setIsShown(true), []);
   // The frame around the screen is the one the design draws there.
-  const frame = useContext(FrameContext);
+  const setFrame = useContext(PreviewFrameContext);
   const screen = usePathname()?.replace("/preview/", "") ?? "";
   useEffect(() => {
-    frame?.setOverride(previewFrame(screen, isDark));
-    return () => frame?.setOverride(null);
-  }, [frame, screen, isDark]);
+    setFrame?.(previewFrame(screen, isDark));
+    return () => setFrame?.(null);
+  }, [setFrame, screen, isDark]);
   return (
     <div className={`${isDark ? "dark" : "light"} ${styles.screen}`}>
       <div role="toolbar" aria-label="Preview" className={styles.toolbar}>

@@ -89,7 +89,7 @@ export function Section(props: SectionProps) {
   const { title, icon, count, actions, tone = "plain", isTitleHidden = false, children } = props;
   return (
     <section className={cx(styles.section, tone === "needs" && styles.needs)} aria-label={title}>
-      <div className={cx(styles.sectionTop, isTitleHidden && styles.hidden)}>
+      <div className={cx(styles.sectionTop, isTitleHidden && "visuallyHidden")}>
         <h2>
           {icon && (
             <span className={styles.headingIcon}>

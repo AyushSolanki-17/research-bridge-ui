@@ -8,14 +8,6 @@
   border-radius: var(--radius-control);
 }
 
-.legend {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
 .item {
   display: inline-flex;
   align-items: center;

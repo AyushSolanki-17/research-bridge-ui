@@ -1,10 +1,12 @@
+import { ApiError } from "@/core/errors/ApiError";
+
 /** The loading and failed values that every screen preview shows. */
 
 export const LOADING = { status: "loading" } as const;
 
 export const FAILED = {
   status: "failed",
-  error: new Error("We could not load this. Nothing is lost. Try again."),
+  error: new ApiError("unavailable", "We could not load this. Nothing is lost. Try again."),
 } as const;
 
 export const LONG_TEXT =

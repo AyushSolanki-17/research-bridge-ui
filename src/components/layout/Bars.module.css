@@ -1,0 +1,43 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.bar select {
+  min-width: 10rem;
+}
+
+.count,
+.shown {
+  align-self: center;
+  color: var(--mut);
+  font-size: var(--text-small);
+}
+
+.count,
+.paging {
+  margin-left: auto;
+}
+
+.paging,
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* A long button text wraps instead of pushing the page sideways. */
+.buttons > * {
+  max-width: 100%;
+  white-space: normal;
+}
+
+@media (max-width: 40rem) {
+  .bar {
+    padding-inline: var(--space-5);
+  }
+}

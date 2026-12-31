@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { Note } from "@/components/feedback/Messages";
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
 import type { OpenInvitation, SignInDetails } from "@/features/accounts/accounts";
 import { InvitationView } from "@/features/accounts/InvitationView";
 import { FULL_INVITATION, SAMPLE_INVITATION } from "@/features/accounts/samples";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 export default function InvitationPreview() {
   const [last, setLast] = useState("");

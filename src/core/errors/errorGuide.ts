@@ -32,7 +32,9 @@ export type ErrorWords = {
 /** Turns any error into words for a person. `title` says what the screen was trying to do. */
 export function describeError(error: Error, title?: string): ErrorWords {
   if (!(error instanceof ApiError)) {
-    return { title: title ?? "", text: error.message, canRetry: true, requestId: "" };
+    // Its message is for programmers, such as "x is undefined".
+    const text = "The fault is in our app, not in what you did. Try again, or load the page again.";
+    return { title: title ?? GUIDE.ourFault.title, text, canRetry: true, requestId: "" };
   }
   const guide = GUIDE[error.kind];
   const wait = error.retryAfter ? ` You can try again in ${error.retryAfter} seconds.` : "";

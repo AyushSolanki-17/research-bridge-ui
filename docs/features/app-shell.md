@@ -8,7 +8,7 @@ Every screen has the same frame: a rail of areas, a side menu with the places of
 2. [`AppShell`](../../src/shell/AppShell.tsx) gives [`AppFrame`](../../src/shell/AppFrame.tsx) its data. [`menus.ts`](../../src/shell/menus.ts) lists every place of the app, and [`navigation.ts`](../../src/shell/navigation.ts) says which of them have a screen.
    [`TopBar`](../../src/shell/TopBar.tsx) shows where the person is, search and Create.
 3. [`PageHeader`](../../src/components/layout/Page.tsx) sets the browser title, moves the focus to the heading and hands its path to the top bar.
-4. A preview page shows the frame around its screen with made-up names and counts, from [`previewFrame.ts`](../../src/components/preview/previewFrame.ts). The running app does not load it.
+4. A preview page shows the frame around its screen with made-up names and counts, from [`previewFrame.ts`](../../src/shell/preview/previewFrame.ts). The running app does not load it.
 
 ## Rules and limits
 

@@ -3,6 +3,7 @@ import { Button, ButtonLink } from "@/components/actions/Button";
 import { KeyFacts } from "@/components/data/Rows";
 import { ErrorPanel } from "@/components/feedback/ErrorPanel";
 import { Form, TextField } from "@/components/forms/Form";
+import { ButtonRow } from "@/components/layout/Bars";
 import type { Loaded } from "@/core/api/loaded";
 import { formatDayOf, formatMoment } from "@/core/dates";
 import {
@@ -123,12 +124,12 @@ function Invitation(props: InvitationProps) {
           onChange={(event) => setPassword(event.target.value)}
         />
         {error && <ErrorPanel error={error} />}
-        <div className={styles.buttons}>
+        <ButtonRow>
           <Button type="submit" variant="primary" disabled={isSaving}>
             {isSaving ? "Joining…" : "Accept and open"}
           </Button>
           {onDecline && <Button onClick={onDecline}>Decline</Button>}
-        </div>
+        </ButtonRow>
       </Form>
       <p className={styles.muted}>
         {inviter} can remove your access at any time.

@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import styles from "@/components/preview/Preview.module.css";
-import { SampleMenu } from "@/components/preview/SampleMenu";
-import { Variants } from "@/components/preview/Variants";
 import type { ProjectKind } from "@/features/projects/data/project";
 import { SAMPLE_OVERVIEWS } from "@/features/projects/data/samples";
 import { NewProjectFormView } from "@/features/projects/new/NewProjectFormView";
 import { OverviewView } from "@/features/projects/project/OverviewView";
 import { StartView } from "@/features/start/StartView";
+import styles from "@/shell/preview/Preview.module.css";
+import { SampleMenu } from "@/shell/preview/SampleMenu";
+import { Variants } from "@/shell/preview/Variants";
 
 /** Choose a kind, create the project, and see only that kind's screens. */
 function FirstStart() {

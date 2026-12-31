@@ -1,3 +1,4 @@
+import { VisuallyHidden } from "@/components/VisuallyHidden";
 import { formatMoment } from "@/core/dates";
 import { SourceTag } from "./RunStatus";
 import { duration, previousValue, type Run, type RunResult, withUnit } from "./runs";
@@ -28,7 +29,7 @@ export function RunNumbers({ run }: { run: Run }) {
                 {withUnit(result.value, result.unit)}
                 {before !== undefined && (
                   <del className={styles.old}>
-                    <span className={styles.hidden}>Before: </span>
+                    <VisuallyHidden>Before: </VisuallyHidden>
                     {withUnit(before, result.unit)}
                   </del>
                 )}

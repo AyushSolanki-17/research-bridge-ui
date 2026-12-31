@@ -1,8 +1,8 @@
 import { Choice, SelectField } from "@/components/forms/Form";
+import { FilterBar } from "@/components/layout/Bars";
 import type { Project } from "@/features/projects";
 import type { Sprint } from "@/features/sprints";
 import { SIDE_NAMES, sideSchema, sidesOf, type TicketFilter } from "../data/ticket";
-import styles from "../tickets.module.css";
 
 type BoardFilterProps = {
   project: Project;
@@ -18,7 +18,7 @@ export function BoardFilter({ project, sprints, filter, onChoose }: BoardFilterP
   const { sprint: _sprint, ...withoutSprint } = filter;
   const { canStart: _canStart, ...withoutCanStart } = filter;
   return (
-    <div className={styles.filter}>
+    <FilterBar>
       <SelectField
         label="Side"
         value={filter.side ?? ""}
@@ -56,6 +56,6 @@ export function BoardFilter({ project, sprints, filter, onChoose }: BoardFilterP
           onChoose({ ...withoutCanStart, ...(event.target.checked && { canStart: true }) })
         }
       />
-    </div>
+    </FilterBar>
   );
 }

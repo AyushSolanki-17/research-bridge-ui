@@ -1,18 +1,3 @@
-/* Small layout pieces that several screens share. */
-
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-6);
-  border-bottom: 1px solid var(--line);
-}
-
-.end {
-  margin-left: auto;
-}
-
 .small {
   color: var(--mut);
   font-size: var(--text-small);
@@ -64,12 +49,7 @@
   font-size: 1.25rem;
 }
 
-.wide {
-  overflow-x: auto;
-}
-
 @media (max-width: 40rem) {
-  .filters,
   .note,
   .counts {
     padding-inline: var(--space-5);

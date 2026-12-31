@@ -1,10 +1,10 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import type { Project } from "@/features/projects";
 import type { Sprint } from "@/features/sprints";
 import { fakeServer, refusal } from "@/testing/fakeServer";
 import { renderApp } from "@/testing/renderApp";
-import type { Ticket } from "./data/ticket";
+import { findByKeys, placeTicket, type Ticket } from "./data/ticket";
 
 const PROJECT: Project = {
   id: "p1",
@@ -329,4 +329,26 @@ test("a ticket is not shown under another project's address", async () => {
   renderApp("/projects/p2/tickets/t1");
 
   expect((await screen.findByRole("alert")).textContent).toContain("no such ticket");
+});
+
+test("a thousand tickets are placed and found without searching the list for each", () => {
+  const many = Array.from({ length: 1000 }, (_, index) => ticket(index + 1));
+  const last = many.at(-1) as Ticket;
+
+  const moved = placeTicket(many, { ticket: last, to: "review", before: "t1" });
+  expect(moved).toHaveLength(1000);
+  expect(moved[0]).toMatchObject({ id: "t1000", state: "review" });
+
+  const reads = vi.fn();
+  const watched = many.map((each) => ({
+    ...each,
+    get key() {
+      reads();
+      return each.key;
+    },
+  }));
+  const names = many.map((each) => each.key).join(" ");
+  expect(findByKeys("needs", names, watched)).toHaveLength(1000);
+  // Once for each ticket. A search for each name would read half a million.
+  expect(reads).toHaveBeenCalledTimes(1000);
 });

@@ -26,7 +26,7 @@ The parts are in [`src/components/ui`](../../src/components/ui).
 | `Segmented` | A few views of one thing, side by side |
 | `AgentBlock` | The agent that speaks on a screen: picture, name and model |
 
-Preview pages are at `/preview/...` while developing, such as `/preview/shared/states`, `/preview/shared/controls` and `/preview/shared/records`. Each sample shows in the light and the dark colours, from [`Preview`](../../src/components/preview/Preview.tsx).
+Preview pages are at `/preview/...` while developing, such as `/preview/shared/states`, `/preview/shared/controls` and `/preview/shared/records`. Each sample shows in the light and the dark colours, from [`Preview`](../../src/shell/preview/Preview.tsx).
 
 ## Rules and limits
 
@@ -37,4 +37,4 @@ Preview pages are at `/preview/...` while developing, such as `/preview/shared/s
 
 ## Checks
 
-`src/components/components.test.tsx` and `src/components/preview/preview.test.ts`. By hand: `make try`, then open the three preview pages at 1280px and 400px.
+`src/components/components.test.tsx` and `src/shell/preview/preview.test.ts`. By hand: `make try`, then open the three preview pages at 1280px and 400px.

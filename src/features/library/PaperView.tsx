@@ -10,6 +10,7 @@ import { ErrorPanel } from "@/components/feedback/ErrorPanel";
 import { LoadedView } from "@/components/feedback/LoadedView";
 import { Note as Quiet } from "@/components/feedback/Messages";
 import { Icon } from "@/components/icons/Icon";
+import { FilterBar } from "@/components/layout/Bars";
 import { type Crumb, PageHeader, Section, Split } from "@/components/layout/Page";
 import { MadeBy } from "@/components/records/MadeBy";
 import { SourceChip } from "@/components/records/SourceChip";
@@ -123,17 +124,14 @@ function Notes({ page }: { page: PaperPage }) {
   const shown = page.notes.filter((row) => !linked || linkOf(row)?.id === linked);
   return (
     <>
-      <div className={styles.filters}>
+      <FilterBar count={notesIn(shown.length)}>
         <FilterMenu
           name="Linked to"
           choices={used.map(({ id, label }) => ({ value: id, label }))}
           chosen={linked}
           onChoose={setLinked}
         />
-        <span className={styles.quiet} role="status">
-          {notesIn(shown.length)}
-        </span>
-      </div>
+      </FilterBar>
       {shown.map((row) => {
         const { note, author } = row;
         const link = linkOf(row);

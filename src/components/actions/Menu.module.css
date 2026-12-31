@@ -16,7 +16,7 @@
   border: 1px solid var(--ctl);
   border-radius: 0.4375rem;
   background: var(--card);
-  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 16%);
+  box-shadow: var(--shadow);
 }
 
 .item {

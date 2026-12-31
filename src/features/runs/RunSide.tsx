@@ -4,6 +4,7 @@ import { Row, Rows } from "@/components/data/Rows";
 import { TextField } from "@/components/forms/Form";
 import { ReasonBox } from "@/components/forms/ReasonBox";
 import { Icon } from "@/components/icons/Icon";
+import { ButtonRow } from "@/components/layout/Bars";
 import { Section } from "@/components/layout/Page";
 import { formatMoment } from "@/core/dates";
 import type { RepeatedAnswer, Run, RunResult } from "./runs";
@@ -98,13 +99,13 @@ function CorrectionForm({ result, value, reason, onCorrect, onInvalidate }: Corr
         <TextField label="Reason" value={why} onChange={(event) => setWhy(event.target.value)} />
         {problem && <p role="alert">{problem}</p>}
       </form>
-      <div className={styles.actions}>
+      <ButtonRow>
         <Button type="submit" form={formId}>
           <Icon name="penSquare" />
           Save correction
         </Button>
         <MarkNotValid onInvalidate={onInvalidate} />
-      </div>
+      </ButtonRow>
       <p className={styles.muted}>The old value stays, and claims that use it get a flag.</p>
     </>
   );

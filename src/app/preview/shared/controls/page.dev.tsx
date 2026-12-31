@@ -14,7 +14,8 @@ import {
 } from "@/components/forms/Form";
 import { ReasonBox } from "@/components/forms/ReasonBox";
 import { Tabs } from "@/components/layout/Tabs";
-import { PreviewPage, Sample } from "@/components/preview/Preview";
+import { ApiError } from "@/core/errors/ApiError";
+import { PreviewPage, Sample } from "@/shell/preview/Preview";
 
 export default function ControlsPreview() {
   const [chosen, setChosen] = useState("Nothing yet");
@@ -68,7 +69,11 @@ export default function ControlsPreview() {
       <Sample title="Reason box">
         <ReasonBox confirm="Drop the question" onSave={setChosen} onCancel={() => undefined} />
         <ReasonBox confirm="Save" onSave={setChosen} isSaving />
-        <ReasonBox confirm="Save" onSave={setChosen} error={new Error("The server said no.")} />
+        <ReasonBox
+          confirm="Save"
+          onSave={setChosen}
+          error={new ApiError("unavailable", "The server said no.")}
+        />
       </Sample>
       <Sample title="Copy box">
         <CopyBox label="Command for a script" text="curl -s http://127.0.0.1:8000/health" />

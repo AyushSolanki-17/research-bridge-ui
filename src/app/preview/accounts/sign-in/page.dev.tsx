@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { Note } from "@/components/feedback/Messages";
-import { FAILED, LOADING } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
 import type { Session, SignInDetails } from "@/features/accounts/accounts";
 import { SignInView } from "@/features/accounts/SignInView";
 import { PERSONAL_SESSION, SERVER_SESSION, TOO_MANY, WRONG } from "@/features/accounts/samples";
+import { FAILED, LOADING } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 export default function SignInPreview() {
   const [last, setLast] = useState("");

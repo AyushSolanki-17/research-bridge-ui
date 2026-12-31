@@ -5,6 +5,7 @@ import { DataTable } from "@/components/data/DataTable";
 import { Dialog } from "@/components/feedback/Dialog";
 import { LoadedView } from "@/components/feedback/LoadedView";
 import { Choice, TextField } from "@/components/forms/Form";
+import { ButtonRow } from "@/components/layout/Bars";
 import { PageHeader, Section } from "@/components/layout/Page";
 import type { Loaded } from "@/core/api/loaded";
 import { formatDayOf, formatMoment } from "@/core/dates";
@@ -142,7 +143,7 @@ function Restore({ backup, onRestore, onClose }: RestoreProps) {
         checked={saveFirst}
         onChange={() => setSaveFirst(!saveFirst)}
       />
-      <div className={styles.buttons}>
+      <ButtonRow>
         <Button
           variant="danger"
           onClick={() => {
@@ -153,7 +154,7 @@ function Restore({ backup, onRestore, onClose }: RestoreProps) {
           Restore
         </Button>
         <Button onClick={onClose}>Cancel</Button>
-      </div>
+      </ButtonRow>
     </Dialog>
   );
 }

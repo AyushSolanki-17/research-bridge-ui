@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { Note } from "@/components/feedback/Messages";
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
 import type { BackupData } from "@/features/accounts/accounts";
 import { BackupView } from "@/features/accounts/BackupView";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 const LAST = {
   at: "2026-12-19T21:14:00Z",

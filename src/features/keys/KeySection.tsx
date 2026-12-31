@@ -8,6 +8,7 @@ import { ErrorPanel } from "@/components/feedback/ErrorPanel";
 import { Note } from "@/components/feedback/Messages";
 import { Form, TextField } from "@/components/forms/Form";
 import { Icon } from "@/components/icons/Icon";
+import { ButtonRow } from "@/components/layout/Bars";
 import { Section } from "@/components/layout/Page";
 import { formatDay, formatMoment } from "@/core/dates";
 import {
@@ -157,12 +158,12 @@ function MakeKeyForm({ onMake, onCancel }: MakeKeyFormProps) {
         onChange={(event) => setEndsOn(event.target.value)}
       />
       {problem && <p role="alert">{problem}</p>}
-      <div className={styles.actions}>
+      <ButtonRow>
         <Button type="submit" variant="primary">
           Make the key
         </Button>
         <Button onClick={onCancel}>Cancel</Button>
-      </div>
+      </ButtonRow>
     </Form>
   );
 }

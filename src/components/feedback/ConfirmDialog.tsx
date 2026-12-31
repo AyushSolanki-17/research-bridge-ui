@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Button } from "@/components/actions/Button";
-import styles from "../layout/screen.module.css";
+import { ButtonRow } from "@/components/layout/Bars";
 import { Dialog } from "./Dialog";
 
 type ConfirmDialogProps = {
@@ -20,7 +20,7 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
   return (
     <Dialog title={title} onClose={onClose}>
       <p>{children}</p>
-      <div className={styles.buttons}>
+      <ButtonRow>
         <Button
           variant="danger"
           onClick={() => {
@@ -30,7 +30,7 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
         >
           {confirm}
         </Button>
-      </div>
+      </ButtonRow>
     </Dialog>
   );
 }

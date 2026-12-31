@@ -29,8 +29,7 @@
   background: var(--soft);
 }
 
-.by,
-.buttons {
+.by {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -88,21 +87,6 @@
   overflow-wrap: anywhere;
 }
 
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-6);
-  border-bottom: 1px solid var(--line);
-}
-
-.total {
-  margin-left: auto;
-  color: var(--mut);
-  font-size: var(--text-small);
-}
-
 .line {
   padding: var(--space-4) var(--space-6);
   color: var(--mut);
@@ -110,7 +94,6 @@
 }
 
 @media (max-width: 40rem) {
-  .filters,
   .line {
     padding-inline: var(--space-5);
   }

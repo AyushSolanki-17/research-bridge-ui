@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { Note } from "@/components/feedback/Messages";
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
 import { SAMPLE_TEMPLATES } from "@/features/artifacts/samples";
 import { TemplatesView } from "@/features/artifacts/TemplatesView";
 import type { TemplatesData } from "@/features/artifacts/templates";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 const long: TemplatesData = {
   templates: SAMPLE_TEMPLATES.templates.map((item) => ({

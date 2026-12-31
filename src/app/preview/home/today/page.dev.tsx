@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { Note } from "@/components/feedback/Messages";
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
 import type { TodayData } from "@/features/home/data/today";
 import { FIRST_DAY, SAMPLE_TODAY } from "@/features/home/data/todaySamples";
 import { TodayView } from "@/features/home/today/TodayView";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 const long: TodayData = {
   ...SAMPLE_TODAY,

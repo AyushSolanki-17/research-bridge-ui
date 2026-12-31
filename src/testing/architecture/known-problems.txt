@@ -1,0 +1,23 @@
+# What was wrong before the rules existed: how many times, which rule, which file.
+# This list may only shrink. Repair a screen when it is connected to the server.
+1 file-length src/features/accounts/PeopleView.tsx
+1 no-own-error-handling src/features/claims/ClaimForm.tsx
+1 no-own-error-handling src/features/claims/ClaimView.tsx
+1 no-own-error-handling src/features/epics/EpicForm.tsx
+1 no-own-error-handling src/features/experiments/ConcludeView.tsx
+1 no-own-error-handling src/features/library/AddPaperForm.tsx
+1 no-own-error-handling src/features/library/NoteForm.tsx
+1 no-own-error-handling src/features/library/PaperSides.tsx
+1 no-own-error-handling src/features/library/PaperView.tsx
+1 no-own-error-handling src/features/manuscripts/SectionForm.tsx
+1 no-own-error-handling src/features/research/QuestionSections.tsx
+1 no-own-error-handling src/features/research/SubmitForm.tsx
+1 shared-parts src/features/accounts/PeopleView.tsx
+1 shared-parts src/features/agents/ConnectionsTable.tsx
+1 shared-parts src/features/artifacts/AddWays.tsx
+1 shared-parts src/features/artifacts/ArtifactsView.tsx
+1 shared-parts src/features/artifacts/TemplateTables.tsx
+1 shared-parts src/features/claims/ClaimSections.tsx
+1 shared-parts src/features/runs/ImportFile.tsx
+1 shared-parts src/features/start/StartView.tsx
+2 data-shows-nothing src/features/projects/data/overview.ts

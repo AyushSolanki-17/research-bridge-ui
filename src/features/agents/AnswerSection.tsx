@@ -2,6 +2,7 @@ import { type FormEvent, useState } from "react";
 import { Button, ButtonLink } from "@/components/actions/Button";
 import { Choice, TextAreaField } from "@/components/forms/Form";
 import { Icon } from "@/components/icons/Icon";
+import { ButtonRow } from "@/components/layout/Bars";
 import { Section } from "@/components/layout/Page";
 import { type AgentPlaces, ago } from "./agents";
 import styles from "./agents.module.css";
@@ -54,7 +55,7 @@ export function AnswerSection(props: AnswerSectionProps) {
           value={words}
           onChange={(event) => setWords(event.target.value)}
         />
-        <div className={styles.buttons}>
+        <ButtonRow>
           <Button type="submit" variant="primary" disabled={!answer}>
             <Icon name="send" size={15} />
             Send answer
@@ -64,7 +65,7 @@ export function AnswerSection(props: AnswerSectionProps) {
             <Icon name="undo" size={15} />
             Take the task back
           </Button>
-        </div>
+        </ButtonRow>
       </form>
     </Section>
   );

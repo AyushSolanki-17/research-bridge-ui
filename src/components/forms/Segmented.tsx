@@ -14,7 +14,7 @@ type SegmentedProps = {
 export function Segmented({ label, items, chosen, onChoose }: SegmentedProps) {
   return (
     <fieldset className={styles.segmented}>
-      <legend className={styles.legend}>{label}</legend>
+      <legend className="visuallyHidden">{label}</legend>
       {items.map((item) =>
         item.href ? (
           <Link

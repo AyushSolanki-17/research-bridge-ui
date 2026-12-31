@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { Note } from "@/components/feedback/Messages";
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
 import type { ProjectList } from "@/features/projects/data/project";
 import { SAMPLE_LIST } from "@/features/projects/data/samples";
 import { ProjectListView } from "@/features/projects/list/ProjectListView";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 const LONG: ProjectList = {
   projects: SAMPLE_LIST.projects.map((project) => ({

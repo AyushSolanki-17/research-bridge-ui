@@ -1,5 +1,6 @@
 import { Button, ButtonLink } from "@/components/actions/Button";
 import { Icon } from "@/components/icons/Icon";
+import { ButtonRow } from "@/components/layout/Bars";
 import type { Artifact, ArtifactPlaces } from "./artifacts";
 import styles from "./artifacts.module.css";
 import { OutdatedNotes } from "./OutdatedNotes";
@@ -23,14 +24,14 @@ export function ArtifactNotes(props: ArtifactNotesProps) {
           <div>
             <b>A suggestion that waits for you</b>
             <span>It counts only after you accept it.</span>
-            <div className={styles.buttons}>
+            <ButtonRow>
               <Button size="small" variant="primary" onClick={() => onAccept(artifact.id)}>
                 Accept
               </Button>
               <Button size="small" onClick={() => onRefuse(artifact.id)}>
                 Refuse
               </Button>
-            </div>
+            </ButtonRow>
           </div>
         </div>
       )}

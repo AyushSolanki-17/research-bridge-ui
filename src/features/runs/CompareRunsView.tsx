@@ -11,6 +11,7 @@ import { Choice } from "@/components/forms/Form";
 import { Icon } from "@/components/icons/Icon";
 import { PageHeader, Section } from "@/components/layout/Page";
 import { Tabs } from "@/components/layout/Tabs";
+import { VisuallyHidden } from "@/components/VisuallyHidden";
 import type { Loaded } from "@/core/api/loaded";
 import { RunChart } from "./RunChart";
 import { RunState, SourceTag } from "./RunStatus";
@@ -187,7 +188,7 @@ function columnsOf({ data, names, chosen, hrefOf, toggle }: ColumnParts): Column
         <span className={styles.runCell}>
           <Choice
             type="checkbox"
-            label={<span className={styles.hidden}>Choose Run {run.number}</span>}
+            label={<VisuallyHidden>Choose Run {run.number}</VisuallyHidden>}
             checked={run.state !== "not_valid" && chosen.includes(run.id)}
             disabled={run.state === "not_valid"}
             onChange={() => toggle(run.id)}

@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import { Note } from "@/components/feedback/Messages";
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
 import { handOutSteps } from "@/features/agents/agents";
 import { SAMPLE_PLACES } from "@/features/agents/samples";
 import { CodeView } from "@/features/code/CodeView";
 import type { CodeData } from "@/features/code/code";
 import { SAMPLE_CODE, STALE_CODE } from "@/features/code/samples";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 const steps = handOutSteps({
   ...SAMPLE_PLACES,

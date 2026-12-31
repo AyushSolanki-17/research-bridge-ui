@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { Note } from "@/components/feedback/Messages";
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
 import { type ConnectionsData, ConnectionsView } from "@/features/agents/ConnectionsView";
 import { SAMPLE_CONNECTED, SAMPLE_PLACES } from "@/features/agents/samples";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 const long: ConnectionsData = {
   used_today: [{ agent: LONG_TEXT, calls: 3 }],

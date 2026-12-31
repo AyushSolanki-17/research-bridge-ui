@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { Note } from "@/components/feedback/Messages";
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
 import type { QueueData } from "@/features/agents/agents";
 import { QueueView } from "@/features/agents/QueueView";
 import { EMPTY_QUEUE, SAMPLE_PLACES, SAMPLE_QUEUE, THIRTY_TASKS } from "@/features/agents/samples";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 const long: QueueData = {
   ...SAMPLE_QUEUE,

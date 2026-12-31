@@ -4,6 +4,7 @@ import { Button } from "@/components/actions/Button";
 import { CopyBox } from "@/components/actions/CopyBox";
 import { Row, Rows } from "@/components/data/Rows";
 import { Icon } from "@/components/icons/Icon";
+import { ButtonRow } from "@/components/layout/Bars";
 import { Section } from "@/components/layout/Page";
 import { Tabs } from "@/components/layout/Tabs";
 import { isThisComputerOnly } from "@/features/keys";
@@ -118,12 +119,12 @@ function Unreachable({ name, addressGuideHref, importing }: UnreachableProps) {
         <strong>{name} cannot reach localhost.</strong> There, localhost means its own computer, not
         yours. Choose one of two ways.
       </p>
-      <div className={styles.actions}>
+      <ButtonRow>
         <Link href={addressGuideHref}>Set up an address</Link>
         <Button size="small" aria-expanded={isBringing} onClick={() => setIsBringing(!isBringing)}>
           Bring in a run file
         </Button>
-      </div>
+      </ButtonRow>
       {isBringing && <ImportFile {...importing} />}
     </div>
   );

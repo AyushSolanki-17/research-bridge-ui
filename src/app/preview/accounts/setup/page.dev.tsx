@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { Note } from "@/components/feedback/Messages";
-import { FAILED, LOADING } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
+import { ApiError } from "@/core/errors/ApiError";
 import type { Session, SetupDetails } from "@/features/accounts/accounts";
 import { SetupView } from "@/features/accounts/SetupView";
 import { SERVER_SESSION } from "@/features/accounts/samples";
+import { FAILED, LOADING } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 export default function SetupPreview() {
   const [last, setLast] = useState("");
@@ -23,7 +24,7 @@ export default function SetupPreview() {
       <Variants
         variants={{
           Ready: view(first),
-          "Wrong code": view(first, new Error("That setup code is not valid.")),
+          "Wrong code": view(first, new ApiError("signedOut", "That setup code is not valid.")),
           "Already set up": view(SERVER_SESSION),
           Loading: <SetupView {...props} data={LOADING} />,
           Error: <SetupView {...props} data={FAILED} />,

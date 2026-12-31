@@ -3,6 +3,7 @@ import { Button } from "@/components/actions/Button";
 import { CopyBox } from "@/components/actions/CopyBox";
 import { Tag } from "@/components/data/Tag";
 import { Note } from "@/components/feedback/Messages";
+import { ButtonRow } from "@/components/layout/Bars";
 import { Section } from "@/components/layout/Page";
 import {
   type AgentPlaces,
@@ -91,14 +92,14 @@ function PossibleConflict({ conflict, onMakeWait, onIgnore }: PossibleConflictPr
         {conflict.changed_by} changed <code>{conflict.file}</code>, and the text of{" "}
         {conflict.named_by} names the same file.
       </p>
-      <div className={styles.buttons}>
+      <ButtonRow>
         <Button size="small" onClick={() => onMakeWait(conflict.id)}>
           Make {conflict.named_by} wait
         </Button>
         <Button size="small" onClick={() => onIgnore(conflict.id)}>
           Ignore
         </Button>
-      </div>
+      </ButtonRow>
     </Section>
   );
 }

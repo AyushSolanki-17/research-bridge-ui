@@ -6,6 +6,7 @@ import { ErrorPanel } from "@/components/feedback/ErrorPanel";
 import { LoadedView } from "@/components/feedback/LoadedView";
 import { Note } from "@/components/feedback/Messages";
 import { Choice, ChoiceGroup, SelectField, TextAreaField } from "@/components/forms/Form";
+import { ButtonRow } from "@/components/layout/Bars";
 import { type Crumb, PageHeader, Section, Split } from "@/components/layout/Page";
 import { StateTag } from "@/components/records/StateTag";
 import { STATE_LOOKS } from "@/components/records/states";
@@ -250,13 +251,13 @@ function Saved({ outcome, words, results, next }: SavedProps) {
         <Results results={results} />
       </Section>
       <Section title="What next?">
-        <div className={styles.next}>
+        <ButtonRow>
           <ButtonLink variant="primary" href={next.claimHref}>
             Write a claim
           </ButtonLink>
           {next.answerHref && <ButtonLink href={next.answerHref}>Answer the question</ButtonLink>}
           <ButtonLink href={next.ideaHref}>Keep an idea</ButtonLink>
-        </div>
+        </ButtonRow>
       </Section>
     </>
   );

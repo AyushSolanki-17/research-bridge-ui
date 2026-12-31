@@ -1,7 +1,7 @@
 /** Every screen that a project's menu can have, for the preview page. */
 
 import type { MenuPlace } from "./menuGroups";
-import { projectPlaces } from "./menus";
+import { projectPlaces } from "./projectPlaces";
 
 const HERE = "/preview/projects/menu";
 

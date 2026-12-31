@@ -6,7 +6,7 @@
   border-radius: var(--radius-card);
   background: var(--card);
   color: var(--ink);
-  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 16%);
+  box-shadow: var(--shadow);
 }
 
 .dialog[open] {
@@ -16,7 +16,7 @@
 }
 
 .dialog::backdrop {
-  background: rgb(0 0 0 / 40%);
+  background: var(--shade);
 }
 
 .close {

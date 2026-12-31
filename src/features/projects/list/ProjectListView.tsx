@@ -7,6 +7,7 @@ import { type Column, DataTable } from "@/components/data/DataTable";
 import { Tag } from "@/components/data/Tag";
 import { EmptyState } from "@/components/feedback/EmptyState";
 import { LoadedView } from "@/components/feedback/LoadedView";
+import { ButtonRow } from "@/components/layout/Bars";
 import { PageHeader, Section } from "@/components/layout/Page";
 import { Tabs } from "@/components/layout/Tabs";
 import type { Loaded } from "@/core/api/loaded";
@@ -176,7 +177,7 @@ function QuietNote({ quiet, actions }: { quiet: QuietProject; actions: ProjectLi
   return (
     <Section title={`${quiet.name} has been quiet for ${quiet.days} days`}>
       <p>Its last open item is “{quiet.last_open_item}”.</p>
-      <div className={styles.buttons}>
+      <ButtonRow>
         <Button size="small" onClick={() => actions.onContinue(quiet.id)}>
           Continue
         </Button>
@@ -186,7 +187,7 @@ function QuietNote({ quiet, actions }: { quiet: QuietProject; actions: ProjectLi
         <Button size="small" onClick={() => actions.onLeaveQuiet(quiet.id)}>
           Leave it
         </Button>
-      </div>
+      </ButtonRow>
     </Section>
   );
 }

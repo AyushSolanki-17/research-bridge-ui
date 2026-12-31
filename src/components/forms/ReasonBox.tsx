@@ -1,6 +1,7 @@
 import { type FormEvent, useState } from "react";
 import { Button } from "@/components/actions/Button";
 import { ErrorPanel } from "@/components/feedback/ErrorPanel";
+import { ButtonRow } from "@/components/layout/Bars";
 import { Form, TextAreaField } from "./Form";
 import styles from "./ReasonBox.module.css";
 
@@ -44,12 +45,12 @@ export function ReasonBox({ confirm, onSave, onCancel, isSaving, error }: Reason
         </p>
       )}
       {error && <ErrorPanel error={error} />}
-      <div className={styles.actions}>
+      <ButtonRow>
         <Button type="submit" variant="primary" disabled={isSaving}>
           {isSaving ? "Saving…" : confirm}
         </Button>
         {onCancel && <Button onClick={onCancel}>Cancel</Button>}
-      </div>
+      </ButtonRow>
     </Form>
   );
 }

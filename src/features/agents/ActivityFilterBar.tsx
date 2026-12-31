@@ -1,6 +1,6 @@
 import { FilterMenu } from "@/components/actions/FilterMenu";
+import { FilterBar } from "@/components/layout/Bars";
 import type { ActivityData, ActivityFilters } from "./activity";
-import styles from "./agents.module.css";
 
 const RESULT_OPTIONS = [
   { value: "saved", label: "Saved" },
@@ -26,7 +26,7 @@ export function ActivityFilterBar({ log, filters, onFilter }: ActivityFilterBarP
     { key: "result", label: "Result", options: RESULT_OPTIONS },
   ] as const;
   return (
-    <div className={styles.filters}>
+    <FilterBar count={<>{log.calls_today} calls today</>}>
       {menus.map((menu) => (
         <FilterMenu
           key={menu.key}
@@ -36,7 +36,6 @@ export function ActivityFilterBar({ log, filters, onFilter }: ActivityFilterBarP
           onChoose={(value) => onFilter({ ...filters, [menu.key]: value ?? "" })}
         />
       ))}
-      <span className={styles.total}>{log.calls_today} calls today</span>
-    </div>
+    </FilterBar>
   );
 }

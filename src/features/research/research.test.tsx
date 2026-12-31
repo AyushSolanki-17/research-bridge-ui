@@ -1,6 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { ApiError } from "@/core/errors/ApiError";
 import { DecisionForm } from "./DecisionForm";
 import { DecisionView } from "./DecisionView";
 import { QuestionsView } from "./QuestionsView";
@@ -43,12 +44,14 @@ describe("research", () => {
   it("keeps the words of a decision that could not be saved", async () => {
     const done = vi.fn();
     const person = userEvent.setup();
-    const save = vi.fn().mockRejectedValue(new Error("The server did not answer."));
+    const save = vi
+      .fn()
+      .mockRejectedValue(new ApiError("unavailable", "The server did not answer."));
     render(<DecisionForm questions={[]} onSave={save} onDone={done} />);
     await person.type(screen.getByLabelText("Decision"), "Use LongForm");
     await person.type(screen.getByLabelText("Reason"), "Open licence");
     await person.click(screen.getByRole("button", { name: "Record decision" }));
-    expect(screen.getByRole("alert").textContent).toBe("The server did not answer.");
+    expect(screen.getByRole("alert").textContent).toContain("The server did not answer.");
     expect(screen.getByDisplayValue("Open licence")).toBeDefined();
     expect(done).not.toHaveBeenCalled();
   });

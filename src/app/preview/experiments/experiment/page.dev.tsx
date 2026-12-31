@@ -1,7 +1,5 @@
 "use client";
 
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
 import type { Loaded } from "@/core/api/loaded";
 import { type ExperimentPage, ExperimentView } from "@/features/experiments/ExperimentView";
 import {
@@ -12,6 +10,8 @@ import {
   SAMPLE_CRUMBS,
   THREE_RUN_PAGE,
 } from "@/features/experiments/samples";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 const LONG: ExperimentPage = {
   ...RUNNING_PAGE,

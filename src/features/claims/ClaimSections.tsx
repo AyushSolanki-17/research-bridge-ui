@@ -1,4 +1,5 @@
 import { Button, ButtonLink } from "@/components/actions/Button";
+import { ButtonRow } from "@/components/layout/Bars";
 import { Section } from "@/components/layout/Page";
 import { StateTag } from "@/components/records/StateTag";
 import { formatDay } from "@/core/dates";
@@ -64,7 +65,7 @@ export function Attention(props: AttentionProps) {
       {changed.length > 0 && (
         <>
           <Values proofs={changed} targets={targets} showsOld />
-          <div className={styles.actions}>
+          <ButtonRow>
             <Button size="small" onClick={onReword}>
               Reword the claim
             </Button>
@@ -80,7 +81,7 @@ export function Attention(props: AttentionProps) {
                 See the correction
               </ButtonLink>
             )}
-          </div>
+          </ButtonRow>
         </>
       )}
     </Section>

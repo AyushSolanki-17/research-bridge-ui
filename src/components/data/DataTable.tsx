@@ -25,7 +25,7 @@ export function DataTable<Item>({ label, items, columns, keyOf }: DataTableProps
           <tr>
             {columns.map((column) => (
               <th key={column.heading} scope="col">
-                <span className={column.isHeadingHidden ? styles.hidden : undefined}>
+                <span className={column.isHeadingHidden ? "visuallyHidden" : undefined}>
                   {column.heading}
                 </span>
               </th>

@@ -5,10 +5,10 @@ import { DataTable } from "@/components/data/DataTable";
 import { KeyFacts, Row, Rows } from "@/components/data/Rows";
 import { PageHeader, Section } from "@/components/layout/Page";
 import { SidePanel } from "@/components/layout/SidePanel";
-import { PreviewPage, Sample } from "@/components/preview/Preview";
 import { Chain, type Step } from "@/components/records/Chain";
 import { LinkedRecords } from "@/components/records/LinkedRecords";
 import { StateTag } from "@/components/records/StateTag";
+import { PreviewPage, Sample } from "@/shell/preview/Preview";
 
 const HERE = "/preview/shared/records";
 

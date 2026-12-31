@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import { Note } from "@/components/feedback/Messages";
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
 import type { KeyRequest, NewKey } from "@/features/keys/keys";
 import { ENDING_KEY, NEW_KEY } from "@/features/keys/samples";
 import { type ArrivedRun, RecordRunView } from "@/features/runs/RecordRunView";
 import type { RecordData } from "@/features/runs/record";
 import { SAMPLE_CHAIN, SAMPLE_IMPORT, SAMPLE_RECORD } from "@/features/runs/samples";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 const HERE = "/preview/runs/record";
 

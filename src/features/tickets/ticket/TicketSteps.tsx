@@ -3,6 +3,7 @@ import { Button } from "@/components/actions/Button";
 import { TextField } from "@/components/forms/Form";
 import { SaveForm } from "@/components/forms/SaveForm";
 import { useSaveForm } from "@/components/forms/useSaveForm";
+import { ButtonRow } from "@/components/layout/Bars";
 import { Section } from "@/components/layout/Page";
 import { formatMoment } from "@/core/dates";
 import { neighbours, STATE_NAMES, type Ticket, type TicketState } from "../data/ticket";
@@ -24,7 +25,7 @@ export function TicketSteps({ ticket, ...actions }: StepActions & { ticket: Tick
       <p role="status">
         <strong>{STATE_NAMES[ticket.state]}</strong> since {formatMoment(ticket.state_since)}
       </p>
-      <div className={styles.buttons}>
+      <ButtonRow>
         {next && (
           <Button variant="primary" disabled={isBusy} onClick={() => onMove(ticket, next)}>
             Move to {STATE_NAMES[next]}
@@ -35,7 +36,7 @@ export function TicketSteps({ ticket, ...actions }: StepActions & { ticket: Tick
             Back to {STATE_NAMES[back]}
           </Button>
         )}
-      </div>
+      </ButtonRow>
       {ticket.block ? (
         <div className={styles.blocked}>
           <p>Blocked: {ticket.block.note}</p>

@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { Note } from "@/components/feedback/Messages";
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
 import { AddArtifactView } from "@/features/artifacts/AddArtifactView";
 import type { AddData, Refusal } from "@/features/artifacts/add";
 import { SAMPLE_ADD, SAMPLE_REFUSAL } from "@/features/artifacts/samples";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 const long: AddData = {
   tickets: [{ id: "long", label: LONG_TEXT }],

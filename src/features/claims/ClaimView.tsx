@@ -131,7 +131,7 @@ function ReadyClaim({ page, crumbs = [], ...actions }: ReadyProps) {
           onMarkOpposing={(id) => run(() => actions.onMarkOpposing(id))}
         />
         <CurrentValues claim={claim} targets={targets} />
-        <Section title="Proof for" count={proofsFor(claim).length}>
+        <Section title={`Proof for ${proofsFor(claim).length}`}>
           {proofsFor(claim).length === 0 && <Note>Nothing proves it yet.</Note>}
           <ProofList proofs={proofsFor(claim)} targets={targets} />
         </Section>
@@ -154,7 +154,7 @@ function ReadyClaim({ page, crumbs = [], ...actions }: ReadyProps) {
 function Against({ page, onLink }: { page: ClaimPage; onLink: (id: string) => void }) {
   const against = proofsAgainst(page.claim);
   return (
-    <Section title="Proof against" count={against.length}>
+    <Section title={`Proof against ${against.length}`}>
       {against.length === 0 && <Note>None linked.</Note>}
       <ProofList proofs={against} targets={page.targets} />
       {page.opposing.length > 0 && (

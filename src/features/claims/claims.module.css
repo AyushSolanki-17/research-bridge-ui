@@ -59,7 +59,7 @@
 
 .values table {
   width: 100%;
-  min-width: 20rem;
+  min-width: 24rem;
   border-collapse: collapse;
   background: var(--card);
   font-size: 0.8125rem;
@@ -70,7 +70,7 @@
   padding: var(--space-2) var(--space-4);
   border: 1px solid var(--line2);
   text-align: left;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .quote {

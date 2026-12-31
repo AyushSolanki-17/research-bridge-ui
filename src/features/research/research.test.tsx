@@ -3,8 +3,9 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { DecisionForm } from "./DecisionForm";
 import { DecisionView } from "./DecisionView";
+import { QuestionsView } from "./QuestionsView";
 import { QuestionView } from "./QuestionView";
-import { OPEN_PAGE, REPLACED_DECISION, SAMPLE_PATHS } from "./samples";
+import { OPEN_PAGE, REPLACED_DECISION, SAMPLE_LIST, SAMPLE_PATHS } from "./samples";
 
 const noActions = {
   onEdit: vi.fn(),
@@ -62,5 +63,23 @@ describe("research", () => {
     );
     expect(screen.queryByRole("button", { name: "Replace this decision" })).toBeNull();
     expect(screen.getByRole("link", { name: "Use the LongForm dataset" })).toBeDefined();
+  });
+
+  it("does not show null when an answered or dropped question has no text", () => {
+    const base = OPEN_PAGE.question;
+    const questions = [
+      { ...base, id: "q-ans", state: "answered" as const, answer: null },
+      { ...base, id: "q-drop", state: "dropped" as const, dropped_because: null },
+    ];
+    render(
+      <QuestionsView
+        data={{ status: "ready", value: { ...SAMPLE_LIST, questions } }}
+        paths={SAMPLE_PATHS}
+        onAddQuestion={vi.fn()}
+        onAddDecision={vi.fn()}
+      />,
+    );
+    expect(document.body.textContent).not.toContain("Answered: null");
+    expect(document.body.textContent).not.toContain("Dropped: null");
   });
 });

@@ -153,8 +153,12 @@ function ResearchSections({ list, paths, onStart }: SectionsProps) {
 }
 
 function questionDetail(question: Question, notes: Record<string, string>): string | undefined {
-  if (question.state === "answered") return `Answered: ${question.answer}`;
-  if (question.state === "dropped") return `Dropped: ${question.dropped_because}`;
+  if (question.state === "answered") {
+    return question.answer ? `Answered: ${question.answer}` : "Answered";
+  }
+  if (question.state === "dropped") {
+    return question.dropped_because ? `Dropped: ${question.dropped_because}` : "Dropped";
+  }
   return notes[question.id];
 }
 

@@ -115,9 +115,9 @@ function ReadyDecision({ page, paths, crumbs = [], onReplace }: ReadyProps) {
         </Section>
         <Section title="Refused">
           {decision.refused.length === 0 && <Note>No refused options were written.</Note>}
-          <ul className={styles.refusals}>
+          <ul>
             {decision.refused.map((refused) => (
-              <li key={refused.option}>
+              <li key={refused.option} className={styles.refusal}>
                 <span className={styles.refused}>
                   <Icon name="circleX" />
                 </span>

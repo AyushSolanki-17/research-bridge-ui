@@ -76,7 +76,7 @@
   align-self: flex-start;
 }
 
-.refusals li {
+.refusal {
   display: flex;
   align-items: center;
   gap: var(--space-4);
@@ -85,15 +85,15 @@
   overflow-wrap: anywhere;
 }
 
-.refusals li + li {
+.refusal + .refusal {
   border-top: 1px solid var(--line2);
 }
 
-.refusals strong {
+.refusal strong {
   font-weight: 500;
 }
 
-.refusals p {
+.refusal p {
   color: var(--mut);
   font-size: var(--text-small);
 }

@@ -42,3 +42,12 @@
   background: var(--btn);
   color: var(--btnt);
 }
+
+/* Nobody knows: a dashed line, not a colour. */
+.uncertain {
+  border-bottom: 1px dashed var(--ctl);
+}
+
+.tag svg {
+  flex: none;
+}

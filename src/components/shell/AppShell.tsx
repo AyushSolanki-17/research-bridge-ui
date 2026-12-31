@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useCallback } from "react";
+import { Icon, type IconName } from "@/components/ui/Icon";
 import { fetchProject, fetchProjects } from "@/features/projects/api";
+import { KIND_NAMES } from "@/features/projects/project";
 import { useLoaded } from "@/lib/useLoaded";
 import styles from "./AppShell.module.css";
-import { DiscoverIcon, HomeIcon, ProjectsIcon, SettingsIcon } from "./icons";
 import {
   AREA_PLACES,
   type Area,
@@ -16,15 +17,15 @@ import {
   projectPlaces,
 } from "./navigation";
 
-const AREAS: { area: Area; label: string; href: string; icon: ReactNode }[] = [
-  { area: "home", label: "Home", href: "/", icon: <HomeIcon /> },
-  { area: "projects", label: "Projects", href: "/projects", icon: <ProjectsIcon /> },
-  { area: "discover", label: "Discover", href: "/discover", icon: <DiscoverIcon /> },
+const AREAS: { area: Area; label: string; href: string; icon: IconName }[] = [
+  { area: "home", label: "Home", href: "/", icon: "home" },
+  { area: "projects", label: "Projects", href: "/projects", icon: "folder" },
+  { area: "discover", label: "Discover", href: "/discover", icon: "compass" },
   {
     area: "settings",
     label: "Settings",
     href: "/settings/appearance",
-    icon: <SettingsIcon />,
+    icon: "settings",
   },
 ];
 
@@ -49,7 +50,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             className={styles.railLink}
             aria-current={entry.area === area ? "true" : undefined}
           >
-            {entry.icon}
+            <Icon name={entry.icon} size={18} />
             {entry.label}
           </Link>
         ))}
@@ -66,12 +67,22 @@ export function AppShell({ children }: { children: ReactNode }) {
   );
 }
 
-type PanelProps = { title: string; places: Place[]; path: string; children?: ReactNode };
+type PanelProps = {
+  title: string;
+  /** A short line above the title, such as a project's short name. */
+  eyebrow?: string | undefined;
+  places: Place[];
+  path: string;
+  children?: ReactNode;
+};
 
-function Panel({ title, places, path, children }: PanelProps) {
+function Panel({ title, eyebrow, places, path, children }: PanelProps) {
   return (
     <nav className={styles.panel} aria-label={title}>
-      <p className={styles.panelTitle}>{title}</p>
+      <p className={styles.panelTitle}>
+        {eyebrow && <span className={styles.eyebrow}>{eyebrow}</span>}
+        {title}
+      </p>
       {places.map((place) => (
         <PanelLink key={place.href} place={place} isHere={place.href === path} />
       ))}
@@ -83,6 +94,7 @@ function Panel({ title, places, path, children }: PanelProps) {
 function PanelLink({ place, isHere }: { place: Place; isHere: boolean }) {
   return (
     <Link href={place.href} className={styles.link} aria-current={isHere ? "page" : undefined}>
+      {place.icon && <Icon name={place.icon} size={15} />}
       {place.label}
     </Link>
   );
@@ -92,8 +104,15 @@ function ProjectPanel({ projectId, path }: { projectId: string; path: string }) 
   const load = useCallback((signal: AbortSignal) => fetchProject(projectId, signal), [projectId]);
   const { state } = useLoaded(load);
   // The screen itself says what went wrong. The panel only needs a name.
-  const title = state.status === "ready" ? state.value.name : "Project";
-  return <Panel title={title} places={projectPlaces(projectId)} path={path} />;
+  const project = state.status === "ready" ? state.value : undefined;
+  return (
+    <Panel
+      title={project?.name ?? "Project"}
+      eyebrow={project && `${project.short_name} · ${KIND_NAMES[project.kind]}`}
+      places={projectPlaces(projectId)}
+      path={path}
+    />
+  );
 }
 
 /** Each project, one press away. */

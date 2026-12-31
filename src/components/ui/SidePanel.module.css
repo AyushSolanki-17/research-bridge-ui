@@ -1,0 +1,18 @@
+.panel {
+  flex: 1 1 20.25rem;
+  min-width: 0;
+  border-left: 1px solid var(--line);
+  background: var(--soft);
+}
+
+.panel > section {
+  padding-inline: 1.125rem;
+}
+
+/* Below this width the panel stands under the main work and fills the line. */
+@media (max-width: 68.75rem) {
+  .panel {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { type ReactNode, useEffect, useRef } from "react";
 import { cx } from "./cx";
 import styles from "./Page.module.css";
+import { SidePanel } from "./SidePanel";
 
 export type Crumb = { label: string; href?: string };
 
@@ -54,7 +55,7 @@ export function Split({ children, aside }: { children: ReactNode; aside: ReactNo
   return (
     <div className={styles.split}>
       <div className={styles.main}>{children}</div>
-      <div className={styles.aside}>{aside}</div>
+      <SidePanel label="Details">{aside}</SidePanel>
     </div>
   );
 }

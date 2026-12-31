@@ -6,7 +6,9 @@
 .crumbs {
   display: flex;
   flex-wrap: wrap;
-  padding: var(--space-3) var(--space-6);
+  align-items: center;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-6) var(--space-2) 0.875rem;
   border-bottom: 1px solid var(--line2);
   color: var(--mut);
   font-size: var(--text-small);
@@ -75,13 +77,6 @@
   min-width: 0;
 }
 
-.aside {
-  flex: 1 1 18.75rem;
-  min-width: 0;
-  background: var(--soft);
-  border-left: 1px solid var(--line);
-}
-
 .section {
   display: flex;
   flex-direction: column;
@@ -117,7 +112,6 @@
 }
 
 @media (max-width: 40rem) {
-  .crumbs,
   .titleRow,
   .section {
     padding-inline: var(--space-5);

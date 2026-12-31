@@ -1,5 +1,6 @@
 /* The design's colour sets. Rules are ordered by specificity, which decides between them. */
-:root {
+:root,
+.light {
   --bg: #f3f4f5;
   --card: #ffffff;
   --soft: #f8f9f9;

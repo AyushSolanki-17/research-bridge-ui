@@ -76,14 +76,34 @@
   font-weight: 500;
 }
 
+.eyebrow {
+  display: block;
+  color: var(--mut);
+  font-size: var(--text-tiny);
+  font-weight: 400;
+}
+
 .link {
+  display: flex;
   flex: none;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 1.75rem;
   padding: var(--space-1) var(--space-3);
+  font-size: 0.8125rem;
   border-radius: var(--radius-control);
   color: var(--ink2);
   text-decoration: none;
-  line-height: 1.7;
   overflow-wrap: anywhere;
+}
+
+.link svg {
+  flex: none;
+  color: var(--mut);
+}
+
+.link[aria-current="page"] svg {
+  color: var(--ink);
 }
 
 .link:hover,
@@ -144,7 +164,5 @@
 
   .link {
     min-height: var(--control-height);
-    display: flex;
-    align-items: center;
   }
 }

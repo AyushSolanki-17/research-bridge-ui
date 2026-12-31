@@ -1,0 +1,37 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.125rem;
+  padding: 0 var(--space-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.tab {
+  min-height: var(--control-height);
+  margin-bottom: -1px;
+  padding: var(--space-2) 0.625rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--mut);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--ink);
+}
+
+.tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.chosen {
+  border-bottom-color: var(--ink);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.count {
+  font-weight: 400;
+}

@@ -11,7 +11,8 @@ src/app/<address>/page.tsx --> features/<area> view --> hook --> api.ts --> lib/
 |---|---|
 | `src/app` | Addresses, the root layout and the pass-through to the API. No screen logic |
 | `src/features` | One folder per area, with its views, types, API calls and tests |
-| `src/components/ui` | Reusable parts: buttons, tags, page header, rows, table, form fields, dialog, messages |
+| `src/components/ui` | [Reusable parts](features/shared-parts.md): buttons, tags, states, page header, rows, table, form fields, dialog, messages |
+| `src/components/preview` | The frame of the preview pages, which exist only while developing |
 | `src/components/shell` | The rail and panel around every screen |
 | `src/lib` | Requests, loading, changes, dates and the request check |
 | `src/styles` | Colour sets and base styles |

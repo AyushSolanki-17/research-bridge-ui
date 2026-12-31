@@ -74,11 +74,11 @@
 
 .dot {
   position: absolute;
-  top: 4px;
-  right: 5px;
-  width: 8px;
-  height: 8px;
-  border-radius: 3px;
+  top: 0.25rem;
+  right: 0.3125rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 0.1875rem;
   background: var(--mark);
 }
 
@@ -89,7 +89,7 @@
   justify-content: center;
   width: 1.25rem;
   height: 1.25rem;
-  border-radius: 5px;
+  border-radius: 0.3125rem;
   background: var(--sel);
   color: var(--ink);
   font-size: 0.59375rem;

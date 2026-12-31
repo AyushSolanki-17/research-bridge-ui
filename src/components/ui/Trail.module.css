@@ -33,13 +33,13 @@
 
 .progress {
   display: inline-flex;
-  gap: 3px;
+  gap: 0.1875rem;
 }
 
 .progress > span {
-  width: 14px;
-  height: 4px;
-  border-radius: 2px;
+  width: 0.875rem;
+  height: 0.25rem;
+  border-radius: 0.125rem;
   background: var(--line);
 }
 

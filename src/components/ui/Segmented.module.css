@@ -19,7 +19,7 @@
 .item {
   display: inline-flex;
   align-items: center;
-  min-height: calc(var(--control-height) - 2px);
+  min-height: calc(var(--control-height) - 0.125rem);
   padding: 0 0.6875rem;
   border: 0;
   background: var(--card);

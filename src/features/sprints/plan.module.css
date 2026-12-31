@@ -89,7 +89,7 @@
 .bar {
   padding: 0 var(--space-3);
   border: 1.5px solid transparent;
-  border-radius: 3px;
+  border-radius: 0.1875rem;
   background: var(--blue);
   color: var(--card);
 }
@@ -107,12 +107,12 @@
 
 .point {
   gap: var(--space-2);
-  margin-left: -6px;
+  margin-left: -0.375rem;
 }
 
 .before {
   flex-direction: row-reverse;
-  margin: 0 -6px 0 0;
+  margin: 0 -0.375rem 0 0;
 }
 
 .column {

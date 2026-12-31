@@ -2,9 +2,9 @@
 
 import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
 import { Variants } from "@/components/preview/Variants";
+import type { Loaded } from "@/core/api/useLoaded";
 import { type ClaimList, ClaimListView } from "@/features/claims/ClaimListView";
 import { EVERY_FLAG_CLAIMS, SAMPLE_CLAIMS, SAMPLE_CRUMBS } from "@/features/claims/samples";
-import type { Loaded } from "@/lib/useLoaded";
 
 const LONG: ClaimList = {
   ...SAMPLE_CLAIMS,

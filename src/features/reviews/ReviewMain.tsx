@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { ButtonLink } from "@/components/ui/Button";
-import { MadeBy } from "@/components/ui/MadeBy";
-import { Note } from "@/components/ui/Messages";
-import { Section } from "@/components/ui/Page";
-import { ReportedByAgent } from "@/components/ui/ReportedByAgent";
-import { Row, Rows } from "@/components/ui/Rows";
-import { StateTag } from "@/components/ui/StateTag";
-import { formatMoment } from "@/lib/dates";
+import { ButtonLink } from "@/components/actions/Button";
+import { Row, Rows } from "@/components/data/Rows";
+import { Note } from "@/components/feedback/Messages";
+import { Section } from "@/components/layout/Page";
+import { MadeBy } from "@/components/records/MadeBy";
+import { ReportedByAgent } from "@/components/records/ReportedByAgent";
+import { StateTag } from "@/components/records/StateTag";
+import { formatMoment } from "@/core/dates";
 import type { Attempt, Check, ReviewData, ReviewPlaces } from "./reviews";
 import styles from "./reviews.module.css";
 

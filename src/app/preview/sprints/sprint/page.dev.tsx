@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { Note } from "@/components/feedback/Messages";
 import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
 import { Variants } from "@/components/preview/Variants";
-import { Note } from "@/components/ui/Messages";
 import { handOutSteps } from "@/features/agents/agents";
 import { SAMPLE_PLACES } from "@/features/agents/samples";
-import type { SprintDetail } from "@/features/sprints/plan";
-import { SAMPLE_SPRINT } from "@/features/sprints/planSamples";
-import { SprintDetailView } from "@/features/sprints/SprintDetailView";
+import type { SprintDetail } from "@/features/sprints/data/plan";
+import { SAMPLE_SPRINT } from "@/features/sprints/data/planSamples";
+import { SprintDetailView } from "@/features/sprints/sprint/SprintDetailView";
 
 const steps = handOutSteps({
   ...SAMPLE_PLACES,

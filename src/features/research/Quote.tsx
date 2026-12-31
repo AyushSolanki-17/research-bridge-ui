@@ -1,6 +1,6 @@
-import { Icon } from "@/components/ui/Icon";
-import { SourceChip } from "@/components/ui/SourceChip";
-import { StateTag } from "@/components/ui/StateTag";
+import { Icon } from "@/components/icons/Icon";
+import { SourceChip } from "@/components/records/SourceChip";
+import { StateTag } from "@/components/records/StateTag";
 import type { Evidence } from "./research";
 import styles from "./research.module.css";
 

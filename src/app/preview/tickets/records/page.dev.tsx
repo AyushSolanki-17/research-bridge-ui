@@ -2,8 +2,8 @@
 
 import { LONG_TEXT } from "@/components/preview/states";
 import { Variants } from "@/components/preview/Variants";
-import { SAMPLE_LINKED } from "@/features/tickets/samples";
-import { TicketRecords } from "@/features/tickets/TicketRecords";
+import { SAMPLE_LINKED } from "@/features/tickets/data/samples";
+import { TicketRecords } from "@/features/tickets/ticket/TicketRecords";
 
 export default function TicketRecordsPreview() {
   return (

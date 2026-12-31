@@ -2,17 +2,17 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ButtonLink } from "@/components/ui/Button";
-import { DataTable } from "@/components/ui/DataTable";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { FilterMenu } from "@/components/ui/FilterMenu";
-import { Icon } from "@/components/ui/Icon";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { Note } from "@/components/ui/Messages";
-import { type Crumb, PageHeader } from "@/components/ui/Page";
-import { StateTag } from "@/components/ui/StateTag";
-import { STATE_LOOKS } from "@/components/ui/states";
-import type { Loaded } from "@/lib/useLoaded";
+import { ButtonLink } from "@/components/actions/Button";
+import { FilterMenu } from "@/components/actions/FilterMenu";
+import { DataTable } from "@/components/data/DataTable";
+import { EmptyState } from "@/components/feedback/EmptyState";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Note } from "@/components/feedback/Messages";
+import { Icon } from "@/components/icons/Icon";
+import { type Crumb, PageHeader } from "@/components/layout/Page";
+import { StateTag } from "@/components/records/StateTag";
+import { STATE_LOOKS } from "@/components/records/states";
+import type { Loaded } from "@/core/api/useLoaded";
 import type { Experiment } from "./experiments";
 import styles from "./experiments.module.css";
 

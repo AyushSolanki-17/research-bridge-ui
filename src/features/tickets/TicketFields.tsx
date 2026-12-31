@@ -5,11 +5,10 @@ import {
   SelectField,
   TextAreaField,
   TextField,
-} from "@/components/ui/Form";
-import type { Project } from "@/features/projects/project";
-import type { Sprint } from "@/features/sprints/sprint";
-import { fetchTickets } from "./api";
-import type { TicketDialogProps } from "./TicketDialog";
+} from "@/components/forms/Form";
+import type { Project } from "@/features/projects/data/project";
+import type { Sprint } from "@/features/sprints/data/sprint";
+import { fetchTickets } from "./data/api";
 import {
   findByKeys,
   PRIORITY_NAMES,
@@ -19,7 +18,8 @@ import {
   sidesOf,
   type Ticket,
   type TicketDetails,
-} from "./ticket";
+} from "./data/ticket";
+import type { TicketDialogProps } from "./TicketDialog";
 
 const PRIORITIES: Priority[] = ["high", "normal", "low"];
 

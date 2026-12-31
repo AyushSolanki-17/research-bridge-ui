@@ -14,7 +14,7 @@ A person reviews what an agent did on a ticket, approves it or sends it back wit
 - What the agent did not do stands before its summary, and its text is marked "Reported by the agent".
 - Failed and missing checks and the server's warnings stand beside the buttons in words. They never block the person.
 - Sending back needs a comment. Every decision carries the version of the ticket that the person saw.
-- A missing time, token or cost number shows as "Not reported" or "at least", never as zero. See [`usage.ts`](../../src/lib/usage.ts).
+- A missing time, token or cost number shows as "Not reported" or "at least", never as zero. See [`usage.ts`](../../src/core/usage.ts).
 - The server does not yet define these answers. The types are in [`reviews.ts`](../../src/features/reviews/reviews.ts) and may change when the screens are connected.
 
 ## Checks

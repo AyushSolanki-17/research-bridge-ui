@@ -1,5 +1,5 @@
-import { Button, ButtonLink } from "@/components/ui/Button";
-import { Icon } from "@/components/ui/Icon";
+import { Button, ButtonLink } from "@/components/actions/Button";
+import { Icon } from "@/components/icons/Icon";
 import type { Artifact, ArtifactPlaces } from "./artifacts";
 import styles from "./artifacts.module.css";
 import { OutdatedNotes } from "./OutdatedNotes";

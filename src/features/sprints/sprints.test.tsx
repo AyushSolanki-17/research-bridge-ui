@@ -1,10 +1,10 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import { expect, test } from "vitest";
-import type { Project } from "@/features/projects/project";
+import type { Project } from "@/features/projects/data/project";
 import { fakeServer } from "@/testing/fakeServer";
 import { renderApp } from "@/testing/renderApp";
-import type { Sprint } from "./sprint";
-import { stagesOf } from "./stages";
+import type { Sprint } from "./data/sprint";
+import { stagesOf } from "./data/stages";
 
 function sprint(id: string, column: number, needs: string[], fields: Partial<Sprint> = {}): Sprint {
   return {

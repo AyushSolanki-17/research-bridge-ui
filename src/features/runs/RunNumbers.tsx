@@ -1,4 +1,4 @@
-import { formatMoment } from "@/lib/dates";
+import { formatMoment } from "@/core/dates";
 import { SourceTag } from "./RunStatus";
 import { duration, previousValue, type Run, type RunResult, withUnit } from "./runs";
 import styles from "./runs.module.css";

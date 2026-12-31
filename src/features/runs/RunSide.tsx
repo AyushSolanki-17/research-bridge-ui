@@ -1,11 +1,11 @@
 import { type FormEvent, useId, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { TextField } from "@/components/ui/Form";
-import { Icon } from "@/components/ui/Icon";
-import { Section } from "@/components/ui/Page";
-import { ReasonBox } from "@/components/ui/ReasonBox";
-import { Row, Rows } from "@/components/ui/Rows";
-import { formatMoment } from "@/lib/dates";
+import { Button } from "@/components/actions/Button";
+import { Row, Rows } from "@/components/data/Rows";
+import { TextField } from "@/components/forms/Form";
+import { ReasonBox } from "@/components/forms/ReasonBox";
+import { Icon } from "@/components/icons/Icon";
+import { Section } from "@/components/layout/Page";
+import { formatMoment } from "@/core/dates";
 import type { RepeatedAnswer, Run, RunResult } from "./runs";
 import { hasOpenRecount, SOURCE_WORDS } from "./runs";
 import styles from "./runs.module.css";

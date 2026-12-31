@@ -2,6 +2,7 @@
 
 import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
 import { Variants } from "@/components/preview/Variants";
+import type { Loaded } from "@/core/api/useLoaded";
 import { type ExperimentPage, ExperimentView } from "@/features/experiments/ExperimentView";
 import {
   FAILED_PAGE,
@@ -11,7 +12,6 @@ import {
   SAMPLE_CRUMBS,
   THREE_RUN_PAGE,
 } from "@/features/experiments/samples";
-import type { Loaded } from "@/lib/useLoaded";
 
 const LONG: ExperimentPage = {
   ...RUNNING_PAGE,

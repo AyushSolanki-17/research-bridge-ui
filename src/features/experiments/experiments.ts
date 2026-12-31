@@ -1,6 +1,6 @@
 /** Experiments, their runs and what they showed. */
 
-import type { STATE_LOOKS } from "@/components/ui/states";
+import type { STATE_LOOKS } from "@/components/records/states";
 
 export type ExperimentState = keyof typeof STATE_LOOKS.experiment;
 export type Outcome = keyof typeof STATE_LOOKS.outcome;

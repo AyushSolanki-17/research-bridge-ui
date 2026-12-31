@@ -2,16 +2,16 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ButtonLink } from "@/components/ui/Button";
-import { Dialog } from "@/components/ui/Dialog";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { MadeBy } from "@/components/ui/MadeBy";
-import { Note } from "@/components/ui/Messages";
-import { type Crumb, PageHeader, Section, Split } from "@/components/ui/Page";
-import { Row, Rows } from "@/components/ui/Rows";
-import { StateTag } from "@/components/ui/StateTag";
-import { formatDay } from "@/lib/dates";
-import type { Loaded } from "@/lib/useLoaded";
+import { ButtonLink } from "@/components/actions/Button";
+import { Row, Rows } from "@/components/data/Rows";
+import { Dialog } from "@/components/feedback/Dialog";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Note } from "@/components/feedback/Messages";
+import { type Crumb, PageHeader, Section, Split } from "@/components/layout/Page";
+import { MadeBy } from "@/components/records/MadeBy";
+import { StateTag } from "@/components/records/StateTag";
+import type { Loaded } from "@/core/api/useLoaded";
+import { formatDay } from "@/core/dates";
 import {
   countsOf,
   type Manuscript,

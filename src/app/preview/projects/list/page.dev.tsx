@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { Note } from "@/components/feedback/Messages";
 import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
 import { Variants } from "@/components/preview/Variants";
-import { Note } from "@/components/ui/Messages";
-import { ProjectListView } from "@/features/projects/ProjectListView";
-import type { ProjectList } from "@/features/projects/project";
-import { SAMPLE_LIST } from "@/features/projects/samples";
+import type { ProjectList } from "@/features/projects/data/project";
+import { SAMPLE_LIST } from "@/features/projects/data/samples";
+import { ProjectListView } from "@/features/projects/list/ProjectListView";
 
 const LONG: ProjectList = {
   projects: SAMPLE_LIST.projects.map((project) => ({

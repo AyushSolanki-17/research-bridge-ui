@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/Button";
-import { CopyBox } from "@/components/ui/CopyBox";
-import { Note } from "@/components/ui/Messages";
-import { Section } from "@/components/ui/Page";
-import { Tag } from "@/components/ui/Tag";
+import { Button } from "@/components/actions/Button";
+import { CopyBox } from "@/components/actions/CopyBox";
+import { Tag } from "@/components/data/Tag";
+import { Note } from "@/components/feedback/Messages";
+import { Section } from "@/components/layout/Page";
 import {
   type AgentPlaces,
   ago,

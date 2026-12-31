@@ -1,15 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { FilterMenu } from "@/components/ui/FilterMenu";
-import { Icon } from "@/components/ui/Icon";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { PageHeader } from "@/components/ui/Page";
-import { ReportedByAgent } from "@/components/ui/ReportedByAgent";
-import { formatDay } from "@/lib/dates";
-import type { Loaded } from "@/lib/useLoaded";
+import { Button } from "@/components/actions/Button";
+import { FilterMenu } from "@/components/actions/FilterMenu";
+import { EmptyState } from "@/components/feedback/EmptyState";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Icon } from "@/components/icons/Icon";
+import { PageHeader } from "@/components/layout/Page";
+import { ReportedByAgent } from "@/components/records/ReportedByAgent";
+import type { Loaded } from "@/core/api/useLoaded";
+import { formatDay } from "@/core/dates";
 import { ATTEMPT_WORDS, AttemptSection } from "./AttemptSection";
 import type { Attempt, ReviewPlaces, WorkRecord } from "./reviews";
 import styles from "./reviews.module.css";

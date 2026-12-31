@@ -2,7 +2,7 @@ import { screen, within } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import { fakeServer, refusal } from "@/testing/fakeServer";
 import { renderApp } from "@/testing/renderApp";
-import type { Milestone, Project } from "./project";
+import type { Milestone, Project } from "./data/project";
 
 const DRAFT: Milestone = {
   id: "m1",

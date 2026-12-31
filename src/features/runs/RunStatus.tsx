@@ -1,6 +1,6 @@
-import type { IconName } from "@/components/ui/Icon";
-import { StateTag } from "@/components/ui/StateTag";
-import { Tag, type Tone } from "@/components/ui/Tag";
+import { Tag, type Tone } from "@/components/data/Tag";
+import type { IconName } from "@/components/icons/Icon";
+import { StateTag } from "@/components/records/StateTag";
 import { isCorrected, type NumberSource, type Run, SOURCE_WORDS } from "./runs";
 
 /** The state of a run. A finished run with a replaced number says "Corrected". */

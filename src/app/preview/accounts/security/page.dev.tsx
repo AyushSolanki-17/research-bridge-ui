@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { Note } from "@/components/feedback/Messages";
 import { FAILED, LOADING } from "@/components/preview/states";
 import { Variants } from "@/components/preview/Variants";
-import { Note } from "@/components/ui/Messages";
 import type { PasswordChange, SecurityData } from "@/features/accounts/accounts";
 import { SecurityView } from "@/features/accounts/SecurityView";
 import { FULL_SECURITY, SAMPLE_SECURITY } from "@/features/accounts/samples";

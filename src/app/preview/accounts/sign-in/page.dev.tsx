@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { Note } from "@/components/feedback/Messages";
 import { FAILED, LOADING } from "@/components/preview/states";
 import { Variants } from "@/components/preview/Variants";
-import { Note } from "@/components/ui/Messages";
 import type { Session, SignInDetails } from "@/features/accounts/accounts";
 import { SignInView } from "@/features/accounts/SignInView";
 import { PERSONAL_SESSION, SERVER_SESSION, TOO_MANY, WRONG } from "@/features/accounts/samples";

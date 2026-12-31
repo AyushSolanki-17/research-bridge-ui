@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { SelectField } from "@/components/ui/Form";
-import { ErrorMessage, Note } from "@/components/ui/Messages";
+import { Button } from "@/components/actions/Button";
+import { ErrorMessage, Note } from "@/components/feedback/Messages";
+import { SelectField } from "@/components/forms/Form";
 import type { ImportColumnRole, ImportPreview, ImportRow } from "./record";
 import styles from "./runs.module.css";
 

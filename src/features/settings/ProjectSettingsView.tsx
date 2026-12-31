@@ -1,10 +1,10 @@
 "use client";
 
-import { LoadedView } from "@/components/ui/LoadedView";
-import { PageHeader, Split } from "@/components/ui/Page";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { PageHeader, Split } from "@/components/layout/Page";
+import type { Loaded } from "@/core/api/useLoaded";
 import { KeySection } from "@/features/keys/KeySection";
 import type { KeyRequest, NewKey } from "@/features/keys/keys";
-import type { Loaded } from "@/lib/useLoaded";
 import { Repositories } from "./Connections";
 import { ArchiveSection, DeleteSection } from "./DangerSections";
 import { NameAndType } from "./NameAndType";

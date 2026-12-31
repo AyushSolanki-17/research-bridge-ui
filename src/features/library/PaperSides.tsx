@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { useState } from "react";
-import { SelectField } from "@/components/ui/Form";
-import { ErrorMessage } from "@/components/ui/Messages";
-import { Section } from "@/components/ui/Page";
-import { KeyFacts } from "@/components/ui/Rows";
+import { KeyFacts } from "@/components/data/Rows";
+import { ErrorMessage } from "@/components/feedback/Messages";
+import { SelectField } from "@/components/forms/Form";
+import { Section } from "@/components/layout/Page";
 import { licenceOf, type Paper } from "./library";
 
 type PaperSidesProps = {

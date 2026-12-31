@@ -1,14 +1,14 @@
 import { type FormEvent, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { CopyBox } from "@/components/ui/CopyBox";
-import { Dialog } from "@/components/ui/Dialog";
-import { Form, TextField } from "@/components/ui/Form";
-import { Icon } from "@/components/ui/Icon";
-import { ErrorMessage, Note } from "@/components/ui/Messages";
-import { Section } from "@/components/ui/Page";
-import { Row, Rows } from "@/components/ui/Rows";
-import { Tag } from "@/components/ui/Tag";
-import { formatDay, formatMoment } from "@/lib/dates";
+import { Button } from "@/components/actions/Button";
+import { CopyBox } from "@/components/actions/CopyBox";
+import { Row, Rows } from "@/components/data/Rows";
+import { Tag } from "@/components/data/Tag";
+import { Dialog } from "@/components/feedback/Dialog";
+import { ErrorMessage, Note } from "@/components/feedback/Messages";
+import { Form, TextField } from "@/components/forms/Form";
+import { Icon } from "@/components/icons/Icon";
+import { Section } from "@/components/layout/Page";
+import { formatDay, formatMoment } from "@/core/dates";
 import {
   dayOf,
   daysFrom,

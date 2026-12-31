@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { type FormEvent, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { TextAreaField } from "@/components/ui/Form";
-import { Icon } from "@/components/ui/Icon";
-import { Section } from "@/components/ui/Page";
-import { KeyFacts } from "@/components/ui/Rows";
-import { Tag } from "@/components/ui/Tag";
-import { usageFacts } from "@/lib/usage";
+import { Button } from "@/components/actions/Button";
+import { KeyFacts } from "@/components/data/Rows";
+import { Tag } from "@/components/data/Tag";
+import { TextAreaField } from "@/components/forms/Form";
+import { Icon } from "@/components/icons/Icon";
+import { Section } from "@/components/layout/Page";
+import { usageFacts } from "@/core/usage";
 import { checksHeadline, type Decision, type ReviewData, type ReviewPlaces } from "./reviews";
 import styles from "./reviews.module.css";
 

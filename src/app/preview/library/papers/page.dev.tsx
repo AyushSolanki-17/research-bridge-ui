@@ -2,9 +2,9 @@
 
 import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
 import { Variants } from "@/components/preview/Variants";
+import type { Loaded } from "@/core/api/useLoaded";
 import { PaperListView, type PaperRow } from "@/features/library/PaperListView";
 import { SAMPLE_CRUMBS, SAMPLE_PAPERS } from "@/features/library/samples";
-import type { Loaded } from "@/lib/useLoaded";
 
 const LONG: PaperRow[] = SAMPLE_PAPERS.map((row) => ({
   ...row,

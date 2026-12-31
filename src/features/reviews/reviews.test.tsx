@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { usageFacts } from "@/lib/usage";
+import { usageFacts } from "@/core/usage";
 import { ReviewView } from "./ReviewView";
 import { checksHeadline, type ReviewData } from "./reviews";
 import { CLEAN_REVIEW, SAMPLE_RECORD, SAMPLE_REVIEW, SAMPLE_REVIEW_PLACES } from "./samples";

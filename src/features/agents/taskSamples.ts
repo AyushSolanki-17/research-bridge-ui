@@ -1,6 +1,6 @@
 /** A made-up running task and question, for the preview pages and tests. */
 
-import type { Usage } from "@/lib/usage";
+import type { Usage } from "@/core/usage";
 import { SAMPLE_TASKS } from "./samples";
 import type { QuestionDetail, TaskDetail } from "./task";
 

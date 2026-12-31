@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { TextAreaField, TextField } from "@/components/ui/Form";
+import { TextAreaField, TextField } from "@/components/forms/Form";
 import type { NewQuestion } from "./research";
 import { type Saved, SubmitForm } from "./SubmitForm";
 

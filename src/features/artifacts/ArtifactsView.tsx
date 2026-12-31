@@ -1,9 +1,9 @@
-import { ButtonLink } from "@/components/ui/Button";
-import { Icon } from "@/components/ui/Icon";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { PageHeader } from "@/components/ui/Page";
-import screen from "@/components/ui/screen.module.css";
-import type { Loaded } from "@/lib/useLoaded";
+import { ButtonLink } from "@/components/actions/Button";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Icon } from "@/components/icons/Icon";
+import { PageHeader } from "@/components/layout/Page";
+import screen from "@/components/layout/screen.module.css";
+import type { Loaded } from "@/core/api/useLoaded";
 import { ArtifactTable } from "./ArtifactTable";
 import {
   type ArtifactFilters,

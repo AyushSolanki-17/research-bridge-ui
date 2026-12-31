@@ -1,8 +1,8 @@
-import { SelectField } from "@/components/ui/Form";
-import { Icon } from "@/components/ui/Icon";
-import { Section } from "@/components/ui/Page";
-import { Row, Rows } from "@/components/ui/Rows";
-import screen from "@/components/ui/screen.module.css";
+import { Row, Rows } from "@/components/data/Rows";
+import { SelectField } from "@/components/forms/Form";
+import { Icon } from "@/components/icons/Icon";
+import { Section } from "@/components/layout/Page";
+import screen from "@/components/layout/screen.module.css";
 import type { AddData } from "./add";
 import { KIND_NAMES, type Kind } from "./artifacts";
 import type { Draft } from "./draft";

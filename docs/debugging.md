@@ -14,7 +14,7 @@ Start here when something is wrong. The [debug-problem skill](../.agents/skills/
 | To | Run |
 |---|---|
 | Start the app | `npm run dev`, then open http://localhost:3000 |
-| Run one test file while you edit | `npx vitest src/features/papers/PaperPage.test.tsx` |
+| Run one test file while you edit | `npx vitest src/features/paper-search/paper/PaperPage.test.tsx` |
 | Correct formatting and simple problems | `npm run fix` |
 | Find the commit that broke it | `git bisect start`, then mark commits `good` or `bad` |
 

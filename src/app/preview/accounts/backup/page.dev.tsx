@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { Note } from "@/components/feedback/Messages";
 import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
 import { Variants } from "@/components/preview/Variants";
-import { Note } from "@/components/ui/Messages";
 import type { BackupData } from "@/features/accounts/accounts";
 import { BackupView } from "@/features/accounts/BackupView";
 

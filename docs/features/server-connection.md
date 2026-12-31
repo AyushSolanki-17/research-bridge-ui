@@ -4,9 +4,9 @@ The browser talks to the web app only, which passes `/api` requests to the Pytho
 
 ## How it works
 
-1. A feature's `api.ts` calls [`request`](../../src/lib/request.ts).
-2. The [route](../../src/app/api/[...path]/route.ts) checks the request with [`gate.ts`](../../src/lib/gate.ts) and passes it to `API_URL`, by default `http://127.0.0.1:8000`.
-3. A refusal or failure becomes a `RequestError`, shown by [`ErrorMessage`](../../src/components/ui/Messages.tsx).
+1. A feature's `api.ts` calls [`request`](../../src/core/api/request.ts).
+2. The [route](../../src/app/api/[...path]/route.ts) checks the request with [`gate.ts`](../../src/server/gate.ts) and passes it to `API_URL`, by default `http://127.0.0.1:8000`.
+3. A refusal or failure becomes a `RequestError`, shown by [`ErrorMessage`](../../src/components/feedback/Messages.tsx).
 
 ## Rules and limits
 
@@ -17,4 +17,4 @@ The browser talks to the web app only, which passes `/api` requests to the Pytho
 
 ## Checks
 
-`src/lib/gate.test.ts`, `src/lib/request.test.ts` and `src/features/home/NotFoundView.test.tsx`. By hand: stop the server and reload.
+`src/server/gate.test.ts`, `src/core/api/request.test.ts` and `src/shell/NotFoundView.test.tsx`. By hand: stop the server and reload.

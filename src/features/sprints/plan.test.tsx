@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { FinishSprintView } from "./FinishSprintView";
-import { countsOf, placeOf } from "./plan";
-import { SAMPLE_FINISHING, SAMPLE_SPRINT } from "./planSamples";
+import { countsOf, placeOf } from "./data/plan";
+import { SAMPLE_FINISHING, SAMPLE_SPRINT } from "./data/planSamples";
+import { FinishSprintView } from "./sprint/FinishSprintView";
 
 describe("finishing a sprint", () => {
   it("asks where each unfinished ticket goes", async () => {

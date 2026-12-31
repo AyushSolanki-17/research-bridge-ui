@@ -1,7 +1,7 @@
 import { type FormEvent, type ReactNode, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { Form } from "@/components/ui/Form";
-import { ErrorMessage } from "@/components/ui/Messages";
+import { Button } from "@/components/actions/Button";
+import { ErrorMessage } from "@/components/feedback/Messages";
+import { Form } from "@/components/forms/Form";
 import styles from "./research.module.css";
 
 /** What a save function may return. A rejected promise keeps the form open with its words. */

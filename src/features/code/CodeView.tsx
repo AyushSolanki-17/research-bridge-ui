@@ -1,10 +1,10 @@
-import { Button } from "@/components/ui/Button";
-import { Icon } from "@/components/ui/Icon";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { PageHeader, Section } from "@/components/ui/Page";
-import { type PathStep, StepPath } from "@/components/ui/StepPath";
-import screen from "@/components/ui/screen.module.css";
-import type { Loaded } from "@/lib/useLoaded";
+import { Button } from "@/components/actions/Button";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Icon } from "@/components/icons/Icon";
+import { PageHeader, Section } from "@/components/layout/Page";
+import { type PathStep, StepPath } from "@/components/layout/StepPath";
+import screen from "@/components/layout/screen.module.css";
+import type { Loaded } from "@/core/api/useLoaded";
 import { CommitList, RepositoryList } from "./CodeLists";
 import { answerAge, type CodeData } from "./code";
 import { PullTable } from "./PullTable";

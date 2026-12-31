@@ -2,6 +2,7 @@
 
 import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
 import { Variants } from "@/components/preview/Variants";
+import type { Loaded } from "@/core/api/useLoaded";
 import { type QuestionPage, QuestionView } from "@/features/research/QuestionView";
 import {
   ANSWERED_PAGE,
@@ -10,7 +11,6 @@ import {
   SAMPLE_CRUMBS,
   SAMPLE_PATHS,
 } from "@/features/research/samples";
-import type { Loaded } from "@/lib/useLoaded";
 
 const LONG: QuestionPage = {
   ...OPEN_PAGE,

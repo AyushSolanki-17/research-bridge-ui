@@ -1,4 +1,4 @@
-import { whyRefused } from "@/lib/gate";
+import { whyRefused } from "@/server/gate";
 
 const API_URL = process.env.API_URL ?? "http://127.0.0.1:8000";
 const PASSED_BACK = ["content-type", "x-request-id"];

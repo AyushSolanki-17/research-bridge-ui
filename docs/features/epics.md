@@ -9,7 +9,7 @@ A person sees the big goals that run over several sprints.
 | [`EpicListView`](../../src/features/epics/EpicListView.tsx): every epic | `/preview/epics/list` |
 | [`EpicView`](../../src/features/epics/EpicView.tsx): goal, tickets by sprint, what came out, stop when | `/preview/epics/epic` |
 
-The ticket page can show a ticket's epic, notes, claims, runs and artifacts with [`TicketRecords`](../../src/features/tickets/TicketRecords.tsx) (`/preview/tickets/records`). The real page shows them once the server sends `linked`.
+The ticket page can show a ticket's epic, notes, claims, runs and artifacts with [`TicketRecords`](../../src/features/tickets/ticket/TicketRecords.tsx) (`/preview/tickets/records`). The real page shows them once the server sends `linked`.
 
 ## Rules and limits
 

@@ -1,10 +1,10 @@
 import { type FormEvent, useState } from "react";
-import { Button, ButtonLink } from "@/components/ui/Button";
-import { Form, TextField } from "@/components/ui/Form";
-import { ErrorMessage } from "@/components/ui/Messages";
-import { KeyFacts } from "@/components/ui/Rows";
-import { formatDayOf, formatMoment } from "@/lib/dates";
-import type { Loaded } from "@/lib/useLoaded";
+import { Button, ButtonLink } from "@/components/actions/Button";
+import { KeyFacts } from "@/components/data/Rows";
+import { ErrorMessage } from "@/components/feedback/Messages";
+import { Form, TextField } from "@/components/forms/Form";
+import type { Loaded } from "@/core/api/useLoaded";
+import { formatDayOf, formatMoment } from "@/core/dates";
 import {
   initials,
   type OpenInvitation,

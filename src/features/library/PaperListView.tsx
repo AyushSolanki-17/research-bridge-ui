@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { DataTable } from "@/components/ui/DataTable";
-import { Dialog } from "@/components/ui/Dialog";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { Icon } from "@/components/ui/Icon";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { type Crumb, PageHeader } from "@/components/ui/Page";
-import type { Loaded } from "@/lib/useLoaded";
+import { Button } from "@/components/actions/Button";
+import { DataTable } from "@/components/data/DataTable";
+import { Dialog } from "@/components/feedback/Dialog";
+import { EmptyState } from "@/components/feedback/EmptyState";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Icon } from "@/components/icons/Icon";
+import { type Crumb, PageHeader } from "@/components/layout/Page";
+import type { Loaded } from "@/core/api/useLoaded";
 import { AddPaperForm } from "./AddPaperForm";
 import { factsLine, licenceOf, type Paper, titleOf } from "./library";
 import styles from "./library.module.css";

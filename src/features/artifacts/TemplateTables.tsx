@@ -1,9 +1,9 @@
-import { Button, ButtonLink } from "@/components/ui/Button";
-import { type Column, DataTable } from "@/components/ui/DataTable";
-import { Icon } from "@/components/ui/Icon";
-import { Note } from "@/components/ui/Messages";
-import { Section } from "@/components/ui/Page";
-import screen from "@/components/ui/screen.module.css";
+import { Button, ButtonLink } from "@/components/actions/Button";
+import { type Column, DataTable } from "@/components/data/DataTable";
+import { Note } from "@/components/feedback/Messages";
+import { Icon } from "@/components/icons/Icon";
+import { Section } from "@/components/layout/Page";
+import screen from "@/components/layout/screen.module.css";
 import styles from "./artifacts.module.css";
 import type { Guideline, Template } from "./templates";
 

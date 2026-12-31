@@ -1,14 +1,20 @@
 "use client";
 
 import { useState } from "react";
+import { Button, ButtonLink } from "@/components/actions/Button";
+import { CopyBox } from "@/components/actions/CopyBox";
+import { Menu } from "@/components/actions/Menu";
+import { Dialog } from "@/components/feedback/Dialog";
+import {
+  Choice,
+  ChoiceGroup,
+  SelectField,
+  TextAreaField,
+  TextField,
+} from "@/components/forms/Form";
+import { ReasonBox } from "@/components/forms/ReasonBox";
+import { Tabs } from "@/components/layout/Tabs";
 import { PreviewPage, Sample } from "@/components/preview/Preview";
-import { Button, ButtonLink } from "@/components/ui/Button";
-import { CopyBox } from "@/components/ui/CopyBox";
-import { Dialog } from "@/components/ui/Dialog";
-import { Choice, ChoiceGroup, SelectField, TextAreaField, TextField } from "@/components/ui/Form";
-import { Menu } from "@/components/ui/Menu";
-import { ReasonBox } from "@/components/ui/ReasonBox";
-import { Tabs } from "@/components/ui/Tabs";
 
 export default function ControlsPreview() {
   const [chosen, setChosen] = useState("Nothing yet");

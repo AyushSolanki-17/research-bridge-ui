@@ -4,7 +4,7 @@ Read a paper's details, then move through the papers it cites and the papers tha
 
 ## How it works
 
-[PaperView.tsx](../../src/features/papers/PaperView.tsx) loads the paper and its references together. [LinkedPapers.tsx](../../src/features/papers/LinkedPapers.tsx) shows the two lists. Citing papers load when their button is selected, 50 per page.
+[PaperView.tsx](../../src/features/paper-search/paper/PaperView.tsx) loads the paper and its references together. [LinkedPapers.tsx](../../src/features/paper-search/paper/LinkedPapers.tsx) shows the two lists. Citing papers load when their button is selected, 50 per page.
 
 ## Rules and limits
 
@@ -16,4 +16,4 @@ Read a paper's details, then move through the papers it cites and the papers tha
 
 ## Checks
 
-`src/features/papers/PaperPage.test.tsx` covers unknown values, missing references, moving between pages and errors.
+`src/features/paper-search/paper/PaperPage.test.tsx` covers unknown values, missing references, moving between pages and errors.

@@ -1,14 +1,14 @@
 import { type FormEvent, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { Dialog } from "@/components/ui/Dialog";
-import { Form } from "@/components/ui/Form";
-import { ErrorMessage } from "@/components/ui/Messages";
-import type { Project } from "@/features/projects/project";
-import type { Sprint } from "@/features/sprints/sprint";
-import { useAction } from "@/lib/useAction";
-import { changeTicket, createTicket, type TicketFilter } from "./api";
+import { Button } from "@/components/actions/Button";
+import { Dialog } from "@/components/feedback/Dialog";
+import { ErrorMessage } from "@/components/feedback/Messages";
+import { Form } from "@/components/forms/Form";
+import { useAction } from "@/core/api/useAction";
+import type { Project } from "@/features/projects/data/project";
+import type { Sprint } from "@/features/sprints/data/sprint";
+import { changeTicket, createTicket, type TicketFilter } from "./data/api";
+import type { Ticket } from "./data/ticket";
 import { readDetails, TicketFields } from "./TicketFields";
-import type { Ticket } from "./ticket";
 
 export type TicketDialogProps = {
   project: Project;

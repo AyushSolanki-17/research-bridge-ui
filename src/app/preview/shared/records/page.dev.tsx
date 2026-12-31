@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { DataTable } from "@/components/data/DataTable";
+import { KeyFacts, Row, Rows } from "@/components/data/Rows";
+import { PageHeader, Section } from "@/components/layout/Page";
+import { SidePanel } from "@/components/layout/SidePanel";
 import { PreviewPage, Sample } from "@/components/preview/Preview";
-import { Chain, type Step } from "@/components/ui/Chain";
-import { DataTable } from "@/components/ui/DataTable";
-import { LinkedRecords } from "@/components/ui/LinkedRecords";
-import { PageHeader, Section } from "@/components/ui/Page";
-import { KeyFacts, Row, Rows } from "@/components/ui/Rows";
-import { SidePanel } from "@/components/ui/SidePanel";
-import { StateTag } from "@/components/ui/StateTag";
+import { Chain, type Step } from "@/components/records/Chain";
+import { LinkedRecords } from "@/components/records/LinkedRecords";
+import { StateTag } from "@/components/records/StateTag";
 
 const HERE = "/preview/shared/records";
 

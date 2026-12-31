@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { Note } from "@/components/feedback/Messages";
 import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
 import { Variants } from "@/components/preview/Variants";
-import { Note } from "@/components/ui/Messages";
 import { ActivityView } from "@/features/agents/ActivityView";
 import { type ActivityData, NO_FILTERS } from "@/features/agents/activity";
 import { SAMPLE_ACTIVITY, SAMPLE_PLACES } from "@/features/agents/samples";

@@ -1,4 +1,4 @@
-import { HomeView } from "@/features/home/HomeView";
+import { HomeView } from "@/features/home/home/HomeView";
 
 export default function Page() {
   return <HomeView />;

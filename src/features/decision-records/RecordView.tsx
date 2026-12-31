@@ -1,12 +1,12 @@
-import { type Column, DataTable } from "@/components/ui/DataTable";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { MadeBy } from "@/components/ui/MadeBy";
-import { PageHeader, Section, Split } from "@/components/ui/Page";
-import { StateTag } from "@/components/ui/StateTag";
-import screen from "@/components/ui/screen.module.css";
-import { Tag } from "@/components/ui/Tag";
-import { WhyStrip } from "@/components/ui/Trail";
-import type { Loaded } from "@/lib/useLoaded";
+import { type Column, DataTable } from "@/components/data/DataTable";
+import { Tag } from "@/components/data/Tag";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { PageHeader, Section, Split } from "@/components/layout/Page";
+import screen from "@/components/layout/screen.module.css";
+import { MadeBy } from "@/components/records/MadeBy";
+import { StateTag } from "@/components/records/StateTag";
+import { WhyStrip } from "@/components/records/Trail";
+import type { Loaded } from "@/core/api/useLoaded";
 import {
   DecisionButtons,
   RecordDecision,

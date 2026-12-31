@@ -1,17 +1,17 @@
 import { render } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactNode } from "react";
-import { HomeView } from "@/features/home/HomeView";
-import { NotFoundView } from "@/features/home/NotFoundView";
-import { PaperView } from "@/features/papers/PaperView";
-import { SearchView } from "@/features/papers/SearchView";
-import { NewProjectView } from "@/features/projects/NewProjectView";
-import { ProjectsView } from "@/features/projects/ProjectsView";
-import { ProjectView } from "@/features/projects/ProjectView";
-import { SprintsView } from "@/features/sprints/SprintsView";
-import { BoardView } from "@/features/tickets/BoardView";
-import { TicketListView } from "@/features/tickets/TicketListView";
-import { TicketView } from "@/features/tickets/TicketView";
+import { HomeView } from "@/features/home/home/HomeView";
+import { PaperView } from "@/features/paper-search/paper/PaperView";
+import { SearchView } from "@/features/paper-search/search/SearchView";
+import { ProjectsView } from "@/features/projects/list/ProjectsView";
+import { NewProjectView } from "@/features/projects/new/NewProjectView";
+import { ProjectView } from "@/features/projects/project/ProjectView";
+import { SprintsView } from "@/features/sprints/list/SprintsView";
+import { BoardView } from "@/features/tickets/board/BoardView";
+import { TicketListView } from "@/features/tickets/list/TicketListView";
+import { TicketView } from "@/features/tickets/ticket/TicketView";
+import { NotFoundView } from "@/shell/NotFoundView";
 import { goTo, useAddress } from "./router";
 
 type Params = Record<string, string>;

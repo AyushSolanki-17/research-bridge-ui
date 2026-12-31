@@ -2,16 +2,16 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Button, ButtonLink } from "@/components/ui/Button";
-import { DataTable } from "@/components/ui/DataTable";
-import { Dialog } from "@/components/ui/Dialog";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { Icon } from "@/components/ui/Icon";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { type Crumb, PageHeader, Section, Split } from "@/components/ui/Page";
-import { Row, Rows } from "@/components/ui/Rows";
-import { StateTag } from "@/components/ui/StateTag";
-import type { Loaded } from "@/lib/useLoaded";
+import { Button, ButtonLink } from "@/components/actions/Button";
+import { DataTable } from "@/components/data/DataTable";
+import { Row, Rows } from "@/components/data/Rows";
+import { Dialog } from "@/components/feedback/Dialog";
+import { EmptyState } from "@/components/feedback/EmptyState";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Icon } from "@/components/icons/Icon";
+import { type Crumb, PageHeader, Section, Split } from "@/components/layout/Page";
+import { StateTag } from "@/components/records/StateTag";
+import type { Loaded } from "@/core/api/useLoaded";
 import { EpicForm, type NewEpic } from "./EpicForm";
 import { type Epic, type Reasons, reasonsOf, ticketsOf } from "./epics";
 import styles from "./epics.module.css";

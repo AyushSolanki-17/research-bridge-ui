@@ -1,8 +1,8 @@
 import { type FormEvent, useState } from "react";
-import { Button, ButtonLink } from "@/components/ui/Button";
-import { Choice, TextAreaField } from "@/components/ui/Form";
-import { Icon } from "@/components/ui/Icon";
-import { Section } from "@/components/ui/Page";
+import { Button, ButtonLink } from "@/components/actions/Button";
+import { Choice, TextAreaField } from "@/components/forms/Form";
+import { Icon } from "@/components/icons/Icon";
+import { Section } from "@/components/layout/Page";
 import { type AgentPlaces, ago } from "./agents";
 import styles from "./agents.module.css";
 import type { QuestionDetail } from "./task";

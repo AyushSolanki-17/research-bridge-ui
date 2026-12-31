@@ -1,10 +1,10 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { expect, test } from "vitest";
-import type { Project } from "@/features/projects/project";
-import type { Sprint } from "@/features/sprints/sprint";
+import type { Project } from "@/features/projects/data/project";
+import type { Sprint } from "@/features/sprints/data/sprint";
 import { fakeServer, refusal } from "@/testing/fakeServer";
 import { renderApp } from "@/testing/renderApp";
-import type { Ticket } from "./ticket";
+import type { Ticket } from "./data/ticket";
 
 const PROJECT: Project = {
   id: "p1",

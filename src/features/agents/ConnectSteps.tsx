@@ -1,9 +1,9 @@
-import { ButtonLink } from "@/components/ui/Button";
-import { CopyBox } from "@/components/ui/CopyBox";
-import { Choice, SelectField } from "@/components/ui/Form";
-import { Icon } from "@/components/ui/Icon";
-import { Section } from "@/components/ui/Page";
-import { formatDay, formatMoment } from "@/lib/dates";
+import { ButtonLink } from "@/components/actions/Button";
+import { CopyBox } from "@/components/actions/CopyBox";
+import { Choice, SelectField } from "@/components/forms/Form";
+import { Icon } from "@/components/icons/Icon";
+import { Section } from "@/components/layout/Page";
+import { formatDay, formatMoment } from "@/core/dates";
 import { type AgentPlaces, PERMISSIONS, type Permission } from "./agents";
 import styles from "./agents.module.css";
 import { AGENT_NAMES, type Grant, type ProjectChoice, type Setup } from "./connect";

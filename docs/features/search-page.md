@@ -4,7 +4,7 @@ Type a title, topic or DOI and get a list of papers.
 
 ## How it works
 
-At `/discover`, the search box puts the text in the address as `?q=…`. [SearchView.tsx](../../src/features/papers/SearchView.tsx) reads it and asks the API. [PaperRows.tsx](../../src/features/papers/PaperRows.tsx) shows the results.
+At `/discover`, the search box puts the text in the address as `?q=…`. [SearchView.tsx](../../src/features/paper-search/search/SearchView.tsx) reads it and asks the API. [PaperRows.tsx](../../src/features/paper-search/PaperRows.tsx) shows the results.
 
 ## Rules and limits
 

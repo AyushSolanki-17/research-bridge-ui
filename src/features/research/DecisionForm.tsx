@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { SelectField, TextAreaField, TextField } from "@/components/ui/Form";
-import { Icon } from "@/components/ui/Icon";
+import { Button } from "@/components/actions/Button";
+import { SelectField, TextAreaField, TextField } from "@/components/forms/Form";
+import { Icon } from "@/components/icons/Icon";
 import type { NewDecision, Question, RefusedOption } from "./research";
 import styles from "./research.module.css";
 import { type Saved, SubmitForm } from "./SubmitForm";

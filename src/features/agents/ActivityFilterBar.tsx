@@ -1,4 +1,4 @@
-import { FilterMenu } from "@/components/ui/FilterMenu";
+import { FilterMenu } from "@/components/actions/FilterMenu";
 import type { ActivityData, ActivityFilters } from "./activity";
 import styles from "./agents.module.css";
 

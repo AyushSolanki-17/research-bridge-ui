@@ -4,13 +4,13 @@ A person moves tickets through To do, In progress, Review and Done, by dragging 
 
 | Address | Screen |
 |---|---|
-| `/projects/<id>/board` | [`BoardView`](../../src/features/tickets/BoardView.tsx). `side`, `sprint` and `can_start` in the address are the filter |
-| `/projects/<id>/tickets` | [`TicketListView`](../../src/features/tickets/TicketListView.tsx): every ticket in one table |
-| `/projects/<id>/tickets/<id>` | [`TicketView`](../../src/features/tickets/TicketView.tsx) with its history |
+| `/projects/<id>/board` | [`BoardView`](../../src/features/tickets/board/BoardView.tsx). `side`, `sprint` and `can_start` in the address are the filter |
+| `/projects/<id>/tickets` | [`TicketListView`](../../src/features/tickets/list/TicketListView.tsx): every ticket in one table |
+| `/projects/<id>/tickets/<id>` | [`TicketView`](../../src/features/tickets/ticket/TicketView.tsx) with its history |
 
 ## How it works
 
-1. [`useBoard`](../../src/features/tickets/useBoard.ts) loads the project and the tickets that fit the filter.
+1. [`useBoard`](../../src/features/tickets/board/useBoard.ts) loads the project and the tickets that fit the filter.
 2. A dragged card, or one of its buttons, moves at once while the server decides.
 3. If the server agrees, all tickets load again, because one move can free others. If it refuses, the card goes back and the message is shown.
 4. [`TicketDialog`](../../src/features/tickets/TicketDialog.tsx) adds and edits. A person names other tickets by number, such as `RB-1, RB-2`.

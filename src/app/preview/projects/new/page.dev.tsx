@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { Note } from "@/components/feedback/Messages";
 import { FAILED } from "@/components/preview/states";
 import { Variants } from "@/components/preview/Variants";
-import { Note } from "@/components/ui/Messages";
-import { NewProjectFormView } from "@/features/projects/NewProjectFormView";
+import { NewProjectFormView } from "@/features/projects/new/NewProjectFormView";
 
 export default function NewProjectPreview() {
   const [created, setCreated] = useState("");

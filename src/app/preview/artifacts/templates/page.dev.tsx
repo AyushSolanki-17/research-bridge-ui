@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { Note } from "@/components/feedback/Messages";
 import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
 import { Variants } from "@/components/preview/Variants";
-import { Note } from "@/components/ui/Messages";
 import { SAMPLE_TEMPLATES } from "@/features/artifacts/samples";
 import { TemplatesView } from "@/features/artifacts/TemplatesView";
 import type { TemplatesData } from "@/features/artifacts/templates";

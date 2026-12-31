@@ -1,10 +1,10 @@
-import { Button, ButtonLink } from "@/components/ui/Button";
-import { Icon } from "@/components/ui/Icon";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { MadeBy } from "@/components/ui/MadeBy";
-import { PageHeader, Split } from "@/components/ui/Page";
-import { formatMoment } from "@/lib/dates";
-import type { Loaded } from "@/lib/useLoaded";
+import { Button, ButtonLink } from "@/components/actions/Button";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Icon } from "@/components/icons/Icon";
+import { PageHeader, Split } from "@/components/layout/Page";
+import { MadeBy } from "@/components/records/MadeBy";
+import type { Loaded } from "@/core/api/useLoaded";
+import { formatMoment } from "@/core/dates";
 import { ArtifactContent, Comparison } from "./ArtifactContent";
 import { ArtifactNotes } from "./ArtifactNotes";
 import { ArtifactSide } from "./ArtifactSide";

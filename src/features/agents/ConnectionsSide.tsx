@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { Choice } from "@/components/ui/Form";
-import { Icon } from "@/components/ui/Icon";
-import { Note } from "@/components/ui/Messages";
-import { Section } from "@/components/ui/Page";
-import { KeyFacts, Row, Rows } from "@/components/ui/Rows";
+import { KeyFacts, Row, Rows } from "@/components/data/Rows";
+import { Note } from "@/components/feedback/Messages";
+import { Choice } from "@/components/forms/Form";
+import { Icon } from "@/components/icons/Icon";
+import { Section } from "@/components/layout/Page";
 import {
   type AgentPlaces,
   type Connection,

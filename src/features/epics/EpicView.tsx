@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { ButtonLink } from "@/components/ui/Button";
-import { DataTable } from "@/components/ui/DataTable";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { Note } from "@/components/ui/Messages";
-import { type Crumb, PageHeader, Section, Split } from "@/components/ui/Page";
-import { Row, Rows } from "@/components/ui/Rows";
-import { StateTag } from "@/components/ui/StateTag";
-import type { Loaded } from "@/lib/useLoaded";
+import { ButtonLink } from "@/components/actions/Button";
+import { DataTable } from "@/components/data/DataTable";
+import { Row, Rows } from "@/components/data/Rows";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Note } from "@/components/feedback/Messages";
+import { type Crumb, PageHeader, Section, Split } from "@/components/layout/Page";
+import { StateTag } from "@/components/records/StateTag";
+import type { Loaded } from "@/core/api/useLoaded";
 import {
   doneOf,
   type Epic,

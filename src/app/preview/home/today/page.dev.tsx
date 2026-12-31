@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { Note } from "@/components/feedback/Messages";
 import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
 import { Variants } from "@/components/preview/Variants";
-import { Note } from "@/components/ui/Messages";
-import { TodayView } from "@/features/home/TodayView";
-import type { TodayData } from "@/features/home/today";
-import { FIRST_DAY, SAMPLE_TODAY } from "@/features/home/todaySamples";
+import type { TodayData } from "@/features/home/data/today";
+import { FIRST_DAY, SAMPLE_TODAY } from "@/features/home/data/todaySamples";
+import { TodayView } from "@/features/home/today/TodayView";
 
 const long: TodayData = {
   ...SAMPLE_TODAY,

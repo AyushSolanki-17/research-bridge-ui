@@ -1,15 +1,15 @@
 import { type FormEvent, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { DataTable } from "@/components/ui/DataTable";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { Form, TextField } from "@/components/ui/Form";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { ErrorMessage, Note } from "@/components/ui/Messages";
-import { PageHeader, Section } from "@/components/ui/Page";
-import { Row, Rows } from "@/components/ui/Rows";
-import { Tag } from "@/components/ui/Tag";
-import { formatDayOf, formatMoment } from "@/lib/dates";
-import type { Loaded } from "@/lib/useLoaded";
+import { Button } from "@/components/actions/Button";
+import { DataTable } from "@/components/data/DataTable";
+import { Row, Rows } from "@/components/data/Rows";
+import { Tag } from "@/components/data/Tag";
+import { EmptyState } from "@/components/feedback/EmptyState";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { ErrorMessage, Note } from "@/components/feedback/Messages";
+import { Form, TextField } from "@/components/forms/Form";
+import { PageHeader, Section } from "@/components/layout/Page";
+import type { Loaded } from "@/core/api/useLoaded";
+import { formatDayOf, formatMoment } from "@/core/dates";
 import type { AccessEntry, PasswordChange, SecurityData, SignedInSession } from "./accounts";
 import styles from "./accounts.module.css";
 

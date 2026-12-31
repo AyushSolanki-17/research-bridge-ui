@@ -2,9 +2,9 @@
 
 import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
 import { Variants } from "@/components/preview/Variants";
+import type { Loaded } from "@/core/api/useLoaded";
 import { type EpicList, EpicListView } from "@/features/epics/EpicListView";
 import { SAMPLE_CRUMBS, SAMPLE_EPICS } from "@/features/epics/samples";
-import type { Loaded } from "@/lib/useLoaded";
 
 const LONG: EpicList = {
   ...SAMPLE_EPICS,

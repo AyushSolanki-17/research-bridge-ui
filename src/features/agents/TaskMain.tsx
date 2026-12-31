@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { type FormEvent, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { TextField } from "@/components/ui/Form";
-import { Icon } from "@/components/ui/Icon";
-import { Note } from "@/components/ui/Messages";
-import { Section } from "@/components/ui/Page";
-import { ReportedByAgent } from "@/components/ui/ReportedByAgent";
-import { Row, Rows } from "@/components/ui/Rows";
-import screen from "@/components/ui/screen.module.css";
-import { formatMoment } from "@/lib/dates";
+import { Button } from "@/components/actions/Button";
+import { Row, Rows } from "@/components/data/Rows";
+import { Note } from "@/components/feedback/Messages";
+import { TextField } from "@/components/forms/Form";
+import { Icon } from "@/components/icons/Icon";
+import { Section } from "@/components/layout/Page";
+import screen from "@/components/layout/screen.module.css";
+import { ReportedByAgent } from "@/components/records/ReportedByAgent";
+import { formatMoment } from "@/core/dates";
 import styles from "./agents.module.css";
 import type { Progress, Seen } from "./task";
 

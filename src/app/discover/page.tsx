@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { SearchView } from "@/features/papers/SearchView";
+import { SearchView } from "@/features/paper-search/search/SearchView";
 
 export default function Page() {
   return (

@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { Note } from "@/components/feedback/Messages";
 import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
 import { Variants } from "@/components/preview/Variants";
-import { Note } from "@/components/ui/Messages";
-import { FinishSprintView } from "@/features/sprints/FinishSprintView";
-import type { Finishing } from "@/features/sprints/plan";
-import { SAMPLE_FINISHING } from "@/features/sprints/planSamples";
+import type { Finishing } from "@/features/sprints/data/plan";
+import { SAMPLE_FINISHING } from "@/features/sprints/data/planSamples";
+import { FinishSprintView } from "@/features/sprints/sprint/FinishSprintView";
 
 const long: Finishing = {
   ...SAMPLE_FINISHING,

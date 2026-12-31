@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { Note } from "@/components/ui/Messages";
-import { Section } from "@/components/ui/Page";
-import { Row, Rows } from "@/components/ui/Rows";
-import screen from "@/components/ui/screen.module.css";
-import { Tag } from "@/components/ui/Tag";
+import { Row, Rows } from "@/components/data/Rows";
+import { Tag } from "@/components/data/Tag";
+import { Note } from "@/components/feedback/Messages";
+import { Section } from "@/components/layout/Page";
+import screen from "@/components/layout/screen.module.css";
 import type { Commit, Repository } from "./code";
 
 /** Each commit with the runs that used it, so a result leads to its code and back. */

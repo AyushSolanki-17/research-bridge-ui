@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/Button";
-import { type Column, DataTable } from "@/components/ui/DataTable";
-import { FilterMenu } from "@/components/ui/FilterMenu";
-import { Icon } from "@/components/ui/Icon";
-import { MadeBy } from "@/components/ui/MadeBy";
-import { Note } from "@/components/ui/Messages";
-import screen from "@/components/ui/screen.module.css";
-import { Tag } from "@/components/ui/Tag";
+import { Button } from "@/components/actions/Button";
+import { FilterMenu } from "@/components/actions/FilterMenu";
+import { type Column, DataTable } from "@/components/data/DataTable";
+import { Tag } from "@/components/data/Tag";
+import { Note } from "@/components/feedback/Messages";
+import { Icon } from "@/components/icons/Icon";
+import screen from "@/components/layout/screen.module.css";
+import { MadeBy } from "@/components/records/MadeBy";
 import {
   type Artifact,
   type ArtifactFilters,

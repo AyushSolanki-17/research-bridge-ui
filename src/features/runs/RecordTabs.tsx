@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { type ReactNode, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { CopyBox } from "@/components/ui/CopyBox";
-import { Icon } from "@/components/ui/Icon";
-import { Section } from "@/components/ui/Page";
-import { Row, Rows } from "@/components/ui/Rows";
-import { Tabs } from "@/components/ui/Tabs";
+import { Button } from "@/components/actions/Button";
+import { CopyBox } from "@/components/actions/CopyBox";
+import { Row, Rows } from "@/components/data/Rows";
+import { Icon } from "@/components/icons/Icon";
+import { Section } from "@/components/layout/Page";
+import { Tabs } from "@/components/layout/Tabs";
 import { isThisComputerOnly } from "@/features/keys/keys";
 import { ImportFile, type ImportProps } from "./ImportFile";
 import { agentSentence, type RecordData, scriptLines } from "./record";

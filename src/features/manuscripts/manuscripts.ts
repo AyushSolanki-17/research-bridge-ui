@@ -1,6 +1,6 @@
 /** The plan of a paper: its sections, authors and what is left to check. */
 
-import type { STATE_LOOKS } from "@/components/ui/states";
+import type { STATE_LOOKS } from "@/components/records/states";
 
 export type Section = {
   id: string;

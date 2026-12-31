@@ -4,7 +4,7 @@ A person chooses one of eight colour sets, and light, dark or the computer's set
 
 ## How it works
 
-[`theme.ts`](../../src/features/appearance/theme.ts) saves the choice and puts its classes on the page. A short script from the same file runs before the first paint. The colours are in [`themes.css`](../../src/styles/themes.css).
+[`theme.ts`](../../src/features/appearance/data/theme.ts) saves the choice and puts its classes on the page. A short script from the same file runs before the first paint. The colours are in [`themes.css`](../../src/styles/themes.css).
 
 ## Rules and limits
 

@@ -1,7 +1,7 @@
 import { type FormEvent, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { Choice, Form, SelectField, TextField } from "@/components/ui/Form";
-import { Note } from "@/components/ui/Messages";
+import { Button } from "@/components/actions/Button";
+import { Note } from "@/components/feedback/Messages";
+import { Choice, Form, SelectField, TextField } from "@/components/forms/Form";
 import type { NewAccount } from "./accounts";
 import styles from "./accounts.module.css";
 

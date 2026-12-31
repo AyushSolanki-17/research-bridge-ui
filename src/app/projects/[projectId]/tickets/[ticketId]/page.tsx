@@ -1,4 +1,4 @@
-import { TicketView } from "@/features/tickets/TicketView";
+import { TicketView } from "@/features/tickets/ticket/TicketView";
 
 export default async function Page({
   params,

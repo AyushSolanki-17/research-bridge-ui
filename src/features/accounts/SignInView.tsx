@@ -1,9 +1,9 @@
 import { type FormEvent, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { CopyBox } from "@/components/ui/CopyBox";
-import { Form, TextField } from "@/components/ui/Form";
-import { ErrorMessage, Note } from "@/components/ui/Messages";
-import type { Loaded } from "@/lib/useLoaded";
+import { Button } from "@/components/actions/Button";
+import { CopyBox } from "@/components/actions/CopyBox";
+import { ErrorMessage, Note } from "@/components/feedback/Messages";
+import { Form, TextField } from "@/components/forms/Form";
+import type { Loaded } from "@/core/api/useLoaded";
 import type { Session, SignInDetails } from "./accounts";
 import styles from "./accounts.module.css";
 import { SignedOutFrame } from "./SignedOutFrame";

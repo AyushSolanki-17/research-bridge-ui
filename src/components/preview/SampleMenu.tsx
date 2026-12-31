@@ -1,7 +1,7 @@
-import { menuGroups } from "@/components/shell/menuGroups";
-import { ProjectMenu } from "@/components/shell/ProjectMenu";
-import { samplePlaces } from "@/components/shell/samples";
-import type { ProjectKind } from "@/features/projects/project";
+import type { ProjectKind } from "@/features/projects/data/project";
+import { menuGroups } from "@/shell/menuGroups";
+import { ProjectMenu } from "@/shell/ProjectMenu";
+import { samplePlaces } from "@/shell/samples";
 import styles from "./Preview.module.css";
 
 /** The whole menu of one kind of project, as it will be when every screen exists. */

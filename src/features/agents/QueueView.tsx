@@ -1,15 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { ButtonLink } from "@/components/ui/Button";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { FilterMenu } from "@/components/ui/FilterMenu";
-import { Icon } from "@/components/ui/Icon";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { PageHeader, Split } from "@/components/ui/Page";
-import { StepPath } from "@/components/ui/StepPath";
-import { STATE_LOOKS } from "@/components/ui/states";
-import type { Loaded } from "@/lib/useLoaded";
+import { ButtonLink } from "@/components/actions/Button";
+import { FilterMenu } from "@/components/actions/FilterMenu";
+import { EmptyState } from "@/components/feedback/EmptyState";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Icon } from "@/components/icons/Icon";
+import { PageHeader, Split } from "@/components/layout/Page";
+import { StepPath } from "@/components/layout/StepPath";
+import { STATE_LOOKS } from "@/components/records/states";
+import type { Loaded } from "@/core/api/useLoaded";
 import { type AgentPlaces, handOutSteps, type QueueData, type Task } from "./agents";
 import styles from "./agents.module.css";
 import { QueueSide } from "./QueueSide";

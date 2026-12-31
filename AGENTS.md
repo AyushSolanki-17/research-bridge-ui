@@ -43,7 +43,7 @@ A developer who has never seen the code must be able to find and fix a bug in it
 - When the API changes, update the types in the feature's folder in the same change.
 - `src/app` holds addresses only. Screens, types and requests live in `src/features/<area>`; parts used by several areas in `src/components`.
 - Build screens from the parts in `src/components/ui`. Style with CSS Modules, the variables in `src/styles`, and `rem` units.
-- The app and its API have no sign-in. Keep the check in `src/lib/gate.ts` and listen on 127.0.0.1 only.
+- The app and its API have no sign-in. Keep the check in `src/server/gate.ts` and listen on 127.0.0.1 only.
 
 ## Knowledge base (mandatory)
 

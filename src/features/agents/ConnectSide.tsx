@@ -1,8 +1,8 @@
-import { Button, ButtonLink } from "@/components/ui/Button";
-import { CopyBox } from "@/components/ui/CopyBox";
-import { Icon } from "@/components/ui/Icon";
-import { Section } from "@/components/ui/Page";
-import { Row, Rows } from "@/components/ui/Rows";
+import { Button, ButtonLink } from "@/components/actions/Button";
+import { CopyBox } from "@/components/actions/CopyBox";
+import { Row, Rows } from "@/components/data/Rows";
+import { Icon } from "@/components/icons/Icon";
+import { Section } from "@/components/layout/Page";
 import type { AgentPlaces } from "./agents";
 import styles from "./agents.module.css";
 

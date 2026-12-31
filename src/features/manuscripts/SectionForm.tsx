@@ -1,7 +1,7 @@
 import { type FormEvent, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { Form, SelectField, TextField } from "@/components/ui/Form";
-import { ErrorMessage } from "@/components/ui/Messages";
+import { Button } from "@/components/actions/Button";
+import { ErrorMessage } from "@/components/feedback/Messages";
+import { Form, SelectField, TextField } from "@/components/forms/Form";
 import type { Author, Section, SectionPlan } from "./manuscripts";
 
 export type SectionChoices = { authors: Author[]; questions: { id: string; text: string }[] };

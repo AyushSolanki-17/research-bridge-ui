@@ -1,8 +1,8 @@
 import { type FormEvent, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { Choice, ChoiceGroup, FieldRow, Form, TextField } from "@/components/ui/Form";
-import { Section } from "@/components/ui/Page";
-import { KIND_NAMES, type ProjectKind } from "@/features/projects/project";
+import { Button } from "@/components/actions/Button";
+import { Choice, ChoiceGroup, FieldRow, Form, TextField } from "@/components/forms/Form";
+import { Section } from "@/components/layout/Page";
+import { KIND_NAMES, type ProjectKind } from "@/features/projects/data/project";
 import type { ProjectSettings, SettingsDetails } from "./settings";
 import styles from "./settings.module.css";
 

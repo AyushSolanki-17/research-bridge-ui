@@ -1,7 +1,7 @@
-import { Button } from "@/components/ui/Button";
-import { type Column, DataTable } from "@/components/ui/DataTable";
-import { Tag } from "@/components/ui/Tag";
-import { formatDay } from "@/lib/dates";
+import { Button } from "@/components/actions/Button";
+import { type Column, DataTable } from "@/components/data/DataTable";
+import { Tag } from "@/components/data/Tag";
+import { formatDay } from "@/core/dates";
 import { ago, type Connection, isActive, mayWords } from "./agents";
 import styles from "./agents.module.css";
 

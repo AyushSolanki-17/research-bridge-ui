@@ -1,15 +1,15 @@
 import Link from "next/link";
-import { ButtonLink } from "@/components/ui/Button";
-import { type Column, DataTable } from "@/components/ui/DataTable";
-import { FilterMenu } from "@/components/ui/FilterMenu";
-import { Icon } from "@/components/ui/Icon";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { Note } from "@/components/ui/Messages";
-import { PageHeader, Split } from "@/components/ui/Page";
-import { StateTag } from "@/components/ui/StateTag";
-import screen from "@/components/ui/screen.module.css";
-import { formatDay } from "@/lib/dates";
-import type { Loaded } from "@/lib/useLoaded";
+import { ButtonLink } from "@/components/actions/Button";
+import { FilterMenu } from "@/components/actions/FilterMenu";
+import { type Column, DataTable } from "@/components/data/DataTable";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Note } from "@/components/feedback/Messages";
+import { Icon } from "@/components/icons/Icon";
+import { PageHeader, Split } from "@/components/layout/Page";
+import screen from "@/components/layout/screen.module.css";
+import { StateTag } from "@/components/records/StateTag";
+import type { Loaded } from "@/core/api/useLoaded";
+import { formatDay } from "@/core/dates";
 import { RecordsSide } from "./RecordsSide";
 import type { RecordFilters, RecordRow } from "./records";
 

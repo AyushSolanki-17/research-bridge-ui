@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { type Column, DataTable } from "@/components/ui/DataTable";
-import { Note } from "@/components/ui/Messages";
-import { StateTag } from "@/components/ui/StateTag";
-import screen from "@/components/ui/screen.module.css";
-import { Tag } from "@/components/ui/Tag";
+import { type Column, DataTable } from "@/components/data/DataTable";
+import { Tag } from "@/components/data/Tag";
+import { Note } from "@/components/feedback/Messages";
+import screen from "@/components/layout/screen.module.css";
+import { StateTag } from "@/components/records/StateTag";
 import { CODE_STATE_WORDS, checkWords, type PullRequest } from "./code";
 
 const COLUMNS: Column<PullRequest>[] = [

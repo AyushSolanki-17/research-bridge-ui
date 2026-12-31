@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { ButtonLink } from "@/components/ui/Button";
-import { Dialog } from "@/components/ui/Dialog";
-import { Icon } from "@/components/ui/Icon";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { type Crumb, PageHeader, Section, Split } from "@/components/ui/Page";
-import { StateTag } from "@/components/ui/StateTag";
-import { Tag } from "@/components/ui/Tag";
-import type { Loaded } from "@/lib/useLoaded";
+import { ButtonLink } from "@/components/actions/Button";
+import { Tag } from "@/components/data/Tag";
+import { Dialog } from "@/components/feedback/Dialog";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Icon } from "@/components/icons/Icon";
+import { type Crumb, PageHeader, Section, Split } from "@/components/layout/Page";
+import { StateTag } from "@/components/records/StateTag";
+import type { Loaded } from "@/core/api/useLoaded";
 import { AnswerForm } from "./AnswerForm";
 import { HypothesisForm } from "./HypothesisForm";
 import { QuestionForm } from "./QuestionForm";

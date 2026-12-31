@@ -1,7 +1,7 @@
 /** One task while an agent works on it, and a question that stops it. */
 
-import type { TrailLink } from "@/components/ui/Trail";
-import type { Usage } from "@/lib/usage";
+import type { TrailLink } from "@/components/records/Trail";
+import type { Usage } from "@/core/usage";
 import type { Question, Task } from "./agents";
 
 export type Progress = { id: string; text: string; at: string };

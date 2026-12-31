@@ -2,9 +2,9 @@
 
 import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
 import { Variants } from "@/components/preview/Variants";
-import { OverviewView } from "@/features/projects/OverviewView";
-import type { ProjectOverview } from "@/features/projects/overview";
-import { SAMPLE_OVERVIEWS } from "@/features/projects/samples";
+import type { ProjectOverview } from "@/features/projects/data/overview";
+import { SAMPLE_OVERVIEWS } from "@/features/projects/data/samples";
+import { OverviewView } from "@/features/projects/project/OverviewView";
 
 const EMPTY: ProjectOverview = {
   ...SAMPLE_OVERVIEWS.both,

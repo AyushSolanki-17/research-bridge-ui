@@ -2,6 +2,7 @@
 
 import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
 import { Variants } from "@/components/preview/Variants";
+import type { Loaded } from "@/core/api/useLoaded";
 import { type ClaimPage, ClaimView } from "@/features/claims/ClaimView";
 import {
   AGREED_CLAIM,
@@ -10,7 +11,6 @@ import {
   SAMPLE_CRUMBS,
   UNPROVED_CLAIM,
 } from "@/features/claims/samples";
-import type { Loaded } from "@/lib/useLoaded";
 
 const LONG: ClaimPage = {
   ...SAMPLE_CLAIM,

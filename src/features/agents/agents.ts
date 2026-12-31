@@ -1,6 +1,6 @@
 /** Agents that the person starts, the tasks they take, and what they did. */
 
-import type { PathStep } from "@/components/ui/StepPath";
+import type { PathStep } from "@/components/layout/StepPath";
 
 export type TaskState =
   "queued" | "taken" | "asking" | "in_review" | "approved" | "sent_back" | "no_news";

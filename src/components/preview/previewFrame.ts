@@ -1,6 +1,6 @@
 /** The frame as the design draws it around each previewed screen, with made-up names and counts. */
 
-import type { FrameData } from "@/components/shell/AppFrame";
+import type { FrameData } from "@/shell/AppFrame";
 import {
   type AreaId,
   areaGroups,
@@ -8,7 +8,7 @@ import {
   type Links,
   projectGroups,
   railPlaces,
-} from "@/components/shell/menus";
+} from "@/shell/menus";
 
 /** For each preview page: the area or project place it is, and the path the design shows. */
 type Screen = { area?: AreaId; place: string; path: string };

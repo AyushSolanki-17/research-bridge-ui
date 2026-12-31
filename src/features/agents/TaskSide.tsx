@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { Section } from "@/components/ui/Page";
-import { KeyFacts } from "@/components/ui/Rows";
-import { usageFacts } from "@/lib/usage";
+import { KeyFacts } from "@/components/data/Rows";
+import { Section } from "@/components/layout/Page";
+import { usageFacts } from "@/core/usage";
 import type { AgentPlaces } from "./agents";
 import styles from "./agents.module.css";
 import type { TaskDetail } from "./task";

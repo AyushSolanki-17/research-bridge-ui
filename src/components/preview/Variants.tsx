@@ -1,7 +1,7 @@
 import { usePathname } from "next/navigation";
 import { type ReactNode, useContext, useEffect, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { FrameContext } from "@/components/ui/frameContext";
+import { Button } from "@/components/actions/Button";
+import { FrameContext } from "@/components/layout/frameContext";
 import styles from "./Preview.module.css";
 import { previewFrame } from "./previewFrame";
 

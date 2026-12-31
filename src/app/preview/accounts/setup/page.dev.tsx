@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { Note } from "@/components/feedback/Messages";
 import { FAILED, LOADING } from "@/components/preview/states";
 import { Variants } from "@/components/preview/Variants";
-import { Note } from "@/components/ui/Messages";
 import type { Session, SetupDetails } from "@/features/accounts/accounts";
 import { SetupView } from "@/features/accounts/SetupView";
 import { SERVER_SESSION } from "@/features/accounts/samples";

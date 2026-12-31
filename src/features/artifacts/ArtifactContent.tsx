@@ -1,4 +1,4 @@
-import { Section } from "@/components/ui/Page";
+import { Section } from "@/components/layout/Page";
 import type { Content } from "./artifacts";
 import styles from "./artifacts.module.css";
 

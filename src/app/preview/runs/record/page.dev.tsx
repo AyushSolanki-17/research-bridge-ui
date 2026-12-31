@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { Note } from "@/components/feedback/Messages";
 import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
 import { Variants } from "@/components/preview/Variants";
-import { Note } from "@/components/ui/Messages";
 import type { KeyRequest, NewKey } from "@/features/keys/keys";
 import { ENDING_KEY, NEW_KEY } from "@/features/keys/samples";
 import { type ArrivedRun, RecordRunView } from "@/features/runs/RecordRunView";

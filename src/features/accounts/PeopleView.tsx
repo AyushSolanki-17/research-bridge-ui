@@ -1,17 +1,17 @@
 import { type FormEvent, useState } from "react";
-import { Button, ButtonLink } from "@/components/ui/Button";
-import { CopyBox } from "@/components/ui/CopyBox";
-import { type Column, DataTable } from "@/components/ui/DataTable";
-import { Dialog } from "@/components/ui/Dialog";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { Choice, ChoiceGroup, Form, TextAreaField, TextField } from "@/components/ui/Form";
-import { Icon } from "@/components/ui/Icon";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { Menu } from "@/components/ui/Menu";
-import { ErrorMessage, Note } from "@/components/ui/Messages";
-import { PageHeader, Section, Split } from "@/components/ui/Page";
-import { formatDayOf, formatMoment } from "@/lib/dates";
-import type { Loaded } from "@/lib/useLoaded";
+import { Button, ButtonLink } from "@/components/actions/Button";
+import { CopyBox } from "@/components/actions/CopyBox";
+import { Menu } from "@/components/actions/Menu";
+import { type Column, DataTable } from "@/components/data/DataTable";
+import { Dialog } from "@/components/feedback/Dialog";
+import { EmptyState } from "@/components/feedback/EmptyState";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { ErrorMessage, Note } from "@/components/feedback/Messages";
+import { Choice, ChoiceGroup, Form, TextAreaField, TextField } from "@/components/forms/Form";
+import { Icon } from "@/components/icons/Icon";
+import { PageHeader, Section, Split } from "@/components/layout/Page";
+import type { Loaded } from "@/core/api/useLoaded";
+import { formatDayOf, formatMoment } from "@/core/dates";
 import {
   type Invitation,
   type InvitationRequest,

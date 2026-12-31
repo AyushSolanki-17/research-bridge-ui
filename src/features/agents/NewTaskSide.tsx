@@ -1,6 +1,6 @@
-import { CopyBox } from "@/components/ui/CopyBox";
-import { Section } from "@/components/ui/Page";
-import { KeyFacts } from "@/components/ui/Rows";
+import { CopyBox } from "@/components/actions/CopyBox";
+import { KeyFacts } from "@/components/data/Rows";
+import { Section } from "@/components/layout/Page";
 import { NEXT_TASK_WORDS } from "./agents";
 import styles from "./agents.module.css";
 import { chosenAttachments, leaving, type NewTask, type WorkChoice } from "./newTask";

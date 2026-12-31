@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { SelectField, TextAreaField } from "@/components/ui/Form";
-import { STATE_LOOKS } from "@/components/ui/states";
+import { SelectField, TextAreaField } from "@/components/forms/Form";
+import { STATE_LOOKS } from "@/components/records/states";
 import type { HypothesisState, NewHypothesis } from "./research";
 import { type Saved, SubmitForm } from "./SubmitForm";
 

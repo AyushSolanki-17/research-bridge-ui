@@ -1,10 +1,10 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ButtonLink } from "@/components/ui/Button";
-import { Note } from "@/components/ui/Messages";
-import { Section } from "@/components/ui/Page";
-import { KeyFacts, Row, Rows } from "@/components/ui/Rows";
-import { formatMoment } from "@/lib/dates";
+import { ButtonLink } from "@/components/actions/Button";
+import { KeyFacts, Row, Rows } from "@/components/data/Rows";
+import { Note } from "@/components/feedback/Messages";
+import { Section } from "@/components/layout/Page";
+import { formatMoment } from "@/core/dates";
 import {
   fileSize,
   isSafeHttpUrl,

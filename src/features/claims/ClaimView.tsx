@@ -1,17 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { Button, ButtonLink } from "@/components/ui/Button";
-import { Chain, type Step } from "@/components/ui/Chain";
-import { Dialog } from "@/components/ui/Dialog";
-import { Icon } from "@/components/ui/Icon";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { ErrorMessage, Note } from "@/components/ui/Messages";
-import { type Crumb, PageHeader, Section, Split } from "@/components/ui/Page";
-import { Row, Rows } from "@/components/ui/Rows";
-import { StateTag } from "@/components/ui/StateTag";
-import { Tag } from "@/components/ui/Tag";
-import type { Loaded } from "@/lib/useLoaded";
+import { Button, ButtonLink } from "@/components/actions/Button";
+import { Row, Rows } from "@/components/data/Rows";
+import { Tag } from "@/components/data/Tag";
+import { Dialog } from "@/components/feedback/Dialog";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { ErrorMessage, Note } from "@/components/feedback/Messages";
+import { Icon } from "@/components/icons/Icon";
+import { type Crumb, PageHeader, Section, Split } from "@/components/layout/Page";
+import { Chain, type Step } from "@/components/records/Chain";
+import { StateTag } from "@/components/records/StateTag";
+import type { Loaded } from "@/core/api/useLoaded";
 import { ClaimForm, type NewClaim } from "./ClaimForm";
 import { Attention, CurrentValues } from "./ClaimSections";
 import { ClaimUses } from "./ClaimUses";

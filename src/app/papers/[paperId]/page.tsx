@@ -1,4 +1,4 @@
-import { PaperView } from "@/features/papers/PaperView";
+import { PaperView } from "@/features/paper-search/paper/PaperView";
 
 export default async function Page({ params }: PageProps<"/papers/[paperId]">) {
   const { paperId } = await params;

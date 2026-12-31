@@ -4,7 +4,7 @@ A person sees what needs a decision, what is blocked, what is due and what chang
 
 ## How it works
 
-[`HomeView`](../../src/features/home/HomeView.tsx) loads four lists from the server. An item opens its ticket, or its project when it has no ticket.
+[`HomeView`](../../src/features/home/home/HomeView.tsx) loads four lists from the server. An item opens its ticket, or its project when it has no ticket.
 
 ## Rules and limits
 
@@ -14,8 +14,8 @@ A person sees what needs a decision, what is blocked, what is due and what chang
 
 ## The day's decisions (screen only)
 
-[`TodayView`](../../src/features/home/TodayView.tsx) shows every decision that waits, the first one in full, in the order the server returns them, with what is blocked, due and running. It can be narrowed to research or engineering, permission requests are marked, an answer can be undone, and a new account sees how to start a project. It is **not connected**: the running home page is still [`HomeView`](../../src/features/home/HomeView.tsx). See it at `/preview/home/today`. Tests: `src/features/home/today.test.tsx`.
+[`TodayView`](../../src/features/home/today/TodayView.tsx) shows every decision that waits, the first one in full, in the order the server returns them, with what is blocked, due and running. It can be narrowed to research or engineering, permission requests are marked, an answer can be undone, and a new account sees how to start a project. It is **not connected**: the running home page is still [`HomeView`](../../src/features/home/home/HomeView.tsx). See it at `/preview/home/today`. Tests: `src/features/home/today/today.test.tsx`.
 
 ## Checks
 
-`src/features/home/home.test.tsx`. By hand: move a ticket to Review and find it here.
+`src/features/home/home/home.test.tsx`. By hand: move a ticket to Review and find it here.

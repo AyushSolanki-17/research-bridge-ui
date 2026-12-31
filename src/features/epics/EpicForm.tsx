@@ -1,7 +1,7 @@
 import { type FormEvent, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { Form, SelectField, TextAreaField, TextField } from "@/components/ui/Form";
-import { ErrorMessage, Warning } from "@/components/ui/Messages";
+import { Button } from "@/components/actions/Button";
+import { ErrorMessage, Warning } from "@/components/feedback/Messages";
+import { Form, SelectField, TextAreaField, TextField } from "@/components/forms/Form";
 import type { Reasons } from "./epics";
 
 export type NewEpic = {

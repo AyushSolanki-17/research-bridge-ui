@@ -1,16 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { Button, ButtonLink } from "@/components/ui/Button";
-import { type Column, DataTable } from "@/components/ui/DataTable";
-import { SelectField } from "@/components/ui/Form";
-import { Icon } from "@/components/ui/Icon";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { Note } from "@/components/ui/Messages";
-import { PageHeader } from "@/components/ui/Page";
-import screen from "@/components/ui/screen.module.css";
-import { Tag } from "@/components/ui/Tag";
-import type { Loaded } from "@/lib/useLoaded";
+import { Button, ButtonLink } from "@/components/actions/Button";
+import { type Column, DataTable } from "@/components/data/DataTable";
+import { Tag } from "@/components/data/Tag";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Note } from "@/components/feedback/Messages";
+import { SelectField } from "@/components/forms/Form";
+import { Icon } from "@/components/icons/Icon";
+import { PageHeader } from "@/components/layout/Page";
+import screen from "@/components/layout/screen.module.css";
+import type { Loaded } from "@/core/api/useLoaded";
 import {
   type Choice,
   choiceOf,

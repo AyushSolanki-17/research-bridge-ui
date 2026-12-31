@@ -1,6 +1,6 @@
-import { Choice, ChoiceGroup, TextAreaField, TextField } from "@/components/ui/Form";
-import { Note } from "@/components/ui/Messages";
-import { KIND_NAMES, type ProjectDetails, type ProjectKind } from "./project";
+import { Note } from "@/components/feedback/Messages";
+import { Choice, ChoiceGroup, TextAreaField, TextField } from "@/components/forms/Form";
+import { KIND_NAMES, type ProjectDetails, type ProjectKind } from "./data/project";
 
 const KINDS: ProjectKind[] = ["both", "engineering", "research"];
 

@@ -1,6 +1,6 @@
 /** Made-up people and sessions for the preview pages. */
 
-import { RequestError } from "@/lib/request";
+import { RequestError } from "@/core/api/request";
 import type { OpenInvitation, PeopleData, SecurityData, Session } from "./accounts";
 
 export const SERVER_SESSION: Session = { mode: "server", needs_setup: false };

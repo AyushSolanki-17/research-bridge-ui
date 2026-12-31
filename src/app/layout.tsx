@@ -8,9 +8,9 @@ import "@fontsource/ibm-plex-serif/400.css";
 import "@/styles/globals.css";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { AppShell } from "@/components/shell/AppShell";
+import { APPLY_SAVED_THEME } from "@/features/appearance/data/theme";
 import { ThemeWatcher } from "@/features/appearance/ThemeWatcher";
-import { APPLY_SAVED_THEME } from "@/features/appearance/theme";
+import { AppShell } from "@/shell/AppShell";
 
 export const metadata: Metadata = { title: "Research Bridge" };
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };

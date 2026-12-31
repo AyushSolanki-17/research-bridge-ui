@@ -4,10 +4,10 @@ import { useState } from "react";
 import styles from "@/components/preview/Preview.module.css";
 import { SampleMenu } from "@/components/preview/SampleMenu";
 import { Variants } from "@/components/preview/Variants";
-import { NewProjectFormView } from "@/features/projects/NewProjectFormView";
-import { OverviewView } from "@/features/projects/OverviewView";
-import type { ProjectKind } from "@/features/projects/project";
-import { SAMPLE_OVERVIEWS } from "@/features/projects/samples";
+import type { ProjectKind } from "@/features/projects/data/project";
+import { SAMPLE_OVERVIEWS } from "@/features/projects/data/samples";
+import { NewProjectFormView } from "@/features/projects/new/NewProjectFormView";
+import { OverviewView } from "@/features/projects/project/OverviewView";
 import { StartView } from "@/features/start/StartView";
 
 /** Choose a kind, create the project, and see only that kind's screens. */

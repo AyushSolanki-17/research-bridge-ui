@@ -10,6 +10,7 @@ test("this computer's own app may read and change", () => {
 test("another host name is refused, also for reading", () => {
   expect(whyRefused("GET", "evil.example", null)).toMatch(/localhost:3000/);
   expect(whyRefused("GET", "127.0.0.1.evil.example", null)).toMatch(/localhost:3000/);
+  expect(whyRefused("GET", "evil.example:3105", null)).toMatch(/localhost:3105/);
 });
 
 test("a change from another website is refused", () => {

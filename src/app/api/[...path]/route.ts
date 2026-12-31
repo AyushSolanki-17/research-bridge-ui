@@ -27,8 +27,7 @@ async function forward(request: Request): Promise<Response> {
     }
     return new Response(answer.body, { status: answer.status, headers });
   } catch {
-    const detail =
-      "The API cannot be reached. Start it with `make workspace` in research-bridge-ai.";
+    const detail = "The API cannot be reached. Start it with `make start` in research-bridge-ai.";
     return Response.json({ detail }, { status: 502 });
   }
 }

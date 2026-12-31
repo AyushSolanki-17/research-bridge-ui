@@ -4,7 +4,7 @@ A person sees what needs a decision, what is blocked, what is due and what chang
 
 ## How it works
 
-[`HomeView`](../../src/features/home/home/HomeView.tsx) loads four lists from the server. An item opens its ticket, or its project when it has no ticket.
+[`HomePage`](../../src/features/home/home/HomePage.tsx) loads four lists from the server, and [`HomeView`](../../src/features/home/home/HomeView.tsx) shows them. An item opens its ticket, or its project when it has no ticket.
 
 ## Rules and limits
 

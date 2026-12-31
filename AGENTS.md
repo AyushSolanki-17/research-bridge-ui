@@ -19,12 +19,12 @@ A developer who has never seen the code must be able to find and fix a bug in it
 | Skill | Use it |
 |---|---|
 | [build-feature](.agents/skills/build-feature/SKILL.md) | At the start of any change |
-| [design-code](.agents/skills/design-code/SKILL.md) | Before writing code: structure, components and hooks, patterns, names, errors |
+| [design-code](.agents/skills/design-code/SKILL.md) | Before writing code: folders, data, errors, speed, safety, names |
 | [debug-problem](.agents/skills/debug-problem/SKILL.md) | When something behaves unexpectedly |
 | [review-change](.agents/skills/review-change/SKILL.md) | Before a commit, a pull request or a request for review |
 | [write-docs](.agents/skills/write-docs/SKILL.md) | When behaviour, structure or setup changes |
 
-- One job for each component. Hooks own state, `api.ts` owns requests, and plain functions own rules. Prefer composition to more props.
+- One job for each file. A page loads, a view shows, `data/` holds the logic. Prefer composition to more props.
 - Use a design pattern when it solves a problem you have today, and name it. No layer, setting or option for later.
 - Write for the reader: clear names, small functions, one statement on a line, types everywhere. Never write clever or squeezed code.
 - Every failure says what happened, to what, and what to do next. Never hide an error or weaken a test, a type or a lint rule to make a check pass.
@@ -40,9 +40,9 @@ A developer who has never seen the code must be able to find and fix a bug in it
 - Everything works with a keyboard. Any graph also has a list with the same information.
 - Never put keys or secrets in browser code.
 - Say "cites" and "cited by". Never describe a citation as support or influence.
-- When the API changes, update the types in the feature's folder in the same change.
-- `src/app` holds addresses only. Screens, types and requests live in `src/features/<area>`; parts used by several areas in `src/components`.
-- Build screens from the parts in `src/components/ui`. Style with CSS Modules, the variables in `src/styles`, and `rem` units.
+- When the API changes, update the schemas in the feature's `data/` in the same change.
+- Imports go down only: `app`, `shell`, `features`, `components`, `core`. A test checks it. See [architecture](docs/architecture.md).
+- Build screens from the parts in `src/components`. Style with CSS Modules, the variables in `src/styles`, and `rem` units.
 - The app and its API have no sign-in. Keep the check in `src/server/gate.ts` and listen on 127.0.0.1 only.
 
 ## Knowledge base (mandatory)

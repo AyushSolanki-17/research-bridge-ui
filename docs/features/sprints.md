@@ -7,6 +7,8 @@ A person sees which sprints can start and which wait, adds sprints and changes t
 1. The server gives each sprint a status, a column and what it waits for. The app never works these out.
 2. [`SprintStages`](../../src/features/sprints/list/SprintStages.tsx) shows one stage for each column, from left to right. The list below says the same in words and holds the buttons.
 
+3. [`SprintsPage`](../../src/features/sprints/list/SprintsPage.tsx) loads and saves with the hooks in [`queries.ts`](../../src/features/sprints/data/queries.ts), and `SprintsView` shows it. This feature is the model for others.
+
 ## Rules and limits
 
 - Nobody sets a status. Finishing one sprint frees the next.

@@ -10,7 +10,7 @@ A person sees every project, creates one, and keeps its goal, parts and mileston
 
 ## How it works
 
-A screen loads with `useLoaded`. A change goes through `useAction` to [`api.ts`](../../src/features/projects/data/api.ts). The server answers with the whole project, and the screen shows that answer. When it refuses, its message is shown and what was typed stays.
+Each page uses the hooks in [`queries.ts`](../../src/features/projects/data/queries.ts). The server answers a change with the whole project, and every part that shows it gets that answer. When it refuses, its message is shown and what was typed stays. Deleting a milestone asks first.
 
 ## Rules and limits
 

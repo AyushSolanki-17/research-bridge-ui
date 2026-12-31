@@ -27,6 +27,7 @@ Start here to find how anything works.
 | [Project settings and preferences](features/settings.md) | Screens only, not connected |
 | [Agents](features/agents.md) | Screens only, not connected |
 | [Reviews and work records](features/reviews.md) | Screens only, not connected |
+| [Artifacts and templates](features/artifacts.md) | Screens only, not connected |
 
 ## Feature file template
 

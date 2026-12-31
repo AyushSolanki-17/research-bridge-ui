@@ -20,6 +20,7 @@ The parts are in [`src/components/ui`](../../src/components/ui).
 | `DecisionStrip`, `WhyStrip` in [`Trail`](../../src/components/ui/Trail.tsx) | Which decision is open, and why its work exists |
 | `ReportedByAgent` | The mark on text that an agent wrote about its own work |
 | `FilterMenu` | A small button that narrows a list |
+| [`screen.module.css`](../../src/components/ui/screen.module.css) | Small layout classes: filter bar, stacked cell, note, counts |
 | `Icon` | The line icons |
 
 Preview pages are at `/preview/...` while developing, such as `/preview/shared/states`, `/preview/shared/controls` and `/preview/shared/records`. Each sample shows in the light and the dark colours, from [`Preview`](../../src/components/preview/Preview.tsx).

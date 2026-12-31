@@ -1,0 +1,87 @@
+/* Small layout pieces that several screens share. */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.end {
+  margin-left: auto;
+}
+
+.small {
+  color: var(--mut);
+  font-size: var(--text-small);
+  overflow-wrap: anywhere;
+}
+
+.stacked {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.125rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.stacked > small {
+  color: var(--mut);
+  font-size: var(--text-small);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.note {
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--line);
+  background: var(--soft);
+  overflow-wrap: anywhere;
+}
+
+.warn {
+  background: var(--orgb);
+}
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--line);
+  list-style: none;
+}
+
+.counts b {
+  display: block;
+  font-size: 1.25rem;
+}
+
+.wide {
+  overflow-x: auto;
+}
+
+@media (max-width: 40rem) {
+  .filters,
+  .note,
+  .counts {
+    padding-inline: var(--space-5);
+  }
+}
+
+/* A menu in a table row: its label is read out, and the column heading is what is seen. */
+.quietLabel label {
+  gap: 0;
+  font-size: 0;
+}
+
+.quietLabel select {
+  font-size: var(--text-small);
+}

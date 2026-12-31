@@ -1,0 +1,84 @@
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.column h2 {
+  color: var(--mut);
+  font-size: var(--text-small);
+}
+
+.node {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-4) 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  overflow-wrap: anywhere;
+}
+
+.chart {
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-small);
+}
+
+.months,
+.line {
+  display: grid;
+  grid-template-columns: minmax(6rem, 12rem) minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.months {
+  grid-template-columns: repeat(auto-fit, minmax(2rem, 1fr));
+  margin-left: calc(min(12rem, 35%) + var(--space-4));
+  color: var(--mut);
+}
+
+.line {
+  align-items: center;
+  min-height: 1.75rem;
+  overflow-wrap: anywhere;
+}
+
+.track {
+  position: relative;
+  height: 0.875rem;
+  margin-right: 0.875rem;
+}
+
+.bar,
+.point {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-radius: var(--radius-control);
+  background: var(--blue);
+}
+
+.point {
+  width: 0.875rem;
+  rotate: 45deg;
+  border-radius: 1px;
+}
+
+@media (max-width: 40rem) {
+  .columns,
+  .chart {
+    padding-inline: var(--space-5);
+  }
+}

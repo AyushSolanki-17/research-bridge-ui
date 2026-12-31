@@ -28,6 +28,9 @@ Start here to find how anything works.
 | [Agents](features/agents.md) | Screens only, not connected |
 | [Reviews and work records](features/reviews.md) | Screens only, not connected |
 | [Artifacts and templates](features/artifacts.md) | Screens only, not connected |
+| [Code and pull requests](features/code.md) | Screens only, not connected |
+| [Decision records](features/decision-records.md) | Screens only, not connected |
+| [Import a backlog](features/imports.md) | Screens only, not connected |
 
 ## Feature file template
 

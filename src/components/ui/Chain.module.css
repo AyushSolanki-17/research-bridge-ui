@@ -1,0 +1,78 @@
+.box {
+  overflow-x: auto;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--space-2);
+  background: var(--card);
+}
+
+.steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(6.125rem, 1fr);
+  min-width: min-content;
+}
+
+.step {
+  position: relative;
+  min-width: 0;
+  padding: 0.4375rem 0.625rem var(--space-3) var(--space-5);
+  font-size: var(--text-small);
+  line-height: 1.35;
+}
+
+.step:first-child {
+  padding-left: var(--space-4);
+}
+
+.step + .step {
+  border-left: 1px solid var(--line);
+}
+
+/* The arrow head that sits on the line to the next step. */
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: -0.3125rem;
+  width: 0.5625rem;
+  height: 0.5625rem;
+  margin-top: -0.3125rem;
+  border: solid var(--ctl2);
+  border-width: 1px 1px 0 0;
+  background: var(--card);
+  transform: rotate(45deg);
+}
+
+.kind {
+  display: block;
+  color: var(--mut);
+  font-size: var(--text-tiny);
+}
+
+.record {
+  display: block;
+  color: var(--ink);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.record:hover {
+  text-decoration: underline;
+}
+
+.missing {
+  color: var(--mut);
+  font-style: italic;
+}
+
+.current,
+.current:not(:last-child)::after {
+  background: var(--act);
+}
+
+.current .record {
+  font-weight: 600;
+}

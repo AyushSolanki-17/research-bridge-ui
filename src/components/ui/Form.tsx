@@ -1,6 +1,7 @@
 import { type ComponentProps, type ReactNode, useId } from "react";
 import { cx } from "./cx";
 import styles from "./Form.module.css";
+import { Icon } from "./Icon";
 
 /** A form, one field below the other. */
 export function Form({ className, ...rest }: ComponentProps<"form">) {
@@ -51,17 +52,29 @@ export function SelectField({ label, ...rest }: Labelled & ComponentProps<"selec
   return (
     <label className={styles.label}>
       {label}
-      <select className={styles.control} {...rest} />
+      <span className={styles.select}>
+        <select className={styles.control} {...rest} />
+        <Icon name="chevronDown" />
+      </span>
     </label>
   );
 }
 
-type ChoiceProps = ComponentProps<"input"> & { label: ReactNode; type: "checkbox" | "radio" };
+type ChoiceProps = ComponentProps<"input"> & {
+  label: ReactNode;
+  type: "checkbox" | "radio";
+  /** Draws a checkbox as a switch, for a setting that works at once. */
+  isSwitch?: boolean;
+};
 
-export function Choice({ label, ...rest }: ChoiceProps) {
+export function Choice({ label, isSwitch, ...rest }: ChoiceProps) {
   return (
     <label className={styles.choice}>
-      <input {...rest} />
+      <input
+        {...rest}
+        className={cx(isSwitch && styles.switch)}
+        role={isSwitch ? "switch" : undefined}
+      />
       <span>{label}</span>
     </label>
   );

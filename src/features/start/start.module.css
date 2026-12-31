@@ -1,0 +1,54 @@
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: var(--space-4);
+  padding: var(--space-6);
+}
+
+.choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-5) 1.125rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  text-align: left;
+}
+
+button.choice {
+  cursor: pointer;
+}
+
+button.choice:hover {
+  border-color: var(--ctl);
+  background: var(--soft);
+}
+
+.suggested {
+  border-color: var(--btn);
+  box-shadow: inset 0 0 0 1px var(--btn);
+}
+
+/* Not yet a choice: dashed, and the words say so. */
+.later {
+  border-style: dashed;
+  border-color: var(--ctl);
+}
+
+.text {
+  color: var(--mut);
+}
+
+.sample {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin: 0 var(--space-6) var(--space-6);
+  padding: var(--space-5) 1.125rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}

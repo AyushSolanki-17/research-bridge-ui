@@ -1,0 +1,10 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.missing {
+  color: var(--redt);
+  font-size: var(--text-small);
+}

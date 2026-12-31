@@ -6,7 +6,9 @@
 .crumbs {
   display: flex;
   flex-wrap: wrap;
-  padding: var(--space-3) var(--space-6);
+  align-items: center;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-6) var(--space-2) 0.875rem;
   border-bottom: 1px solid var(--line2);
   color: var(--mut);
   font-size: var(--text-small);
@@ -55,6 +57,7 @@
 .summary {
   max-width: 84ch;
   color: var(--mut);
+  overflow-wrap: anywhere;
 }
 
 .actions {
@@ -73,13 +76,6 @@
 .main {
   flex: 999 1 32rem;
   min-width: 0;
-}
-
-.aside {
-  flex: 1 1 18.75rem;
-  min-width: 0;
-  background: var(--soft);
-  border-left: 1px solid var(--line);
 }
 
 .section {
@@ -103,6 +99,12 @@
   gap: var(--space-3) var(--space-4);
 }
 
+/* Long names from the data wrap instead of pushing the page sideways. */
+.sectionTop h2,
+.section > p {
+  overflow-wrap: anywhere;
+}
+
 .count {
   color: var(--mut);
   font-weight: 400;
@@ -117,7 +119,6 @@
 }
 
 @media (max-width: 40rem) {
-  .crumbs,
   .titleRow,
   .section {
     padding-inline: var(--space-5);

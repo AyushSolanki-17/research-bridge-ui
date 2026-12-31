@@ -1,0 +1,51 @@
+"use client";
+
+import { LoadedView } from "@/components/ui/LoadedView";
+import { PageHeader, Split } from "@/components/ui/Page";
+import type { Loaded } from "@/lib/useLoaded";
+import { Repositories, ScriptKeys } from "./Connections";
+import { ArchiveSection, DeleteSection } from "./DangerSections";
+import { NameAndType } from "./NameAndType";
+import type { ProjectSettings, SettingsDetails } from "./settings";
+
+export type ProjectSettingsActions = {
+  onSave: (details: SettingsDetails) => void;
+  onConnect: () => void;
+  onDisconnect: (id: string) => void;
+  onMakeKey: () => void;
+  onRevokeKey: (id: string) => void;
+  onArchive: () => void;
+  onUnarchive: () => void;
+  onDelete: (shortName: string) => void;
+};
+
+type ProjectSettingsViewProps = ProjectSettingsActions & {
+  data: Loaded<ProjectSettings>;
+  /** A key that was just made. It is shown once. */
+  newKey?: string;
+};
+
+/** Name, type, repositories, keys for scripts, archive and delete of one project. */
+export function ProjectSettingsView({ data, newKey, ...actions }: ProjectSettingsViewProps) {
+  return (
+    <>
+      <PageHeader title="Project settings" />
+      <LoadedView data={data} label="Loading the settings…">
+        {(settings) => (
+          <Split
+            aside={
+              <>
+                <ArchiveSection settings={settings} {...actions} />
+                <DeleteSection settings={settings} onDelete={actions.onDelete} />
+              </>
+            }
+          >
+            <NameAndType settings={settings} onSave={actions.onSave} />
+            <Repositories repositories={settings.repositories} {...actions} />
+            <ScriptKeys keys={settings.keys} newKey={newKey} {...actions} />
+          </Split>
+        )}
+      </LoadedView>
+    </>
+  );
+}

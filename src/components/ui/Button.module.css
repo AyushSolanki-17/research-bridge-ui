@@ -56,6 +56,11 @@
   color: var(--redt);
 }
 
+.danger:hover {
+  border-color: var(--redl);
+  background: var(--redb);
+}
+
 .small {
   min-height: calc(var(--control-height) - 0.25rem);
   padding: 0 0.5625rem;

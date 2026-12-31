@@ -1,6 +1,9 @@
 /** Which places exist, and which of them belong to the screen that is open. */
 
-export type Place = { label: string; href: string };
+import type { IconName } from "@/components/ui/Icon";
+import type { MenuPlace } from "./menuGroups";
+
+export type Place = { label: string; href: string; icon?: IconName };
 export type Area = "home" | "projects" | "discover" | "settings";
 
 export function areaOf(path: string): Area {
@@ -16,13 +19,13 @@ export function projectIdOf(path: string): string {
   return id === "new" ? "" : id;
 }
 
-export function projectPlaces(projectId: string): Place[] {
+export function projectPlaces(projectId: string): MenuPlace[] {
   const base = `/projects/${projectId}`;
   return [
-    { label: "Overview", href: base },
-    { label: "Board", href: `${base}/board` },
-    { label: "Tickets", href: `${base}/tickets` },
-    { label: "Sprints", href: `${base}/sprints` },
+    { group: "Plan", label: "Overview", href: base, icon: "overview" },
+    { group: "Plan", label: "Board", href: `${base}/board`, icon: "board" },
+    { group: "Plan", label: "Tickets", href: `${base}/tickets`, icon: "list" },
+    { group: "Plan", label: "Sprints", href: `${base}/sprints`, icon: "sprints" },
   ];
 }
 

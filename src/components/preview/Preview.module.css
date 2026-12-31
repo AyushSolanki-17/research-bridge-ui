@@ -1,0 +1,105 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-6);
+}
+
+.sample {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(28rem, 100%), 1fr));
+  gap: var(--space-4);
+}
+
+.frame {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  color: var(--ink);
+}
+
+/* Wide parts fill the frame instead of shrinking to their content. */
+.frame > div,
+.frame > section,
+.frame > form,
+.frame > nav,
+.frame > aside {
+  align-self: stretch;
+}
+
+.mode {
+  color: var(--mut);
+  font-size: var(--text-tiny);
+}
+
+@media (max-width: 40rem) {
+  .page {
+    padding: var(--space-4);
+  }
+}
+
+.screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-6);
+  border-bottom: 1px dashed var(--ctl);
+  background: var(--soft);
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  width: 12.5rem;
+  padding: var(--space-3);
+  background: var(--bg);
+}
+
+.menus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  padding: var(--space-6);
+}
+
+/* Narrow, the menu is a strip that scrolls, as in the app. */
+@media (max-width: 56rem) {
+  .menu {
+    flex-direction: row;
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .menus {
+    padding: var(--space-4);
+  }
+
+  .menus > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+}

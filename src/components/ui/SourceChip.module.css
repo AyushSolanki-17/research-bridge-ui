@@ -1,0 +1,30 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: fit-content;
+  max-width: 100%;
+  min-height: 1.25rem;
+  padding: 0 var(--space-2);
+  border-radius: 0.25rem;
+  background: var(--blueb);
+  color: var(--bluet);
+  font-size: 0.75rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.chip svg {
+  flex: none;
+}
+
+.chip:hover {
+  text-decoration: underline;
+}
+
+@media (pointer: coarse) {
+  .chip {
+    min-height: var(--control-height);
+  }
+}

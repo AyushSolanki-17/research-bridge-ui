@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { ButtonLink } from "@/components/ui/Button";
-import { DataTable } from "@/components/ui/DataTable";
-import { Section } from "@/components/ui/Page";
-import { KeyFacts } from "@/components/ui/Rows";
-import { Tag, type Tone } from "@/components/ui/Tag";
-import { formatMoment } from "@/lib/dates";
-import { usageFacts } from "@/lib/usage";
+import { ButtonLink } from "@/components/actions/Button";
+import { DataTable } from "@/components/data/DataTable";
+import { KeyFacts } from "@/components/data/Rows";
+import { Tag, type Tone } from "@/components/data/Tag";
+import { Section } from "@/components/layout/Page";
+import { formatMoment } from "@/core/dates";
+import { usageFacts } from "@/core/usage";
 import { NotDone } from "./ReviewMain";
 import { type Attempt, changedWords, checksHeadline, type ReviewPlaces } from "./reviews";
 import styles from "./reviews.module.css";

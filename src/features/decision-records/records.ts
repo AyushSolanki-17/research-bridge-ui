@@ -1,6 +1,6 @@
 /** Why the code is the way it is: one short file for each decision. */
 
-import type { Maker } from "@/components/ui/MadeBy";
+import type { Maker } from "@/components/records/MadeBy";
 
 export type RecordState = "proposed" | "accepted" | "replaced";
 

@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { Note } from "@/components/ui/Messages";
-import { Row, Rows } from "@/components/ui/Rows";
-import { StateTag } from "@/components/ui/StateTag";
-import { Tag } from "@/components/ui/Tag";
-import { formatMoment } from "@/lib/dates";
+import { Row, Rows } from "@/components/data/Rows";
+import { Tag } from "@/components/data/Tag";
+import { Note } from "@/components/feedback/Messages";
+import { StateTag } from "@/components/records/StateTag";
+import { formatMoment } from "@/core/dates";
 import { isCorrected, nameOfRun, numbersOf, type Run } from "./experiments";
 
 /** What a person should know about a run beyond its state. */

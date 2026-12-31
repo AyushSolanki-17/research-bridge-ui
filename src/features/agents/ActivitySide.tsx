@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Section } from "@/components/ui/Page";
-import { KeyFacts } from "@/components/ui/Rows";
+import { KeyFacts } from "@/components/data/Rows";
+import { Section } from "@/components/layout/Page";
 import type { ActivityData } from "./activity";
 import type { AgentPlaces } from "./agents";
 import styles from "./agents.module.css";

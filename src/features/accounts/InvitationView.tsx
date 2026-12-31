@@ -1,10 +1,11 @@
 import { type FormEvent, useState } from "react";
-import { Button, ButtonLink } from "@/components/ui/Button";
-import { Form, TextField } from "@/components/ui/Form";
-import { ErrorMessage } from "@/components/ui/Messages";
-import { KeyFacts } from "@/components/ui/Rows";
-import { formatDayOf, formatMoment } from "@/lib/dates";
-import type { Loaded } from "@/lib/useLoaded";
+import { Button, ButtonLink } from "@/components/actions/Button";
+import { KeyFacts } from "@/components/data/Rows";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
+import { Form, TextField } from "@/components/forms/Form";
+import { ButtonRow } from "@/components/layout/Bars";
+import type { Loaded } from "@/core/api/loaded";
+import { formatDayOf, formatMoment } from "@/core/dates";
 import {
   initials,
   type OpenInvitation,
@@ -122,13 +123,13 @@ function Invitation(props: InvitationProps) {
           value={password}
           onChange={(event) => setPassword(event.target.value)}
         />
-        {error && <ErrorMessage error={error} />}
-        <div className={styles.buttons}>
+        {error && <ErrorPanel error={error} />}
+        <ButtonRow>
           <Button type="submit" variant="primary" disabled={isSaving}>
             {isSaving ? "Joining…" : "Accept and open"}
           </Button>
           {onDecline && <Button onClick={onDecline}>Decline</Button>}
-        </div>
+        </ButtonRow>
       </Form>
       <p className={styles.muted}>
         {inviter} can remove your access at any time.

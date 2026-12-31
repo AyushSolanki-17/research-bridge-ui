@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { Button, ButtonLink } from "@/components/ui/Button";
-import { type Column, DataTable } from "@/components/ui/DataTable";
-import { StateTag } from "@/components/ui/StateTag";
+import { Button, ButtonLink } from "@/components/actions/Button";
+import { type Column, DataTable } from "@/components/data/DataTable";
+import { StateTag } from "@/components/records/StateTag";
 import { type AgentPlaces, ago, since, type Task, type TaskState } from "./agents";
 import styles from "./agents.module.css";
 

@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { Icon } from "@/components/ui/Icon";
-import { Row, Rows } from "@/components/ui/Rows";
-import { SourceChip } from "@/components/ui/SourceChip";
-import { StateTag } from "@/components/ui/StateTag";
+import { Row, Rows } from "@/components/data/Rows";
+import { Icon } from "@/components/icons/Icon";
+import { SourceChip } from "@/components/records/SourceChip";
+import { StateTag } from "@/components/records/StateTag";
 import type { Proof } from "./claims";
 import styles from "./claims.module.css";
 

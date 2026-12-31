@@ -1,15 +1,16 @@
 import Link from "next/link";
-import { ButtonLink } from "@/components/ui/Button";
-import { type Column, DataTable } from "@/components/ui/DataTable";
-import { FilterMenu } from "@/components/ui/FilterMenu";
-import { Icon } from "@/components/ui/Icon";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { Note } from "@/components/ui/Messages";
-import { PageHeader, Split } from "@/components/ui/Page";
-import { StateTag } from "@/components/ui/StateTag";
-import screen from "@/components/ui/screen.module.css";
-import { formatDay } from "@/lib/dates";
-import type { Loaded } from "@/lib/useLoaded";
+import { ButtonLink } from "@/components/actions/Button";
+import { FilterMenu } from "@/components/actions/FilterMenu";
+import { type Column, DataTable } from "@/components/data/DataTable";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Note } from "@/components/feedback/Messages";
+import { Icon } from "@/components/icons/Icon";
+import { FilterBar } from "@/components/layout/Bars";
+import { PageHeader, Split } from "@/components/layout/Page";
+import screen from "@/components/layout/screen.module.css";
+import { StateTag } from "@/components/records/StateTag";
+import type { Loaded } from "@/core/api/loaded";
+import { formatDay } from "@/core/dates";
 import { RecordsSide } from "./RecordsSide";
 import type { RecordFilters, RecordRow } from "./records";
 
@@ -73,7 +74,7 @@ function Listing({ records, filters, places, onFilter }: ListingProps) {
   const shown = records.filter((record) => matches(record, filters));
   return (
     <>
-      <div className={screen.filters}>
+      <FilterBar count={<>{shown.length} records</>}>
         <FilterMenu
           name="State"
           chosen={filters.state || undefined}
@@ -96,8 +97,7 @@ function Listing({ records, filters, places, onFilter }: ListingProps) {
           choices={choices(records.map((record) => record.repository))}
           onChoose={(repository) => onFilter({ ...filters, repository: repository ?? "" })}
         />
-        <span className={`${screen.small} ${screen.end}`}>{shown.length} records</span>
-      </div>
+      </FilterBar>
       {shown.length === 0 && <Note>There is no decision record to show.</Note>}
       {shown.length > 0 && (
         <DataTable

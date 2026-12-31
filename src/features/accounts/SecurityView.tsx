@@ -1,15 +1,16 @@
 import { type FormEvent, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { DataTable } from "@/components/ui/DataTable";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { Form, TextField } from "@/components/ui/Form";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { ErrorMessage, Note } from "@/components/ui/Messages";
-import { PageHeader, Section } from "@/components/ui/Page";
-import { Row, Rows } from "@/components/ui/Rows";
-import { Tag } from "@/components/ui/Tag";
-import { formatDayOf, formatMoment } from "@/lib/dates";
-import type { Loaded } from "@/lib/useLoaded";
+import { Button } from "@/components/actions/Button";
+import { DataTable } from "@/components/data/DataTable";
+import { Row, Rows } from "@/components/data/Rows";
+import { Tag } from "@/components/data/Tag";
+import { EmptyState } from "@/components/feedback/EmptyState";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Note } from "@/components/feedback/Messages";
+import { Form, TextField } from "@/components/forms/Form";
+import { PageHeader, Section } from "@/components/layout/Page";
+import type { Loaded } from "@/core/api/loaded";
+import { formatDayOf, formatMoment } from "@/core/dates";
 import type { AccessEntry, PasswordChange, SecurityData, SignedInSession } from "./accounts";
 import styles from "./accounts.module.css";
 
@@ -192,7 +193,7 @@ function SigningIn(props: SecurityProps) {
             value={next}
             onChange={(event) => setNext(event.target.value)}
           />
-          {passwordError && <ErrorMessage error={passwordError} />}
+          {passwordError && <ErrorPanel error={passwordError} />}
           <Button type="submit">Change password</Button>
         </Form>
       )}

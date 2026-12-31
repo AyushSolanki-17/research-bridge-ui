@@ -1,16 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { ButtonLink } from "@/components/ui/Button";
-import { Icon } from "@/components/ui/Icon";
-import { LinkedRecords, type RecordGroup } from "@/components/ui/LinkedRecords";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { Note } from "@/components/ui/Messages";
-import { type Crumb, PageHeader, Section, Split } from "@/components/ui/Page";
-import { KeyFacts, Row, Rows } from "@/components/ui/Rows";
-import { StateTag } from "@/components/ui/StateTag";
-import { formatDay } from "@/lib/dates";
-import type { Loaded } from "@/lib/useLoaded";
+import { ButtonLink } from "@/components/actions/Button";
+import { KeyFacts, Row, Rows } from "@/components/data/Rows";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Note } from "@/components/feedback/Messages";
+import { Icon } from "@/components/icons/Icon";
+import { type Crumb, PageHeader, Section, Split } from "@/components/layout/Page";
+import { LinkedRecords, type RecordGroup } from "@/components/records/LinkedRecords";
+import { StateTag } from "@/components/records/StateTag";
+import type { Loaded } from "@/core/api/loaded";
+import { formatDay } from "@/core/dates";
 import type { DataSource, Experiment, HypothesisState, Run } from "./experiments";
 import styles from "./experiments.module.css";
 import { type LabelledResult, Results } from "./Results";

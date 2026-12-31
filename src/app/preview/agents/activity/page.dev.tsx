@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
-import { Note } from "@/components/ui/Messages";
+import { Note } from "@/components/feedback/Messages";
 import { ActivityView } from "@/features/agents/ActivityView";
 import { type ActivityData, NO_FILTERS } from "@/features/agents/activity";
 import { SAMPLE_ACTIVITY, SAMPLE_PLACES } from "@/features/agents/samples";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 const long: ActivityData = {
   ...SAMPLE_ACTIVITY,

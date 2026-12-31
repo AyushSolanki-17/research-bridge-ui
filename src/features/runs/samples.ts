@@ -1,6 +1,6 @@
 /** Made-up runs for the preview pages. */
 
-import type { Step } from "@/components/ui/Chain";
+import type { Step } from "@/components/records/Chain";
 import { SAMPLE_KEY } from "@/features/keys/samples";
 import type { ImportPreview, RecordData } from "./record";
 import type { CompareData, Run, RunPageData, RunResult, StoredFile } from "./runs";

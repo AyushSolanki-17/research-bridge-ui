@@ -1,7 +1,9 @@
 import { useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { SelectField } from "@/components/ui/Form";
-import { ErrorMessage, Note } from "@/components/ui/Messages";
+import { Button } from "@/components/actions/Button";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
+import { Note } from "@/components/feedback/Messages";
+import { SelectField } from "@/components/forms/Form";
+import { ButtonRow } from "@/components/layout/Bars";
 import type { ImportColumnRole, ImportPreview, ImportRow } from "./record";
 import styles from "./runs.module.css";
 
@@ -26,13 +28,13 @@ export function ImportFile(props: ImportProps) {
   return (
     <div className={styles.form}>
       {onImportTracker && (
-        <div className={styles.actions}>
+        <ButtonRow>
           {TRACKERS.map((tracker) => (
             <Button key={tracker} onClick={() => onImportTracker(tracker)}>
               {tracker}
             </Button>
           ))}
-        </div>
+        </ButtonRow>
       )}
       <label className={styles.file}>
         File: a run file, CSV or JSON lines
@@ -47,7 +49,7 @@ export function ImportFile(props: ImportProps) {
           }}
         />
       </label>
-      {importError && <ErrorMessage error={importError} />}
+      {importError && <ErrorPanel error={importError} />}
       {file && preview && (
         <Preview
           preview={preview}

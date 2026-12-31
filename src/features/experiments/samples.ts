@@ -1,7 +1,7 @@
 /** Made-up experiments for the preview pages and tests. */
 
 import { createElement } from "react";
-import { StateTag } from "@/components/ui/StateTag";
+import { StateTag } from "@/components/records/StateTag";
 
 import type { ConcludePage } from "./ConcludeView";
 import type { ExperimentRow } from "./ExperimentListView";

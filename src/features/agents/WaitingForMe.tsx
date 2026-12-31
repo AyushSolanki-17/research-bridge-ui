@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { ButtonLink } from "@/components/ui/Button";
-import { Icon } from "@/components/ui/Icon";
-import { Note } from "@/components/ui/Messages";
-import { Section } from "@/components/ui/Page";
-import { Row, Rows } from "@/components/ui/Rows";
+import { ButtonLink } from "@/components/actions/Button";
+import { Row, Rows } from "@/components/data/Rows";
+import { Note } from "@/components/feedback/Messages";
+import { Icon } from "@/components/icons/Icon";
+import { Section } from "@/components/layout/Page";
 import { type AgentPlaces, ago, type Task } from "./agents";
 import styles from "./agents.module.css";
 

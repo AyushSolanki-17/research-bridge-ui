@@ -1,7 +1,8 @@
 import { type FormEvent, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { Form, SelectField, TextAreaField, TextField } from "@/components/ui/Form";
-import { ErrorMessage, Warning } from "@/components/ui/Messages";
+import { Button } from "@/components/actions/Button";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
+import { Warning } from "@/components/feedback/Messages";
+import { Form, SelectField, TextAreaField, TextField } from "@/components/forms/Form";
 
 export type NewNote = {
   text: string;
@@ -73,7 +74,7 @@ export function NoteForm({ targets, onSave }: NoteFormProps) {
         ))}
       </SelectField>
       {isMissing && <Warning>Write the note first.</Warning>}
-      {error && <ErrorMessage error={error} />}
+      {error && <ErrorPanel error={error} />}
       <Button type="submit" variant="primary" disabled={isSaving}>
         {isSaving ? "Saving…" : "Save"}
       </Button>

@@ -1,5 +1,5 @@
-import { cx } from "@/components/ui/cx";
-import { formatMoment } from "@/lib/dates";
+import { cx } from "@/components/cx";
+import { formatMoment } from "@/core/dates";
 import { ago, type TaskState } from "./agents";
 import type { TaskDetail } from "./task";
 import styles from "./task.module.css";

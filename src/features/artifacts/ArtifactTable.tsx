@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/Button";
-import { type Column, DataTable } from "@/components/ui/DataTable";
-import { FilterMenu } from "@/components/ui/FilterMenu";
-import { Icon } from "@/components/ui/Icon";
-import { MadeBy } from "@/components/ui/MadeBy";
-import { Note } from "@/components/ui/Messages";
-import screen from "@/components/ui/screen.module.css";
-import { Tag } from "@/components/ui/Tag";
+import { FilterMenu } from "@/components/actions/FilterMenu";
+import { type Column, DataTable } from "@/components/data/DataTable";
+import { Tag } from "@/components/data/Tag";
+import { Note } from "@/components/feedback/Messages";
+import { Icon } from "@/components/icons/Icon";
+import { FilterBar, Paging } from "@/components/layout/Bars";
+import screen from "@/components/layout/screen.module.css";
+import { MadeBy } from "@/components/records/MadeBy";
 import {
   type Artifact,
   type ArtifactFilters,
@@ -34,7 +34,7 @@ const KIND_OPTIONS = Object.entries(KIND_NAMES).map(([value, { one }]) => ({ val
 
 function Filters({ list, filters, onFilter }: ArtifactTableProps) {
   return (
-    <div className={styles.filters}>
+    <FilterBar count={<>{list.total} artifacts</>}>
       <FilterMenu
         name="Kind"
         chosen={filters.kind || undefined}
@@ -53,8 +53,7 @@ function Filters({ list, filters, onFilter }: ArtifactTableProps) {
         choices={list.makers.map((name) => ({ value: name, label: name }))}
         onChoose={(made_by) => onFilter({ ...filters, made_by: made_by ?? "" })}
       />
-      <span className={styles.total}>{list.total} artifacts</span>
-    </div>
+    </FilterBar>
   );
 }
 
@@ -107,7 +106,6 @@ function columns(places: ArtifactPlaces): Column<Artifact>[] {
 /** The artifacts of one page, with filters that the server applies. */
 export function ArtifactTable(props: ArtifactTableProps) {
   const { list, places, onPage } = props;
-  const last = list.offset + list.artifacts.length;
   return (
     <>
       <Filters {...props} />
@@ -122,21 +120,12 @@ export function ArtifactTable(props: ArtifactTableProps) {
             columns={columns(places)}
             keyOf={(item) => item.id}
           />
-          <div className={styles.filters}>
-            <span className={styles.small}>{`${list.offset + 1} to ${last} of ${list.total}`}</span>
-            <span className={styles.total}>
-              <Button
-                size="small"
-                disabled={list.offset === 0}
-                onClick={() => onPage(Math.max(0, list.offset - list.page_size))}
-              >
-                Previous
-              </Button>
-              <Button size="small" disabled={last >= list.total} onClick={() => onPage(last)}>
-                Next
-              </Button>
-            </span>
-          </div>
+          <Paging
+            offset={list.offset}
+            pageSize={list.page_size}
+            total={list.total}
+            onPage={onPage}
+          />
         </>
       )}
     </>

@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Choice, ChoiceGroup } from "@/components/ui/Form";
-import { Note, Warning } from "@/components/ui/Messages";
-import { PageHeader, Section } from "@/components/ui/Page";
+import { Note, Warning } from "@/components/feedback/Messages";
+import { Choice, ChoiceGroup } from "@/components/forms/Form";
+import { PageHeader, Section } from "@/components/layout/Page";
 import styles from "./appearance.module.css";
-import { DEFAULT_THEME, loadTheme, MODES, PALETTES, saveTheme, type Theme } from "./theme";
+import { DEFAULT_THEME, loadTheme, MODES, PALETTES, saveTheme, type Theme } from "./data/theme";
 
 /** Chooses the colours of the app. */
 export function AppearanceView() {

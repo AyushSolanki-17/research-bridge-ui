@@ -1,6 +1,12 @@
 import Link from "next/link";
-import { Tag } from "@/components/ui/Tag";
-import { PRIORITY_NAMES, SIDE_NAMES, type Ticket, type TicketLink, ticketAddress } from "./ticket";
+import { Tag } from "@/components/data/Tag";
+import {
+  PRIORITY_NAMES,
+  SIDE_NAMES,
+  type Ticket,
+  type TicketLink,
+  ticketAddress,
+} from "./data/ticket";
 import styles from "./tickets.module.css";
 
 /** Short marks that a card and the ticket's page both show. Each one is also a word. */

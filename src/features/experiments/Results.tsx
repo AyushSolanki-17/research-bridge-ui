@@ -1,4 +1,4 @@
-import { Note } from "@/components/ui/Messages";
+import { Note } from "@/components/feedback/Messages";
 import { type Result, showNumber } from "./experiments";
 import styles from "./experiments.module.css";
 

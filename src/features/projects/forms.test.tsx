@@ -1,13 +1,13 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { menuGroups } from "@/components/shell/menuGroups";
-import { samplePlaces } from "@/components/shell/samples";
-import { StartView } from "@/features/start/StartView";
-import { NewProjectFormView } from "./NewProjectFormView";
-import { OverviewView } from "./OverviewView";
-import type { ProjectKind } from "./project";
-import { SAMPLE_OVERVIEWS } from "./samples";
+import { StartView } from "@/features/start";
+import { menuGroups } from "@/shell/menuGroups";
+import { samplePlaces } from "@/shell/samples";
+import type { ProjectKind } from "./data/project";
+import { SAMPLE_OVERVIEWS } from "./data/samples";
+import { NewProjectFormView } from "./new/NewProjectFormView";
+import { OverviewView } from "./project/OverviewView";
 
 function titlesOf(kind: ProjectKind) {
   render(<OverviewView data={{ status: "ready", value: SAMPLE_OVERVIEWS[kind] }} />);

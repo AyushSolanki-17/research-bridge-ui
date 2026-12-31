@@ -1,7 +1,7 @@
 /** What a person can set for one project, and for themselves. */
 
-import type { ScriptKey } from "@/features/keys/keys";
-import type { ProjectKind } from "@/features/projects/project";
+import type { ScriptKey } from "@/features/keys";
+import type { ProjectKind } from "@/features/projects";
 
 export type Repository = { id: string; name: string; detail: string };
 

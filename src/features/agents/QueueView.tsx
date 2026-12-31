@@ -1,15 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { ButtonLink } from "@/components/ui/Button";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { FilterMenu } from "@/components/ui/FilterMenu";
-import { Icon } from "@/components/ui/Icon";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { PageHeader, Split } from "@/components/ui/Page";
-import { StepPath } from "@/components/ui/StepPath";
-import { STATE_LOOKS } from "@/components/ui/states";
-import type { Loaded } from "@/lib/useLoaded";
+import { ButtonLink } from "@/components/actions/Button";
+import { FilterMenu } from "@/components/actions/FilterMenu";
+import { EmptyState } from "@/components/feedback/EmptyState";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Icon } from "@/components/icons/Icon";
+import { FilterBar } from "@/components/layout/Bars";
+import { PageHeader, Split } from "@/components/layout/Page";
+import { StepPath } from "@/components/layout/StepPath";
+import { STATE_LOOKS } from "@/components/records/states";
+import type { Loaded } from "@/core/api/loaded";
 import { type AgentPlaces, handOutSteps, type QueueData, type Task } from "./agents";
 import styles from "./agents.module.css";
 import { QueueSide } from "./QueueSide";
@@ -138,7 +139,7 @@ type TaskFiltersProps = {
 
 function TaskFilters({ tasks, shown, filters, onChoose }: TaskFiltersProps) {
   return (
-    <div className={styles.filters}>
+    <FilterBar count={`${shown} of ${tasks.length} tasks`}>
       <FilterMenu
         name="State"
         chosen={filters.state || undefined}
@@ -157,7 +158,6 @@ function TaskFilters({ tasks, shown, filters, onChoose }: TaskFiltersProps) {
         choices={optionsOf(tasks.map((task) => task.ticket.project))}
         onChoose={(project) => onChoose({ project: project ?? "" })}
       />
-      <span className={styles.total}>{`${shown} of ${tasks.length} tasks`}</span>
-    </div>
+    </FilterBar>
   );
 }

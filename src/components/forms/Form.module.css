@@ -1,0 +1,199 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 47.5rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: var(--space-4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.control {
+  width: 100%;
+  min-height: max(2rem, var(--control-height));
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--ctl);
+  border-radius: var(--radius-control);
+  background: var(--card);
+  font-size: var(--text-base);
+  font-weight: 400;
+}
+
+/* A smaller size makes iOS zoom into the field. */
+@media (pointer: coarse) {
+  .control {
+    font-size: 1rem;
+  }
+}
+
+.control:hover {
+  border-color: var(--ink2);
+}
+
+.area {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.hint {
+  color: var(--mut);
+  font-size: 0.75rem;
+}
+
+.choice {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  min-height: 1.5rem;
+  cursor: pointer;
+}
+
+.choice input {
+  appearance: none;
+  display: inline-grid;
+  flex: none;
+  place-content: center;
+  width: 1rem;
+  height: 1rem;
+  margin: 0.125rem 0 0;
+  border: 1.5px solid var(--ctl);
+  border-radius: 0.25rem;
+  background: var(--card);
+  cursor: pointer;
+}
+
+/* The tick, drawn so that it follows the colours. */
+.choice input::before {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  background: var(--btnt);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  transform: scale(0);
+}
+
+.choice input:checked {
+  border-color: var(--btn);
+  background: var(--btn);
+}
+
+.choice input:checked::before {
+  transform: scale(1);
+}
+
+.choice input:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.choice input[type="radio"] {
+  border-radius: 50%;
+}
+
+.choice input[type="radio"]::before {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  clip-path: none;
+}
+
+.choice input.switch {
+  position: relative;
+  display: block;
+  width: 1.875rem;
+  height: 1.0625rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ctl);
+}
+
+.choice input.switch::before {
+  position: absolute;
+  top: 0.125rem;
+  left: 0.125rem;
+  width: 0.8125rem;
+  height: 0.8125rem;
+  border-radius: 50%;
+  background: var(--knob);
+  clip-path: none;
+  transform: none;
+}
+
+.choice input.switch:checked {
+  background: var(--green);
+}
+
+.choice input.switch:checked::before {
+  left: 0.9375rem;
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.group legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.select {
+  position: relative;
+  display: block;
+}
+
+.select select {
+  appearance: none;
+  padding-right: 2rem;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.select svg {
+  position: absolute;
+  top: 50%;
+  right: 0.5625rem;
+  transform: translateY(-50%);
+  color: var(--ink2);
+  pointer-events: none;
+}
+
+.error {
+  color: var(--redt);
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+
+.control[aria-invalid="true"] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 1px var(--red);
+}
+
+.group > .error {
+  flex-basis: 100%;
+}

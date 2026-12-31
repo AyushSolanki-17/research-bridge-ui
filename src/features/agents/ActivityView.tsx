@@ -1,12 +1,13 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/Button";
-import { type Column, DataTable } from "@/components/ui/DataTable";
-import { Icon, type IconName } from "@/components/ui/Icon";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { Note } from "@/components/ui/Messages";
-import { PageHeader, Split } from "@/components/ui/Page";
-import { Tag, type Tone } from "@/components/ui/Tag";
-import type { Loaded } from "@/lib/useLoaded";
+import { Button } from "@/components/actions/Button";
+import { type Column, DataTable } from "@/components/data/DataTable";
+import { Tag, type Tone } from "@/components/data/Tag";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Note } from "@/components/feedback/Messages";
+import { Icon, type IconName } from "@/components/icons/Icon";
+import { Paging } from "@/components/layout/Bars";
+import { PageHeader, Split } from "@/components/layout/Page";
+import type { Loaded } from "@/core/api/loaded";
 import { ActivityFilterBar } from "./ActivityFilterBar";
 import { ActivitySide } from "./ActivitySide";
 import type { Activity, ActivityData, ActivityFilters, ActivityResult } from "./activity";
@@ -93,7 +94,6 @@ const COLUMNS: Column<Activity>[] = [
 
 function Entries({ log, onPage }: { log: ActivityData; onPage: (offset: number) => void }) {
   if (log.entries.length === 0) return <Note>No agent call matches.</Note>;
-  const last = log.offset + log.entries.length;
   return (
     <>
       <DataTable
@@ -102,21 +102,7 @@ function Entries({ log, onPage }: { log: ActivityData; onPage: (offset: number) 
         columns={COLUMNS}
         keyOf={(entry) => entry.id}
       />
-      <div className={styles.filters}>
-        <span className={styles.small}>{`${log.offset + 1} to ${last} of ${log.total}`}</span>
-        <span className={styles.total}>
-          <Button
-            size="small"
-            disabled={log.offset === 0}
-            onClick={() => onPage(Math.max(0, log.offset - log.page_size))}
-          >
-            Previous
-          </Button>
-          <Button size="small" disabled={last >= log.total} onClick={() => onPage(last)}>
-            Next
-          </Button>
-        </span>
-      </div>
+      <Paging offset={log.offset} pageSize={log.page_size} total={log.total} onPage={onPage} />
     </>
   );
 }

@@ -1,10 +1,10 @@
 "use client";
 
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
+import type { Loaded } from "@/core/api/loaded";
 import { type PaperPage, PaperView } from "@/features/library/PaperView";
 import { SAMPLE_CRUMBS, SAMPLE_PAPER, UNKNOWN_PAPER } from "@/features/library/samples";
-import type { Loaded } from "@/lib/useLoaded";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 const LONG: PaperPage = {
   ...SAMPLE_PAPER,

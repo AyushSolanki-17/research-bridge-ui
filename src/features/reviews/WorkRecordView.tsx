@@ -1,15 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { FilterMenu } from "@/components/ui/FilterMenu";
-import { Icon } from "@/components/ui/Icon";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { PageHeader } from "@/components/ui/Page";
-import { ReportedByAgent } from "@/components/ui/ReportedByAgent";
-import { formatDay } from "@/lib/dates";
-import type { Loaded } from "@/lib/useLoaded";
+import { Button } from "@/components/actions/Button";
+import { FilterMenu } from "@/components/actions/FilterMenu";
+import { EmptyState } from "@/components/feedback/EmptyState";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Icon } from "@/components/icons/Icon";
+import { FilterBar } from "@/components/layout/Bars";
+import { PageHeader } from "@/components/layout/Page";
+import { ReportedByAgent } from "@/components/records/ReportedByAgent";
+import type { Loaded } from "@/core/api/loaded";
+import { formatDay } from "@/core/dates";
 import { ATTEMPT_WORDS, AttemptSection } from "./AttemptSection";
 import type { Attempt, ReviewPlaces, WorkRecord } from "./reviews";
 import styles from "./reviews.module.css";
@@ -74,7 +75,7 @@ function Attempts({ attempts, places }: { attempts: Attempt[]; places: ReviewPla
   const choose = (part: Partial<Filters>) => setFilters({ ...filters, ...part });
   return (
     <>
-      <div className={styles.filters}>
+      <FilterBar count={attempts.length === 1 ? "1 try" : `${attempts.length} tries`}>
         <FilterMenu
           name="Agent"
           chosen={filters.agent || undefined}
@@ -96,10 +97,7 @@ function Attempts({ attempts, places }: { attempts: Attempt[]; places: ReviewPla
           choices={optionsOf(attempts.map(dayOf), formatDay)}
           onChoose={(date) => choose({ date: date ?? "" })}
         />
-        <span className={styles.total}>
-          {attempts.length === 1 ? "1 try" : `${attempts.length} tries`}
-        </span>
-      </div>
+      </FilterBar>
       {shown.length === 0 && <p className={styles.line}>No try matches these filters.</p>}
       {shown.map((attempt) => (
         <AttemptSection

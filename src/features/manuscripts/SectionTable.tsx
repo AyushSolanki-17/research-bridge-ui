@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/Button";
-import { DataTable } from "@/components/ui/DataTable";
-import { Icon } from "@/components/ui/Icon";
-import { StateTag } from "@/components/ui/StateTag";
-import { formatDay } from "@/lib/dates";
+import { Button } from "@/components/actions/Button";
+import { DataTable } from "@/components/data/DataTable";
+import { Icon } from "@/components/icons/Icon";
+import { StateTag } from "@/components/records/StateTag";
+import { formatDay } from "@/core/dates";
 import type { Author, Section } from "./manuscripts";
 import styles from "./manuscripts.module.css";
 

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Section } from "@/components/ui/Page";
+import { Section } from "@/components/layout/Page";
 import styles from "./artifacts.module.css";
 import type { Template } from "./templates";
 

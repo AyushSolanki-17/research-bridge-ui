@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { useState } from "react";
-import { Button, ButtonLink } from "@/components/ui/Button";
-import { DataTable } from "@/components/ui/DataTable";
-import { Dialog } from "@/components/ui/Dialog";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { SelectField } from "@/components/ui/Form";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { PageHeader } from "@/components/ui/Page";
-import { formatDayOf } from "@/lib/dates";
-import type { Loaded } from "@/lib/useLoaded";
+import { Button, ButtonLink } from "@/components/actions/Button";
+import { DataTable } from "@/components/data/DataTable";
+import { Dialog } from "@/components/feedback/Dialog";
+import { EmptyState } from "@/components/feedback/EmptyState";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { SelectField } from "@/components/forms/Form";
+import { FilterBar } from "@/components/layout/Bars";
+import { PageHeader } from "@/components/layout/Page";
+import type { Loaded } from "@/core/api/loaded";
+import { formatDayOf } from "@/core/dates";
 import { fileKind, fileSize, type StoredFile } from "./runs";
 import styles from "./runs.module.css";
 
@@ -76,7 +77,13 @@ function Files({ files, onOpen }: FilesProps) {
   const total = shown.reduce((sum, file) => sum + file.size, 0);
   return (
     <>
-      <div className={styles.filters}>
+      <FilterBar
+        count={
+          <>
+            {shown.length} {shown.length === 1 ? "file" : "files"}, {fileSize(total)}
+          </>
+        }
+      >
         {FILTERS.map(({ name, label, textOf }) => (
           <SelectField
             key={name}
@@ -90,10 +97,7 @@ function Files({ files, onOpen }: FilesProps) {
             ))}
           </SelectField>
         ))}
-        <span className={styles.total}>
-          {shown.length} {shown.length === 1 ? "file" : "files"}, {fileSize(total)}
-        </span>
-      </div>
+      </FilterBar>
       <DataTable
         label="Files"
         items={shown}

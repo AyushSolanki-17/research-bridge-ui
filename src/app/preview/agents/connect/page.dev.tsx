@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
 import { ConnectView } from "@/features/agents/ConnectView";
 import type { ConnectData } from "@/features/agents/connect";
 import { SAMPLE_CONNECT, SAMPLE_PLACES } from "@/features/agents/samples";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 const long: ConnectData = {
   projects: [{ id: "long", label: LONG_TEXT }],

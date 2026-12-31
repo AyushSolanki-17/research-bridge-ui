@@ -1,14 +1,16 @@
 import { type FormEvent, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { CopyBox } from "@/components/ui/CopyBox";
-import { Dialog } from "@/components/ui/Dialog";
-import { Form, TextField } from "@/components/ui/Form";
-import { Icon } from "@/components/ui/Icon";
-import { ErrorMessage, Note } from "@/components/ui/Messages";
-import { Section } from "@/components/ui/Page";
-import { Row, Rows } from "@/components/ui/Rows";
-import { Tag } from "@/components/ui/Tag";
-import { formatDay, formatMoment } from "@/lib/dates";
+import { Button } from "@/components/actions/Button";
+import { CopyBox } from "@/components/actions/CopyBox";
+import { Row, Rows } from "@/components/data/Rows";
+import { Tag } from "@/components/data/Tag";
+import { Dialog } from "@/components/feedback/Dialog";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
+import { Note } from "@/components/feedback/Messages";
+import { Form, TextField } from "@/components/forms/Form";
+import { Icon } from "@/components/icons/Icon";
+import { ButtonRow } from "@/components/layout/Bars";
+import { Section } from "@/components/layout/Page";
+import { formatDay, formatMoment } from "@/core/dates";
 import {
   dayOf,
   daysFrom,
@@ -60,7 +62,7 @@ export function KeySection(props: KeySectionProps) {
           </Rows>
         </div>
       )}
-      {error && <ErrorMessage error={error} />}
+      {error && <ErrorPanel error={error} />}
       {isMaking ? (
         <MakeKeyForm
           onMake={(request) => {
@@ -156,12 +158,12 @@ function MakeKeyForm({ onMake, onCancel }: MakeKeyFormProps) {
         onChange={(event) => setEndsOn(event.target.value)}
       />
       {problem && <p role="alert">{problem}</p>}
-      <div className={styles.actions}>
+      <ButtonRow>
         <Button type="submit" variant="primary">
           Make the key
         </Button>
         <Button onClick={onCancel}>Cancel</Button>
-      </div>
+      </ButtonRow>
     </Form>
   );
 }

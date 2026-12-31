@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
-import { Note } from "@/components/ui/Messages";
+import { Note } from "@/components/feedback/Messages";
 import { handOutSteps } from "@/features/agents/agents";
 import { SAMPLE_PLACES } from "@/features/agents/samples";
 import { CodeView } from "@/features/code/CodeView";
 import type { CodeData } from "@/features/code/code";
 import { SAMPLE_CODE, STALE_CODE } from "@/features/code/samples";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 const steps = handOutSteps({
   ...SAMPLE_PLACES,

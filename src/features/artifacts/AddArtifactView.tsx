@@ -1,12 +1,12 @@
 "use client";
 
 import { type FormEvent, useId, useState } from "react";
-import { Button, ButtonLink } from "@/components/ui/Button";
-import { Icon } from "@/components/ui/Icon";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { PageHeader, Split } from "@/components/ui/Page";
-import { Tabs } from "@/components/ui/Tabs";
-import type { Loaded } from "@/lib/useLoaded";
+import { Button, ButtonLink } from "@/components/actions/Button";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Icon } from "@/components/icons/Icon";
+import { PageHeader, Split } from "@/components/layout/Page";
+import { Tabs } from "@/components/layout/Tabs";
+import type { Loaded } from "@/core/api/loaded";
 import { AboutSide } from "./AboutSide";
 import { AgentWay, GithubWay, LinkWay, UploadWay } from "./AddWays";
 import type { AddData, NewArtifact, Refusal, Way } from "./add";

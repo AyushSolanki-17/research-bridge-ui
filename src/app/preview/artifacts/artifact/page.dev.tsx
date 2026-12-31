@@ -1,9 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
-import { Note } from "@/components/ui/Messages";
+import { Note } from "@/components/feedback/Messages";
 import { ArtifactView } from "@/features/artifacts/ArtifactView";
 import type { ArtifactDetail } from "@/features/artifacts/artifacts";
 import {
@@ -12,6 +10,8 @@ import {
   SAMPLE_ARTIFACT_PLACES,
   SAMPLE_DETAIL,
 } from "@/features/artifacts/samples";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 const long: ArtifactDetail = {
   ...MISSING_DETAIL,

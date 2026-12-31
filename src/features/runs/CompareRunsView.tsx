@@ -1,17 +1,18 @@
 import Link from "next/link";
 import { useState } from "react";
-import { Button, ButtonLink } from "@/components/ui/Button";
-import { type Column, DataTable } from "@/components/ui/DataTable";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { Choice } from "@/components/ui/Form";
-import { Icon } from "@/components/ui/Icon";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { Menu } from "@/components/ui/Menu";
-import { Note } from "@/components/ui/Messages";
-import { PageHeader, Section } from "@/components/ui/Page";
-import { Tabs } from "@/components/ui/Tabs";
-import { Tag } from "@/components/ui/Tag";
-import type { Loaded } from "@/lib/useLoaded";
+import { Button, ButtonLink } from "@/components/actions/Button";
+import { Menu } from "@/components/actions/Menu";
+import { type Column, DataTable } from "@/components/data/DataTable";
+import { Tag } from "@/components/data/Tag";
+import { EmptyState } from "@/components/feedback/EmptyState";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Note } from "@/components/feedback/Messages";
+import { Choice } from "@/components/forms/Form";
+import { Icon } from "@/components/icons/Icon";
+import { PageHeader, Section } from "@/components/layout/Page";
+import { Tabs } from "@/components/layout/Tabs";
+import { VisuallyHidden } from "@/components/VisuallyHidden";
+import type { Loaded } from "@/core/api/loaded";
 import { RunChart } from "./RunChart";
 import { RunState, SourceTag } from "./RunStatus";
 import { type CompareData, isNotRepeatable, type Run, shortHash, withUnit } from "./runs";
@@ -187,7 +188,7 @@ function columnsOf({ data, names, chosen, hrefOf, toggle }: ColumnParts): Column
         <span className={styles.runCell}>
           <Choice
             type="checkbox"
-            label={<span className={styles.hidden}>Choose Run {run.number}</span>}
+            label={<VisuallyHidden>Choose Run {run.number}</VisuallyHidden>}
             checked={run.state !== "not_valid" && chosen.includes(run.id)}
             disabled={run.state === "not_valid"}
             onChange={() => toggle(run.id)}

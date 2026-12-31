@@ -1,16 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { Button, ButtonLink } from "@/components/ui/Button";
-import { type Column, DataTable } from "@/components/ui/DataTable";
-import { SelectField } from "@/components/ui/Form";
-import { Icon } from "@/components/ui/Icon";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { Note } from "@/components/ui/Messages";
-import { PageHeader } from "@/components/ui/Page";
-import screen from "@/components/ui/screen.module.css";
-import { Tag } from "@/components/ui/Tag";
-import type { Loaded } from "@/lib/useLoaded";
+import { Button, ButtonLink } from "@/components/actions/Button";
+import { type Column, DataTable } from "@/components/data/DataTable";
+import { Tag } from "@/components/data/Tag";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Note } from "@/components/feedback/Messages";
+import { SelectField } from "@/components/forms/Form";
+import { Icon } from "@/components/icons/Icon";
+import { FilterBar } from "@/components/layout/Bars";
+import { PageHeader } from "@/components/layout/Page";
+import screen from "@/components/layout/screen.module.css";
+import type { Loaded } from "@/core/api/loaded";
 import {
   type Choice,
   choiceOf,
@@ -71,7 +72,7 @@ function Preview({ preview, source, cancelHref, onSource, onImport, onFix }: Pre
           </>
         }
       />
-      <div className={screen.filters}>
+      <FilterBar>
         {SOURCES.map(([value, label]) => (
           <Button
             key={value}
@@ -83,7 +84,7 @@ function Preview({ preview, source, cancelHref, onSource, onImport, onFix }: Pre
             {label}
           </Button>
         ))}
-      </div>
+      </FilterBar>
       <ul className={screen.counts}>
         {Object.entries(preview.counts).map(([found, number]) => (
           <li key={found}>

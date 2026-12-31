@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { useState } from "react";
-import { SelectField } from "@/components/ui/Form";
-import { ErrorMessage } from "@/components/ui/Messages";
-import { Section } from "@/components/ui/Page";
-import { KeyFacts } from "@/components/ui/Rows";
+import { KeyFacts } from "@/components/data/Rows";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
+import { SelectField } from "@/components/forms/Form";
+import { Section } from "@/components/layout/Page";
 import { licenceOf, type Paper } from "./library";
 
 type PaperSidesProps = {
@@ -53,7 +53,7 @@ export function PaperSides({ paper, questions, onLinkQuestion }: PaperSidesProps
           </option>
         ))}
       </SelectField>
-      {error && <ErrorMessage error={error} />}
+      {error && <ErrorPanel error={error} />}
     </Section>
   );
 }

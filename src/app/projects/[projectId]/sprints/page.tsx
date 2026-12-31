@@ -1,6 +1,6 @@
-import { SprintsView } from "@/features/sprints/SprintsView";
+import { SprintsPage } from "@/features/sprints/list/SprintsPage";
 
 export default async function Page({ params }: PageProps<"/projects/[projectId]/sprints">) {
   const { projectId } = await params;
-  return <SprintsView key={projectId} projectId={projectId} />;
+  return <SprintsPage key={projectId} projectId={projectId} />;
 }

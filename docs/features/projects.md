@@ -4,13 +4,13 @@ A person sees every project, creates one, and keeps its goal, parts and mileston
 
 | Address | Screen |
 |---|---|
-| `/projects` | [`ProjectsView`](../../src/features/projects/ProjectsView.tsx): each project with its next deadline |
-| `/projects/new` | [`NewProjectView`](../../src/features/projects/NewProjectView.tsx) |
-| `/projects/<id>` | [`ProjectView`](../../src/features/projects/ProjectView.tsx) with [`Milestones`](../../src/features/projects/Milestones.tsx) |
+| `/projects` | [`ProjectsView`](../../src/features/projects/list/ProjectsView.tsx): each project with its next deadline |
+| `/projects/new` | [`NewProjectView`](../../src/features/projects/new/NewProjectView.tsx) |
+| `/projects/<id>` | [`ProjectView`](../../src/features/projects/project/ProjectView.tsx) with [`Milestones`](../../src/features/projects/project/Milestones.tsx) |
 
 ## How it works
 
-A screen loads with `useLoaded`. A change goes through `useAction` to [`api.ts`](../../src/features/projects/api.ts). The server answers with the whole project, and the screen shows that answer. When it refuses, its message is shown and what was typed stays.
+Each page uses the hooks in [`queries.ts`](../../src/features/projects/data/queries.ts). The server answers a change with the whole project, and every part that shows it gets that answer. When it refuses, its message is shown and what was typed stays. Deleting a milestone asks first.
 
 ## Rules and limits
 

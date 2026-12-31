@@ -1,8 +1,8 @@
 import { type FormEvent, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { Dialog } from "@/components/ui/Dialog";
-import { Form, TextField } from "@/components/ui/Form";
-import { Section } from "@/components/ui/Page";
+import { Button } from "@/components/actions/Button";
+import { Dialog } from "@/components/feedback/Dialog";
+import { Form, TextField } from "@/components/forms/Form";
+import { Section } from "@/components/layout/Page";
 import type { ProjectSettings } from "./settings";
 
 type ArchiveSectionProps = {

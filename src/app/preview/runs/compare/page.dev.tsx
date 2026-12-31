@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
-import { Note } from "@/components/ui/Messages";
+import { Note } from "@/components/feedback/Messages";
 import { CompareRunsView } from "@/features/runs/CompareRunsView";
 import type { CompareData } from "@/features/runs/runs";
 import { FORTY_RUNS, FULL_COMPARE, SAMPLE_COMPARE } from "@/features/runs/samples";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 export default function ComparePreview() {
   const [last, setLast] = useState("");

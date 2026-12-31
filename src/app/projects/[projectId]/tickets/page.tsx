@@ -1,6 +1,6 @@
-import { TicketListView } from "@/features/tickets/TicketListView";
+import { TicketListPage } from "@/features/tickets/list/TicketListPage";
 
 export default async function Page({ params }: PageProps<"/projects/[projectId]/tickets">) {
   const { projectId } = await params;
-  return <TicketListView key={projectId} projectId={projectId} />;
+  return <TicketListPage key={projectId} projectId={projectId} />;
 }

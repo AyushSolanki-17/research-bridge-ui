@@ -1,11 +1,11 @@
 "use client";
 
-import { AgentBlock } from "@/components/ui/AgentBlock";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { PageHeader, Split } from "@/components/ui/Page";
-import { Tag } from "@/components/ui/Tag";
-import { DecisionStrip, WhyStrip } from "@/components/ui/Trail";
-import type { Loaded } from "@/lib/useLoaded";
+import { Tag } from "@/components/data/Tag";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { PageHeader, Split } from "@/components/layout/Page";
+import { AgentBlock } from "@/components/records/AgentBlock";
+import { DecisionStrip, WhyStrip } from "@/components/records/Trail";
+import type { Loaded } from "@/core/api/loaded";
 import { AnswerSection } from "./AnswerSection";
 import type { AgentPlaces } from "./agents";
 import { QuestionSide } from "./QuestionSide";

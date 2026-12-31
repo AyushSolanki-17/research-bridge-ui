@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
-import { Note } from "@/components/ui/Messages";
+import { Note } from "@/components/feedback/Messages";
 import type { InvitationRequest, NewInvitation, PeopleData } from "@/features/accounts/accounts";
 import { PeopleView } from "@/features/accounts/PeopleView";
 import { FULL_PEOPLE, SAMPLE_PEOPLE } from "@/features/accounts/samples";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 export default function PeoplePreview() {
   const [last, setLast] = useState("");

@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { CopyBox } from "@/components/ui/CopyBox";
-import { TextAreaField } from "@/components/ui/Form";
-import { Icon } from "@/components/ui/Icon";
-import { Section } from "@/components/ui/Page";
-import screen from "@/components/ui/screen.module.css";
+import { Button } from "@/components/actions/Button";
+import { CopyBox } from "@/components/actions/CopyBox";
+import { TextAreaField } from "@/components/forms/Form";
+import { Icon } from "@/components/icons/Icon";
+import { Section } from "@/components/layout/Page";
+import screen from "@/components/layout/screen.module.css";
 import type { DecisionRecord } from "./records";
 
 export type RecordDecisionActions = {

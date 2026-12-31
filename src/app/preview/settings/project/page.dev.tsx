@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
-import { Note } from "@/components/ui/Messages";
+import { Note } from "@/components/feedback/Messages";
 import type { NewKey } from "@/features/keys/keys";
 import { NEW_KEY } from "@/features/keys/samples";
 import { ProjectSettingsView } from "@/features/settings/ProjectSettingsView";
 import { SAMPLE_SETTINGS } from "@/features/settings/samples";
 import type { ProjectSettings } from "@/features/settings/settings";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 const LONG: ProjectSettings = {
   ...SAMPLE_SETTINGS,

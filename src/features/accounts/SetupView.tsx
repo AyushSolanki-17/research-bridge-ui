@@ -1,8 +1,9 @@
 import { type FormEvent, useState } from "react";
-import { Button, ButtonLink } from "@/components/ui/Button";
-import { Form, TextField } from "@/components/ui/Form";
-import { ErrorMessage, Note } from "@/components/ui/Messages";
-import type { Loaded } from "@/lib/useLoaded";
+import { Button, ButtonLink } from "@/components/actions/Button";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
+import { Note } from "@/components/feedback/Messages";
+import { Form, TextField } from "@/components/forms/Form";
+import type { Loaded } from "@/core/api/loaded";
 import type { Session, SetupDetails } from "./accounts";
 import styles from "./accounts.module.css";
 import { SignedOutFrame } from "./SignedOutFrame";
@@ -74,7 +75,7 @@ function Setup({ session, error, isSaving, signInHref, onSetup }: SetupProps) {
         hint="At least 12 characters."
         {...field("password")}
       />
-      {error && <ErrorMessage error={error} />}
+      {error && <ErrorPanel error={error} />}
       <Button type="submit" variant="primary" className={styles.full} disabled={isSaving}>
         {isSaving ? "Creating…" : "Create the owner account"}
       </Button>

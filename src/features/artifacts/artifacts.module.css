@@ -40,23 +40,6 @@
   min-width: 0;
 }
 
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-6);
-  border-bottom: 1px solid var(--line);
-}
-
-.total {
-  display: flex;
-  gap: var(--space-3);
-  margin-left: auto;
-  color: var(--mut);
-  font-size: var(--text-small);
-}
-
 .small {
   color: var(--mut);
   font-size: var(--text-small);
@@ -74,12 +57,6 @@
 .stacked small {
   color: var(--mut);
   font-size: var(--text-small);
-}
-
-.buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
 }
 
 .note {
@@ -192,7 +169,6 @@ section > .note {
 }
 
 @media (max-width: 40rem) {
-  .filters,
   .note,
   .problem {
     padding-inline: var(--space-5);

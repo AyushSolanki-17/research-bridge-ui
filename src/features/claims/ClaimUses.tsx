@@ -1,9 +1,9 @@
-import { LinkedRecords, type RecordGroup } from "@/components/ui/LinkedRecords";
-import { Note } from "@/components/ui/Messages";
-import { Section } from "@/components/ui/Page";
-import { Row, Rows } from "@/components/ui/Rows";
-import { StateTag } from "@/components/ui/StateTag";
-import { formatMoment } from "@/lib/dates";
+import { Row, Rows } from "@/components/data/Rows";
+import { Note } from "@/components/feedback/Messages";
+import { Section } from "@/components/layout/Page";
+import { LinkedRecords, type RecordGroup } from "@/components/records/LinkedRecords";
+import { StateTag } from "@/components/records/StateTag";
+import { formatMoment } from "@/core/dates";
 import type { ClaimUse, ClaimWithHistory } from "./claims";
 
 const KINDS: [ClaimUse["kind"], string, (id: string) => string][] = [

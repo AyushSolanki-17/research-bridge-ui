@@ -1,11 +1,11 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Button } from "@/components/ui/Button";
-import { cx } from "@/components/ui/cx";
-import { Icon, type IconName } from "@/components/ui/Icon";
-import { PageHeader } from "@/components/ui/Page";
-import type { ProjectKind } from "@/features/projects/project";
+import { Button } from "@/components/actions/Button";
+import { cx } from "@/components/cx";
+import { Icon, type IconName } from "@/components/icons/Icon";
+import { PageHeader } from "@/components/layout/Page";
+import type { ProjectKind } from "@/features/projects";
 import styles from "./start.module.css";
 
 const CHOICES: { kind: ProjectKind; title: string; text: string; icon: IconName }[] = [

@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { ButtonLink } from "@/components/ui/Button";
-import { Note } from "@/components/ui/Messages";
-import { Section } from "@/components/ui/Page";
-import { Row, Rows } from "@/components/ui/Rows";
-import { type StateOf, StateTag } from "@/components/ui/StateTag";
-import { formatDay } from "@/lib/dates";
+import { ButtonLink } from "@/components/actions/Button";
+import { Row, Rows } from "@/components/data/Rows";
+import { Note } from "@/components/feedback/Messages";
+import { Section } from "@/components/layout/Page";
+import { type StateOf, StateTag } from "@/components/records/StateTag";
+import { formatDay } from "@/core/dates";
 import type { Decision, Linked, Paths } from "./research";
 
 /** A linked record with its state, such as a running experiment. */

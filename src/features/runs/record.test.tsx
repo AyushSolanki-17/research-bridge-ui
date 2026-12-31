@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { daysFrom, KEY_DAYS, keyEnd } from "@/features/keys/keys";
+import { daysFrom, KEY_DAYS, keyEnd } from "@/features/keys";
 import { ENDING_KEY } from "@/features/keys/samples";
 import { RecordRunView } from "./RecordRunView";
 import type { RecordData } from "./record";

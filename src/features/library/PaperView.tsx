@@ -2,18 +2,20 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { Dialog } from "@/components/ui/Dialog";
-import { FilterMenu } from "@/components/ui/FilterMenu";
-import { Icon } from "@/components/ui/Icon";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { MadeBy } from "@/components/ui/MadeBy";
-import { ErrorMessage, Note as Quiet } from "@/components/ui/Messages";
-import { type Crumb, PageHeader, Section, Split } from "@/components/ui/Page";
-import { SourceChip } from "@/components/ui/SourceChip";
-import { Tag } from "@/components/ui/Tag";
-import { formatDay } from "@/lib/dates";
-import type { Loaded } from "@/lib/useLoaded";
+import { Button } from "@/components/actions/Button";
+import { FilterMenu } from "@/components/actions/FilterMenu";
+import { Tag } from "@/components/data/Tag";
+import { Dialog } from "@/components/feedback/Dialog";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Note as Quiet } from "@/components/feedback/Messages";
+import { Icon } from "@/components/icons/Icon";
+import { FilterBar } from "@/components/layout/Bars";
+import { type Crumb, PageHeader, Section, Split } from "@/components/layout/Page";
+import { MadeBy } from "@/components/records/MadeBy";
+import { SourceChip } from "@/components/records/SourceChip";
+import type { Loaded } from "@/core/api/loaded";
+import { formatDay } from "@/core/dates";
 import { type Note, notesIn, type Paper, titleOf } from "./library";
 import styles from "./library.module.css";
 import { type NewNote, NoteForm } from "./NoteForm";
@@ -122,17 +124,14 @@ function Notes({ page }: { page: PaperPage }) {
   const shown = page.notes.filter((row) => !linked || linkOf(row)?.id === linked);
   return (
     <>
-      <div className={styles.filters}>
+      <FilterBar count={notesIn(shown.length)}>
         <FilterMenu
           name="Linked to"
           choices={used.map(({ id, label }) => ({ value: id, label }))}
           chosen={linked}
           onChoose={setLinked}
         />
-        <span className={styles.quiet} role="status">
-          {notesIn(shown.length)}
-        </span>
-      </div>
+      </FilterBar>
       {shown.map((row) => {
         const { note, author } = row;
         const link = linkOf(row);
@@ -188,7 +187,7 @@ function RemoveDialog({ page, onRemove, onClose }: RemoveProps) {
           ? "It has no notes. You can add it again by its DOI."
           : `${notesIn(count)} on it ${count === 1 ? "is" : "are"} removed with it.`}
       </p>
-      {error && <ErrorMessage error={error} />}
+      {error && <ErrorPanel error={error} />}
       <Button variant="danger" onClick={remove}>
         {count === 0 ? "Remove paper" : `Remove paper and ${notesIn(count)}`}
       </Button>

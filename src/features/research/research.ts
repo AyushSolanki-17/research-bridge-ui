@@ -1,7 +1,7 @@
 /** Questions, hypotheses and decisions, with the records linked to them. */
 
-import type { Source } from "@/components/ui/SourceChip";
-import type { STATE_LOOKS } from "@/components/ui/states";
+import type { Source } from "@/components/records/SourceChip";
+import type { STATE_LOOKS } from "@/components/records/states";
 
 export type QuestionState = keyof typeof STATE_LOOKS.question;
 export type HypothesisState = keyof typeof STATE_LOOKS.hypothesis;

@@ -1,7 +1,8 @@
-import { Button, ButtonLink } from "@/components/ui/Button";
-import { Section } from "@/components/ui/Page";
-import { StateTag } from "@/components/ui/StateTag";
-import { formatDay } from "@/lib/dates";
+import { Button, ButtonLink } from "@/components/actions/Button";
+import { ButtonRow } from "@/components/layout/Bars";
+import { Section } from "@/components/layout/Page";
+import { StateTag } from "@/components/records/StateTag";
+import { formatDay } from "@/core/dates";
 import { type Claim, changedProofs, FLAG_ADVICE, type Proof } from "./claims";
 import styles from "./claims.module.css";
 import type { Targets } from "./ProofList";
@@ -64,7 +65,7 @@ export function Attention(props: AttentionProps) {
       {changed.length > 0 && (
         <>
           <Values proofs={changed} targets={targets} showsOld />
-          <div className={styles.actions}>
+          <ButtonRow>
             <Button size="small" onClick={onReword}>
               Reword the claim
             </Button>
@@ -80,7 +81,7 @@ export function Attention(props: AttentionProps) {
                 See the correction
               </ButtonLink>
             )}
-          </div>
+          </ButtonRow>
         </>
       )}
     </Section>

@@ -1,13 +1,14 @@
 import { useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { CopyBox } from "@/components/ui/CopyBox";
-import { DataTable } from "@/components/ui/DataTable";
-import { Dialog } from "@/components/ui/Dialog";
-import { Choice, TextField } from "@/components/ui/Form";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { PageHeader, Section } from "@/components/ui/Page";
-import { formatDayOf, formatMoment } from "@/lib/dates";
-import type { Loaded } from "@/lib/useLoaded";
+import { Button } from "@/components/actions/Button";
+import { CopyBox } from "@/components/actions/CopyBox";
+import { DataTable } from "@/components/data/DataTable";
+import { Dialog } from "@/components/feedback/Dialog";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Choice, TextField } from "@/components/forms/Form";
+import { ButtonRow } from "@/components/layout/Bars";
+import { PageHeader, Section } from "@/components/layout/Page";
+import type { Loaded } from "@/core/api/loaded";
+import { formatDayOf, formatMoment } from "@/core/dates";
 import type { AutomaticBackup, BackupData, StoredBackup } from "./accounts";
 import styles from "./accounts.module.css";
 
@@ -142,7 +143,7 @@ function Restore({ backup, onRestore, onClose }: RestoreProps) {
         checked={saveFirst}
         onChange={() => setSaveFirst(!saveFirst)}
       />
-      <div className={styles.buttons}>
+      <ButtonRow>
         <Button
           variant="danger"
           onClick={() => {
@@ -153,7 +154,7 @@ function Restore({ backup, onRestore, onClose }: RestoreProps) {
           Restore
         </Button>
         <Button onClick={onClose}>Cancel</Button>
-      </div>
+      </ButtonRow>
     </Dialog>
   );
 }

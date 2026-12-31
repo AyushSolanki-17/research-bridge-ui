@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/Button";
-import { Choice } from "@/components/ui/Form";
-import { Note } from "@/components/ui/Messages";
-import { Section } from "@/components/ui/Page";
-import { Row, Rows } from "@/components/ui/Rows";
-import { Tag } from "@/components/ui/Tag";
-import { formatMoment } from "@/lib/dates";
+import { Button } from "@/components/actions/Button";
+import { Row, Rows } from "@/components/data/Rows";
+import { Tag } from "@/components/data/Tag";
+import { Note } from "@/components/feedback/Messages";
+import { Choice } from "@/components/forms/Form";
+import { Section } from "@/components/layout/Page";
+import { formatMoment } from "@/core/dates";
 import type { Artifact, ArtifactDetail, LinkKind, Readers } from "./artifacts";
 
 type ArtifactSideProps = {

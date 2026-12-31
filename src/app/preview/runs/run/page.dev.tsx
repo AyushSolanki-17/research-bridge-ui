@@ -1,9 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
-import { Note } from "@/components/ui/Messages";
+import { Note } from "@/components/feedback/Messages";
 import { RunView } from "@/features/runs/RunView";
 import type { RunPageData } from "@/features/runs/runs";
 import {
@@ -16,6 +14,8 @@ import {
   WITHOUT_EXPERIMENT_PAGE,
   WITHOUT_TICKET_PAGE,
 } from "@/features/runs/samples";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 const HERE = "/preview/runs/run";
 

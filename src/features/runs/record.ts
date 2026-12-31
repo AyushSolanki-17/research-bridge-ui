@@ -1,8 +1,8 @@
 /** What the screen that records a run shows, and the code it gives the person to copy. */
 
-import type { Step } from "@/components/ui/Chain";
+import type { Step } from "@/components/records/Chain";
 
-import type { ScriptKey } from "@/features/keys/keys";
+import type { ScriptKey } from "@/features/keys";
 
 export type RecordData = {
   /** The way from the question to the paper, when the server gives it. */

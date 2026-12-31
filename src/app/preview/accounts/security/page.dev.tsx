@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { FAILED, LOADING } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
-import { Note } from "@/components/ui/Messages";
+import { Note } from "@/components/feedback/Messages";
+import { ApiError } from "@/core/errors/ApiError";
 import type { PasswordChange, SecurityData } from "@/features/accounts/accounts";
 import { SecurityView } from "@/features/accounts/SecurityView";
 import { FULL_SECURITY, SAMPLE_SECURITY } from "@/features/accounts/samples";
+import { FAILED, LOADING } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 export default function SecurityPreview() {
   const [last, setLast] = useState("");
@@ -30,7 +31,10 @@ export default function SecurityPreview() {
             />
           ),
           "Server today": view(SAMPLE_SECURITY),
-          "Wrong password": view(SAMPLE_SECURITY, new Error("That current password is not right.")),
+          "Wrong password": view(
+            SAMPLE_SECURITY,
+            new ApiError("signedOut", "That current password is not right."),
+          ),
           "No other session": view({
             ...SAMPLE_SECURITY,
             sessions: SAMPLE_SECURITY.sessions.slice(0, 1),

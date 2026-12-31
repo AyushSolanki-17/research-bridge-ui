@@ -1,6 +1,6 @@
 /** What people and agents wrote for a project. */
 
-import type { Maker } from "@/components/ui/MadeBy";
+import type { Maker } from "@/components/records/MadeBy";
 
 export type Kind = "decision_record" | "spec" | "report" | "diagram" | "guide" | "other";
 

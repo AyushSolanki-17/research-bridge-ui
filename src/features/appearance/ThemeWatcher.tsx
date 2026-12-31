@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { applyTheme, loadTheme } from "./theme";
+import { applyTheme, loadTheme } from "./data/theme";
 
 /** Follows the computer when it changes between light and dark. */
 export function ThemeWatcher() {

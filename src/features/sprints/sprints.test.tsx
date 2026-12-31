@@ -1,10 +1,10 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import { expect, test } from "vitest";
-import type { Project } from "@/features/projects/project";
+import type { Project } from "@/features/projects";
 import { fakeServer } from "@/testing/fakeServer";
 import { renderApp } from "@/testing/renderApp";
-import type { Sprint } from "./sprint";
-import { stagesOf } from "./stages";
+import type { Sprint } from "./data/sprint";
+import { stagesOf } from "./data/stages";
 
 function sprint(id: string, column: number, needs: string[], fields: Partial<Sprint> = {}): Sprint {
   return {
@@ -22,6 +22,17 @@ function sprint(id: string, column: number, needs: string[], fields: Partial<Spr
   };
 }
 
+const PROJECT: Project = {
+  id: "p1",
+  name: "Bridge",
+  short_name: "RB",
+  goal: "Ship it.",
+  kind: "both",
+  parts: ["research", "engineering"],
+  milestones: [],
+  next_deadline: null,
+};
+
 const BASE = sprint("base", 0, [], { status: "started" });
 const NEXT = sprint("next", 1, ["base"], {
   order: 2,
@@ -31,7 +42,7 @@ const NEXT = sprint("next", 1, ["base"], {
 
 test("the diagram and the list say which sprints can start", async () => {
   fakeServer({
-    "GET /api/projects/p1": { id: "p1", name: "Bridge" } as Project,
+    "GET /api/projects/p1": PROJECT,
     "GET /api/projects/p1/sprints": [BASE, NEXT],
   });
   renderApp("/projects/p1/sprints");
@@ -48,7 +59,7 @@ test("the diagram and the list say which sprints can start", async () => {
 
 test("a sprint is added, changed and moved earlier", async () => {
   const changes = fakeServer({
-    "GET /api/projects/p1": { id: "p1", name: "Bridge" } as Project,
+    "GET /api/projects/p1": PROJECT,
     "GET /api/projects/p1/sprints": [BASE, NEXT],
     "POST /api/projects/p1/sprints": BASE,
     "PATCH /api/sprints/next": NEXT,

@@ -13,6 +13,9 @@
   --act: #dfe3e4;
   --btn: #16181b;
   --btnt: #ffffff;
+  --shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 16%);
+  --shade: rgb(0 0 0 / 40%);
+  --knob: #ffffff;
   --blue: #0057c2;
   --bluet: #004a9f;
   --blueb: #e0ecfb;

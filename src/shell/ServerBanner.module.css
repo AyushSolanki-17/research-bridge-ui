@@ -1,0 +1,5 @@
+.banner {
+  padding: var(--space-3) var(--space-6);
+  border-bottom: 1px solid var(--orgl);
+  background: var(--orgb);
+}

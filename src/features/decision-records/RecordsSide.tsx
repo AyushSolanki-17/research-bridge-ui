@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Section } from "@/components/ui/Page";
+import { Section } from "@/components/layout/Page";
 
 export function RecordsSide({ researchHref }: { researchHref: string }) {
   return (

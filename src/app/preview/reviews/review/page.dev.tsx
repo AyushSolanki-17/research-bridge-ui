@@ -1,9 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
-import { Note } from "@/components/ui/Messages";
+import { Note } from "@/components/feedback/Messages";
 import { ReviewView } from "@/features/reviews/ReviewView";
 import type { ReviewData } from "@/features/reviews/reviews";
 import {
@@ -12,6 +10,8 @@ import {
   SAMPLE_REVIEW_PLACES,
   UNCHECKED_REVIEW,
 } from "@/features/reviews/samples";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 const long: ReviewData = {
   ...SAMPLE_REVIEW,

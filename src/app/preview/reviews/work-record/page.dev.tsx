@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
-import { Note } from "@/components/ui/Messages";
+import { Note } from "@/components/feedback/Messages";
 import type { WorkRecord } from "@/features/reviews/reviews";
 import { SAMPLE_RECORD, SAMPLE_REVIEW_PLACES } from "@/features/reviews/samples";
 import { WorkRecordView } from "@/features/reviews/WorkRecordView";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 const long: WorkRecord = {
   ...SAMPLE_RECORD,

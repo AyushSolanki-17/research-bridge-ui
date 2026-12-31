@@ -1,12 +1,12 @@
 "use client";
 
-import { Button, ButtonLink } from "@/components/ui/Button";
-import { Icon } from "@/components/ui/Icon";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { PageHeader, Split } from "@/components/ui/Page";
-import { StateTag } from "@/components/ui/StateTag";
-import { StepPath } from "@/components/ui/StepPath";
-import type { Loaded } from "@/lib/useLoaded";
+import { Button, ButtonLink } from "@/components/actions/Button";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Icon } from "@/components/icons/Icon";
+import { PageHeader, Split } from "@/components/layout/Page";
+import { StepPath } from "@/components/layout/StepPath";
+import { StateTag } from "@/components/records/StateTag";
+import type { Loaded } from "@/core/api/loaded";
 import { type AgentPlaces, handOutSteps } from "./agents";
 import { MessageBox, SeenList, ToldList } from "./TaskMain";
 import { TaskSide } from "./TaskSide";

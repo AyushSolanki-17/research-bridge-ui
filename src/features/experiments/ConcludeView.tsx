@@ -1,14 +1,16 @@
 "use client";
 
 import { type FormEvent, useId, useState } from "react";
-import { Button, ButtonLink } from "@/components/ui/Button";
-import { Choice, ChoiceGroup, SelectField, TextAreaField } from "@/components/ui/Form";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { ErrorMessage, Note } from "@/components/ui/Messages";
-import { type Crumb, PageHeader, Section, Split } from "@/components/ui/Page";
-import { StateTag } from "@/components/ui/StateTag";
-import { STATE_LOOKS } from "@/components/ui/states";
-import type { Loaded } from "@/lib/useLoaded";
+import { Button, ButtonLink } from "@/components/actions/Button";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Note } from "@/components/feedback/Messages";
+import { Choice, ChoiceGroup, SelectField, TextAreaField } from "@/components/forms/Form";
+import { ButtonRow } from "@/components/layout/Bars";
+import { type Crumb, PageHeader, Section, Split } from "@/components/layout/Page";
+import { StateTag } from "@/components/records/StateTag";
+import { STATE_LOOKS } from "@/components/records/states";
+import type { Loaded } from "@/core/api/loaded";
 import {
   type Conclusion,
   type Experiment,
@@ -137,7 +139,7 @@ function ReadyConclude({ page, crumbs = [], backHref, next, onSave }: ReadyProps
             {problem}
           </p>
         )}
-        {error && <ErrorMessage error={error} />}
+        {error && <ErrorPanel error={error} />}
         <Split aside={<BasedOn runs={usable} chosen={basedOn} onChange={setBasedOn} />}>
           <Section title="Results">
             <Results results={page.results} />
@@ -249,13 +251,13 @@ function Saved({ outcome, words, results, next }: SavedProps) {
         <Results results={results} />
       </Section>
       <Section title="What next?">
-        <div className={styles.next}>
+        <ButtonRow>
           <ButtonLink variant="primary" href={next.claimHref}>
             Write a claim
           </ButtonLink>
           {next.answerHref && <ButtonLink href={next.answerHref}>Answer the question</ButtonLink>}
           <ButtonLink href={next.ideaHref}>Keep an idea</ButtonLink>
-        </div>
+        </ButtonRow>
       </Section>
     </>
   );

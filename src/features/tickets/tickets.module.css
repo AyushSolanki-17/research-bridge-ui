@@ -36,27 +36,6 @@
   transform: rotate(45deg);
 }
 
-.filter {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--space-3) var(--space-5);
-  padding: var(--space-3) var(--space-6);
-  border-bottom: 1px solid var(--line);
-}
-
-.filter select {
-  min-width: 10rem;
-}
-
-.news {
-  padding: 0 var(--space-6);
-}
-
-.news:not(:empty) {
-  padding-block: var(--space-3);
-}
-
 .board {
   display: grid;
   flex: 1;
@@ -153,12 +132,6 @@
     overflow: visible;
     opacity: 1;
   }
-}
-
-.buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
 }
 
 .blocked {

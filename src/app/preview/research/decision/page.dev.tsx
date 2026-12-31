@@ -1,7 +1,6 @@
 "use client";
 
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
+import type { Loaded } from "@/core/api/loaded";
 import { type DecisionPage, DecisionView } from "@/features/research/DecisionView";
 import {
   REPLACED_DECISION,
@@ -9,7 +8,8 @@ import {
   SAMPLE_DECISION,
   SAMPLE_PATHS,
 } from "@/features/research/samples";
-import type { Loaded } from "@/lib/useLoaded";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 const LONG: DecisionPage = {
   ...SAMPLE_DECISION,

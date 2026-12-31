@@ -76,13 +76,6 @@
   gap: var(--space-3);
 }
 
-.invitation {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
 .role {
   min-height: var(--control-height);
   padding: 0 var(--space-3);
@@ -140,12 +133,6 @@
   padding-left: var(--space-4);
   border-left: 3px solid var(--line);
   overflow-wrap: anywhere;
-}
-
-.buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
 }
 
 .down {

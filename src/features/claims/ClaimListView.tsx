@@ -2,18 +2,19 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { DataTable } from "@/components/ui/DataTable";
-import { Dialog } from "@/components/ui/Dialog";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { FilterMenu } from "@/components/ui/FilterMenu";
-import { Icon } from "@/components/ui/Icon";
-import { LoadedView } from "@/components/ui/LoadedView";
-import { Note } from "@/components/ui/Messages";
-import { type Crumb, PageHeader } from "@/components/ui/Page";
-import { StateTag } from "@/components/ui/StateTag";
-import { STATE_LOOKS } from "@/components/ui/states";
-import type { Loaded } from "@/lib/useLoaded";
+import { Button } from "@/components/actions/Button";
+import { FilterMenu } from "@/components/actions/FilterMenu";
+import { DataTable } from "@/components/data/DataTable";
+import { Dialog } from "@/components/feedback/Dialog";
+import { EmptyState } from "@/components/feedback/EmptyState";
+import { LoadedView } from "@/components/feedback/LoadedView";
+import { Note } from "@/components/feedback/Messages";
+import { Icon } from "@/components/icons/Icon";
+import { FilterBar } from "@/components/layout/Bars";
+import { type Crumb, PageHeader } from "@/components/layout/Page";
+import { StateTag } from "@/components/records/StateTag";
+import { STATE_LOOKS } from "@/components/records/states";
+import type { Loaded } from "@/core/api/loaded";
 import { ClaimForm, type NewClaim } from "./ClaimForm";
 import type { Claim, Meaning } from "./claims";
 import styles from "./claims.module.css";
@@ -112,7 +113,7 @@ function FilteredClaims({ rows }: { rows: ClaimRow[] }) {
   const flags = [...new Set(rows.flatMap((row) => row.claim.flags))];
   return (
     <>
-      <div className={styles.filters}>
+      <FilterBar count={claimsIn(shown.length)}>
         <FilterMenu
           name="Flag"
           choices={flags.map((flag) => ({ value: flag, label: STATE_LOOKS.claimFlag[flag][0] }))}
@@ -131,10 +132,7 @@ function FilteredClaims({ rows }: { rows: ClaimRow[] }) {
           chosen={filters.paper}
           onChoose={set("paper")}
         />
-        <span className={styles.count} role="status">
-          {claimsIn(shown.length)}
-        </span>
-      </div>
+      </FilterBar>
       {shown.length === 0 ? (
         <Note>No claim matches these filters.</Note>
       ) : (

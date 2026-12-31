@@ -1,8 +1,8 @@
 "use client";
 
-import styles from "@/components/preview/Preview.module.css";
-import { SampleMenu } from "@/components/preview/SampleMenu";
-import { Variants } from "@/components/preview/Variants";
+import styles from "@/shell/preview/Preview.module.css";
+import { SampleMenu } from "@/shell/preview/SampleMenu";
+import { Variants } from "@/shell/preview/Variants";
 
 export default function ProjectMenuPreview() {
   return (

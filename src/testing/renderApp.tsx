@@ -1,47 +1,48 @@
 import { render } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactNode } from "react";
-import { HomeView } from "@/features/home/HomeView";
-import { NotFoundView } from "@/features/home/NotFoundView";
-import { PaperView } from "@/features/papers/PaperView";
-import { SearchView } from "@/features/papers/SearchView";
-import { NewProjectView } from "@/features/projects/NewProjectView";
-import { ProjectsView } from "@/features/projects/ProjectsView";
-import { ProjectView } from "@/features/projects/ProjectView";
-import { SprintsView } from "@/features/sprints/SprintsView";
-import { BoardView } from "@/features/tickets/BoardView";
-import { TicketListView } from "@/features/tickets/TicketListView";
-import { TicketView } from "@/features/tickets/TicketView";
+import { HomePage } from "@/features/home/home/HomePage";
+import { PaperPage } from "@/features/paper-search/paper/PaperPage";
+import { SearchPage } from "@/features/paper-search/search/SearchPage";
+import { ProjectsPage } from "@/features/projects/list/ProjectsPage";
+import { NewProjectPage } from "@/features/projects/new/NewProjectPage";
+import { ProjectPage } from "@/features/projects/project/ProjectPage";
+import { SprintsPage } from "@/features/sprints/list/SprintsPage";
+import { BoardPage } from "@/features/tickets/board/BoardPage";
+import { TicketListPage } from "@/features/tickets/list/TicketListPage";
+import { TicketPage } from "@/features/tickets/ticket/TicketPage";
+import { AppProviders } from "@/shell/AppProviders";
+import { NotFoundView } from "@/shell/NotFoundView";
 import { goTo, useAddress } from "./router";
 
 type Params = Record<string, string>;
 
 /** The same addresses as the folders in `src/app`. */
 const ROUTES: [RegExp, (params: Params) => ReactNode][] = [
-  [/^\/$/, () => <HomeView />],
-  [/^\/discover$/, () => <SearchView />],
-  [/^\/papers\/(?<paperId>[^/]+)$/, ({ paperId = "" }) => <PaperView paperId={paperId} />],
-  [/^\/projects$/, () => <ProjectsView />],
-  [/^\/projects\/new$/, () => <NewProjectView />],
+  [/^\/$/, () => <HomePage />],
+  [/^\/discover$/, () => <SearchPage />],
+  [/^\/papers\/(?<paperId>[^/]+)$/, ({ paperId = "" }) => <PaperPage paperId={paperId} />],
+  [/^\/projects$/, () => <ProjectsPage />],
+  [/^\/projects\/new$/, () => <NewProjectPage />],
   [
     /^\/projects\/(?<projectId>[^/]+)$/,
-    ({ projectId = "" }) => <ProjectView projectId={projectId} />,
+    ({ projectId = "" }) => <ProjectPage projectId={projectId} />,
   ],
   [
     /^\/projects\/(?<projectId>[^/]+)\/board$/,
-    ({ projectId = "" }) => <BoardView projectId={projectId} />,
+    ({ projectId = "" }) => <BoardPage projectId={projectId} />,
   ],
   [
     /^\/projects\/(?<projectId>[^/]+)\/sprints$/,
-    ({ projectId = "" }) => <SprintsView projectId={projectId} />,
+    ({ projectId = "" }) => <SprintsPage projectId={projectId} />,
   ],
   [
     /^\/projects\/(?<projectId>[^/]+)\/tickets$/,
-    ({ projectId = "" }) => <TicketListView projectId={projectId} />,
+    ({ projectId = "" }) => <TicketListPage projectId={projectId} />,
   ],
   [
     /^\/projects\/(?<projectId>[^/]+)\/tickets\/(?<ticketId>[^/]+)$/,
-    ({ projectId = "", ticketId = "" }) => <TicketView projectId={projectId} ticketId={ticketId} />,
+    ({ projectId = "", ticketId = "" }) => <TicketPage projectId={projectId} ticketId={ticketId} />,
   ],
 ];
 
@@ -59,6 +60,10 @@ function Screen() {
 export function renderApp(path: string) {
   goTo(path);
   const person = userEvent.setup();
-  render(<Screen />);
+  render(
+    <AppProviders isRepeating={false}>
+      <Screen />
+    </AppProviders>,
+  );
   return person;
 }

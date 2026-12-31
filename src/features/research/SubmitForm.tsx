@@ -1,7 +1,7 @@
 import { type FormEvent, type ReactNode, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { Form } from "@/components/ui/Form";
-import { ErrorMessage } from "@/components/ui/Messages";
+import { Button } from "@/components/actions/Button";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
+import { Form } from "@/components/forms/Form";
 import styles from "./research.module.css";
 
 /** What a save function may return. A rejected promise keeps the form open with its words. */
@@ -46,7 +46,7 @@ export function SubmitForm({ confirm, missing, onSubmit, onDone, children }: Sub
           {problem}
         </p>
       )}
-      {error && <ErrorMessage error={error} />}
+      {error && <ErrorPanel error={error} />}
       <Button type="submit" variant="primary" className={styles.start} disabled={isSaving}>
         {isSaving ? "Saving…" : confirm}
       </Button>

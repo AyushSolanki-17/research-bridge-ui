@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Choice, ChoiceGroup, TextAreaField } from "@/components/ui/Form";
+import { Choice, ChoiceGroup, TextAreaField } from "@/components/forms/Form";
 import type { Linked } from "./research";
 import { type Saved, SubmitForm } from "./SubmitForm";
 

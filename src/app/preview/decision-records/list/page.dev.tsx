@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
-import { Note } from "@/components/ui/Messages";
+import { Note } from "@/components/feedback/Messages";
 import { RecordsView } from "@/features/decision-records/RecordsView";
 import { NO_RECORD_FILTERS, type RecordRow } from "@/features/decision-records/records";
 import { SAMPLE_RECORDS } from "@/features/decision-records/samples";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 const places = {
   templates: "/preview/artifacts/templates",

@@ -1,6 +1,6 @@
 /** Claims, the proof for and against them, and what each flag asks for. */
 
-import type { STATE_LOOKS } from "@/components/ui/states";
+import type { STATE_LOOKS } from "@/components/records/states";
 
 export type ClaimFlag =
   | "no_proof"

@@ -1,6 +1,6 @@
 /** Runs as the server describes them, and plain functions about them. */
 
-import type { Step } from "@/components/ui/Chain";
+import type { Step } from "@/components/records/Chain";
 
 export type RunState = "running" | "finished" | "failed" | "no_news" | "not_valid";
 

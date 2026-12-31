@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { FAILED, LOADING, LONG_TEXT } from "@/components/preview/states";
-import { Variants } from "@/components/preview/Variants";
-import { Note } from "@/components/ui/Messages";
+import { Note } from "@/components/feedback/Messages";
 import { ArtifactsView } from "@/features/artifacts/ArtifactsView";
 import { type ArtifactList, NO_FILTERS } from "@/features/artifacts/artifacts";
 import { SAMPLE_ARTIFACT_PLACES, SAMPLE_LIST } from "@/features/artifacts/samples";
+import { FAILED, LOADING, LONG_TEXT } from "@/shell/preview/states";
+import { Variants } from "@/shell/preview/Variants";
 
 const long: ArtifactList = {
   ...SAMPLE_LIST,

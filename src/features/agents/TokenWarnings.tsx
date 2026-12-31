@@ -1,5 +1,5 @@
-import { Button } from "@/components/ui/Button";
-import { Icon } from "@/components/ui/Icon";
+import { Button } from "@/components/actions/Button";
+import { Icon } from "@/components/icons/Icon";
 import { type Connection, daysLeft } from "./agents";
 import styles from "./agents.module.css";
 

@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { Choice, FieldRow, SelectField, TextAreaField, TextField } from "@/components/ui/Form";
-import { Note } from "@/components/ui/Messages";
-import { Section } from "@/components/ui/Page";
+import { Note } from "@/components/feedback/Messages";
+import { Choice, FieldRow, SelectField, TextAreaField, TextField } from "@/components/forms/Form";
+import { Section } from "@/components/layout/Page";
 import { type AgentPlaces, ago, type Connection } from "./agents";
 import styles from "./agents.module.css";
 import { chosenAttachments, LIMITS, type NewTask, type WorkChoice } from "./newTask";

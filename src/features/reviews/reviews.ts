@@ -1,7 +1,7 @@
 /** The record of an agent's work on a ticket, and the person's decision about it. */
 
-import type { TrailLink } from "@/components/ui/Trail";
-import type { Usage } from "@/lib/usage";
+import type { TrailLink } from "@/components/records/Trail";
+import type { Usage } from "@/core/usage";
 
 export type CheckResult = "passed" | "failed" | "not_run";
 

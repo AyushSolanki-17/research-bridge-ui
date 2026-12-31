@@ -1,7 +1,7 @@
 import { type FormEvent, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { Form, SelectField, TextField } from "@/components/ui/Form";
-import { ErrorMessage } from "@/components/ui/Messages";
+import { Button } from "@/components/actions/Button";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
+import { Form, SelectField, TextField } from "@/components/forms/Form";
 import type { Author, Section, SectionPlan } from "./manuscripts";
 
 export type SectionChoices = { authors: Author[]; questions: { id: string; text: string }[] };
@@ -62,7 +62,7 @@ export function SectionForm({ section, authors, questions, onSave, onDone }: Sec
           </option>
         ))}
       </SelectField>
-      {error && <ErrorMessage error={error} />}
+      {error && <ErrorPanel error={error} />}
       <Button type="submit" variant="primary" disabled={isSaving}>
         {isSaving ? "Saving…" : "Save section"}
       </Button>

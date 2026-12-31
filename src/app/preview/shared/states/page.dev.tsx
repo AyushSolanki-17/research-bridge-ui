@@ -1,15 +1,17 @@
 "use client";
 
-import { PreviewPage, Sample } from "@/components/preview/Preview";
-import { Button } from "@/components/ui/Button";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { MadeBy } from "@/components/ui/MadeBy";
-import { ErrorMessage, Loading, Note, Warning } from "@/components/ui/Messages";
-import { Skeleton } from "@/components/ui/Skeleton";
-import { SourceChip } from "@/components/ui/SourceChip";
-import { type StateOf, StateTag } from "@/components/ui/StateTag";
-import { STATE_LOOKS, type StateKind } from "@/components/ui/states";
-import { Tag } from "@/components/ui/Tag";
+import { Button } from "@/components/actions/Button";
+import { Tag } from "@/components/data/Tag";
+import { EmptyState } from "@/components/feedback/EmptyState";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
+import { Loading, Note, Warning } from "@/components/feedback/Messages";
+import { Skeleton } from "@/components/feedback/Skeleton";
+import { MadeBy } from "@/components/records/MadeBy";
+import { SourceChip } from "@/components/records/SourceChip";
+import { type StateOf, StateTag } from "@/components/records/StateTag";
+import { STATE_LOOKS, type StateKind } from "@/components/records/states";
+import { ApiError } from "@/core/errors/ApiError";
+import { PreviewPage, Sample } from "@/shell/preview/Preview";
 
 const LONG =
   "A very long name that goes on and on without a natural place to break, such as LongFormDocumentsWithWindowedAttentionAndSparseReading";
@@ -71,8 +73,10 @@ export default function StatesPreview() {
         <EmptyState title={LONG} />
       </Sample>
       <Sample title="Errors and notes">
-        <ErrorMessage
-          error={new Error("We could not load the papers. Your library is unharmed.")}
+        <ErrorPanel
+          error={
+            new ApiError("unavailable", "We could not load the papers. Your library is unharmed.")
+          }
         />
         <Warning>LongForm version 2 came out. You decided on version 1.</Warning>
         <Note>38 of 47 papers. Two sources are still answering.</Note>

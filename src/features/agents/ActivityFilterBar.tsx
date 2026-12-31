@@ -1,6 +1,6 @@
+import { FilterMenu } from "@/components/ui/FilterMenu";
 import type { ActivityData, ActivityFilters } from "./activity";
 import styles from "./agents.module.css";
-import { FilterMenu } from "./FilterMenu";
 
 const RESULT_OPTIONS = [
   { value: "saved", label: "Saved" },

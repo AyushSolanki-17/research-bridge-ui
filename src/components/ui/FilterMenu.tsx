@@ -1,4 +1,4 @@
-import { Menu } from "@/components/ui/Menu";
+import { Menu } from "./Menu";
 
 export type FilterOption = { value: string; label: string };
 

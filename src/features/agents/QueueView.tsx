@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { FilterMenu } from "@/components/ui/FilterMenu";
 import { Icon } from "@/components/ui/Icon";
 import { LoadedView } from "@/components/ui/LoadedView";
 import { PageHeader, Split } from "@/components/ui/Page";
@@ -11,7 +12,6 @@ import { STATE_LOOKS } from "@/components/ui/states";
 import type { Loaded } from "@/lib/useLoaded";
 import { type AgentPlaces, handOutSteps, type QueueData, type Task } from "./agents";
 import styles from "./agents.module.css";
-import { FilterMenu } from "./FilterMenu";
 import { QueueSide } from "./QueueSide";
 import { QueueTable } from "./QueueTable";
 import { WaitingForMe } from "./WaitingForMe";

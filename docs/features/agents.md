@@ -11,6 +11,10 @@ A person hands a ticket or a sprint to an agent that they start themselves, sees
 | [`ConnectView`](../../src/features/agents/ConnectView.tsx) | Connect Claude Code, Antigravity, Codex or Cursor | `/preview/agents/connect` |
 | [`ConnectionsView`](../../src/features/agents/ConnectionsView.tsx) | What each agent may do, token end, disconnect | `/preview/agents/connections` |
 | [`ActivityView`](../../src/features/agents/ActivityView.tsx) | Every agent call | `/preview/agents/activity` |
+| [`TaskView`](../../src/features/agents/TaskView.tsx) | One running task, with a message to the agent | `/preview/agents/task` |
+| [`QuestionView`](../../src/features/agents/QuestionView.tsx) | A question that stops an agent | `/preview/agents/question` |
+
+Reviewing what an agent did is in [reviews](reviews.md).
 
 ## How it works
 
@@ -28,4 +32,4 @@ Each view gets `data`, the addresses it leads to (`places`) and functions such a
 
 ## Checks
 
-`src/features/agents/agents.test.tsx`. By hand: `make try`, then open the previews at 1280px and 400px, in light and dark.
+`agents.test.tsx` and `task.test.tsx` in `src/features/agents`. By hand: `make try`, then open the previews at 1280px and 400px, in light and dark.

@@ -26,6 +26,7 @@ Start here to find how anything works.
 | [First start and project kinds](features/first-start.md) | Screens only, not connected |
 | [Project settings and preferences](features/settings.md) | Screens only, not connected |
 | [Agents](features/agents.md) | Screens only, not connected |
+| [Reviews and work records](features/reviews.md) | Screens only, not connected |
 
 ## Feature file template
 

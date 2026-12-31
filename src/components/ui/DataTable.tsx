@@ -13,7 +13,8 @@ type DataTableProps<Item> = {
 /** A table that scrolls sideways inside its box on a narrow screen. */
 export function DataTable<Item>({ label, items, columns, keyOf }: DataTableProps<Item>) {
   return (
-    <section className={styles.box} aria-label={label}>
+    // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable tables need keyboard access on narrow screens.
+    <section className={styles.box} aria-label={label} tabIndex={0}>
       <table className={styles.table}>
         <thead>
           <tr>

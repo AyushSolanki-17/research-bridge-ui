@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Chain } from "./Chain";
 import { CopyBox } from "./CopyBox";
+import { DataTable } from "./DataTable";
 import { LinkedRecords } from "./LinkedRecords";
 import { MadeBy } from "./MadeBy";
 import { Menu } from "./Menu";
@@ -105,5 +106,17 @@ describe("shared parts", () => {
   it("always shows a word for who made something", () => {
     render(<MadeBy maker={{ by: "ai", model: "claude-sonnet" }} />);
     expect(screen.getByText("Made by AI · claude-sonnet")).toBeTruthy();
+  });
+
+  it("lets keyboard users focus a scrollable data table", () => {
+    render(
+      <DataTable
+        label="Runs"
+        items={[{ id: "1", name: "Run 7" }]}
+        columns={[{ heading: "Run", cell: (item) => item.name }]}
+        keyOf={(item) => item.id}
+      />,
+    );
+    expect(screen.getByRole("region", { name: "Runs" }).getAttribute("tabindex")).toBe("0");
   });
 });

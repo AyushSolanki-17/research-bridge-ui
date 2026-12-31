@@ -1,4 +1,5 @@
 import { ButtonLink } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 import { LinkedRecords } from "@/components/ui/LinkedRecords";
 import { LoadedView } from "@/components/ui/LoadedView";
 import { PageHeader, Split } from "@/components/ui/Page";
@@ -70,7 +71,10 @@ function RunPage({ data, links, onCorrect, onInvalidate }: RunPageProps) {
         }
         actions={
           <>
-            <ButtonLink href={links.repeat}>Record a repeat</ButtonLink>
+            <ButtonLink href={links.repeat}>
+              <Icon name="refresh" />
+              Record a repeat
+            </ButtonLink>
             {links.conclude && (
               <ButtonLink href={links.conclude} variant="primary">
                 Conclude the experiment
@@ -161,14 +165,16 @@ const STATE_NOTES: Partial<Record<Run["state"], string>> = {
 /** Says why a run looks different: its state, or what nobody can repeat it without. */
 function WarningNote({ run }: { run: Run }) {
   const stateNote = STATE_NOTES[run.state];
-  if (!stateNote && run.warnings.length === 0) return null;
+  // A single run is already said beside each number.
+  const warnings = run.warnings.filter((warning) => warning !== "only_one_run");
+  if (!stateNote && warnings.length === 0) return null;
   return (
     <div className={styles.note}>
       {isNotRepeatable(run) && (
         <span className={styles.noteTitle}>Nobody can repeat this run yet</span>
       )}
       {stateNote && <span>{stateNote}</span>}
-      {run.warnings.map((warning) => (
+      {warnings.map((warning) => (
         <span key={warning}>{WARNING_WORDS[warning]}</span>
       ))}
     </div>

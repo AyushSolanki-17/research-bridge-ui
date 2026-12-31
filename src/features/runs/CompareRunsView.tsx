@@ -3,6 +3,8 @@ import { useState } from "react";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { type Column, DataTable } from "@/components/ui/DataTable";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { Choice } from "@/components/ui/Form";
+import { Icon } from "@/components/ui/Icon";
 import { LoadedView } from "@/components/ui/LoadedView";
 import { Menu } from "@/components/ui/Menu";
 import { Note } from "@/components/ui/Messages";
@@ -88,7 +90,10 @@ function Comparison({ data, onChoose, onExport, hrefOf, recordHref }: Comparison
                     ),
                 }))}
               />
-              <Button onClick={() => onExport(chosenRuns.map((run) => run.id))}>Export</Button>
+              <Button onClick={() => onExport(chosenRuns.map((run) => run.id))}>
+                <Icon name="download" />
+                Export
+              </Button>
             </>
           )
         }
@@ -172,9 +177,9 @@ function columnsOf({ data, names, chosen, hrefOf, toggle }: ColumnParts): Column
       heading: "Run",
       cell: (run) => (
         <span className={styles.runCell}>
-          <input
+          <Choice
             type="checkbox"
-            aria-label={`Choose Run ${run.number}`}
+            label={<span className={styles.hidden}>Choose Run {run.number}</span>}
             checked={run.state !== "not_valid" && chosen.includes(run.id)}
             disabled={run.state === "not_valid"}
             onChange={() => toggle(run.id)}

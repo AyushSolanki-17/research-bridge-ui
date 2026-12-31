@@ -1,6 +1,7 @@
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useId, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/Form";
+import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Page";
 import { ReasonBox } from "@/components/ui/ReasonBox";
 import { Row, Rows } from "@/components/ui/Rows";
@@ -28,8 +29,8 @@ export function Recounted({ run, repeated, onCorrect, onInvalidate }: RecountPro
     <Section title="We counted the score again" tone={isOpen ? "needs" : "plain"}>
       <p>
         The script sent {recount.answers} answers for {recount.documents} documents.{" "}
-        {recount.repeated} documents are in there twice. Counted once each, {recount.name} is{" "}
-        <strong>{recount.counted}</strong>, not {recount.sent}.
+        {recount.repeated} documents are in there twice. Counted once each,{" "}
+        {recount.name.toLowerCase()} is <strong>{recount.counted}</strong>, not {recount.sent}.
         {recount.missing > 0 && ` ${recount.missing} documents have no answer.`}
       </p>
       {repeated.length > 0 && (
@@ -70,6 +71,7 @@ function CorrectionForm({ result, value, reason, onCorrect, onInvalidate }: Corr
   const [text, setText] = useState(String(value));
   const [why, setWhy] = useState(reason);
   const [problem, setProblem] = useState("");
+  const formId = useId();
 
   function save(event: FormEvent) {
     event.preventDefault();
@@ -86,7 +88,7 @@ function CorrectionForm({ result, value, reason, onCorrect, onInvalidate }: Corr
 
   return (
     <>
-      <form onSubmit={save} noValidate className={styles.wrap}>
+      <form id={formId} onSubmit={save} noValidate className={styles.form}>
         <TextField
           label={result.name}
           inputMode="decimal"
@@ -95,11 +97,14 @@ function CorrectionForm({ result, value, reason, onCorrect, onInvalidate }: Corr
         />
         <TextField label="Reason" value={why} onChange={(event) => setWhy(event.target.value)} />
         {problem && <p role="alert">{problem}</p>}
-        <div className={styles.actions}>
-          <Button type="submit">Save correction</Button>
-        </div>
       </form>
-      <MarkNotValid onInvalidate={onInvalidate} />
+      <div className={styles.actions}>
+        <Button type="submit" form={formId}>
+          <Icon name="penSquare" />
+          Save correction
+        </Button>
+        <MarkNotValid onInvalidate={onInvalidate} />
+      </div>
       <p className={styles.muted}>The old value stays, and claims that use it get a flag.</p>
     </>
   );

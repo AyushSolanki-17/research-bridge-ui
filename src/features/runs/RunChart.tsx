@@ -58,6 +58,16 @@ export function RunChart({ runs, names, hrefOf }: RunChartProps) {
       ) : (
         <>
           <Plot points={points} up={up} across={across} />
+          <p className={styles.legend}>
+            <span>
+              <i className={styles.dot} aria-hidden="true" />
+              Recorded in full
+            </span>
+            <span>
+              <i className={styles.ring} aria-hidden="true" />
+              Code not committed or no seed
+            </span>
+          </p>
           <Rows>
             {points.map((point) => (
               <Row

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
+import { Chain } from "@/components/ui/Chain";
 import { Icon } from "@/components/ui/Icon";
 import { LoadedView } from "@/components/ui/LoadedView";
 import { PageHeader, Section, Split } from "@/components/ui/Page";
@@ -7,7 +8,6 @@ import { KeyFacts, Row, Rows } from "@/components/ui/Rows";
 import { KeySection } from "@/features/keys/KeySection";
 import type { KeyRequest, NewKey } from "@/features/keys/keys";
 import type { Loaded } from "@/lib/useLoaded";
-import { type ClaimStepLinks, ClaimSteps } from "./ClaimSteps";
 import type { ImportProps } from "./ImportFile";
 import { type NotebookHost, RecordTabs } from "./RecordTabs";
 import type { RecordData } from "./record";
@@ -22,7 +22,6 @@ type RecordRunViewProps = ImportProps & {
   newKey?: NewKey | undefined;
   keyError?: Error | undefined;
   cancelHref: string;
-  steps?: ClaimStepLinks | undefined;
   changeHref: string;
   addressGuideHref: string;
   onMakeKey: (request: KeyRequest) => void;
@@ -55,7 +54,9 @@ export function RecordRunView(props: RecordRunViewProps) {
           </>
         }
       />
-      <ClaimSteps current="run" links={props.steps ?? {}} />
+      {data.status === "ready" && data.value.chain && (
+        <Chain steps={data.value.chain} current="run" />
+      )}
       <LoadedView data={data} label="Loading what to record…">
         {(record) => <RecordPage {...props} record={record} />}
       </LoadedView>

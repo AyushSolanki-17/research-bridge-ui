@@ -1,5 +1,6 @@
 /** Made-up runs for the preview pages. */
 
+import type { Step } from "@/components/ui/Chain";
 import { SAMPLE_KEY } from "@/features/keys/samples";
 import type { ImportPreview, RecordData } from "./record";
 import type { CompareData, Run, RunPageData, RunResult, StoredFile } from "./runs";
@@ -231,8 +232,18 @@ export const SAMPLE_IMPORT: ImportPreview = {
 };
 
 /** The same screens with everything the server may add. */
+export const SAMPLE_CHAIN: Step[] = [
+  { kind: "question", record: { title: "Can memory be halved?", href: HERE } },
+  { kind: "decision", record: { title: "Try windows", href: HERE } },
+  { kind: "run", record: { title: "Run 7", href: HERE } },
+  { kind: "result", record: { title: "Accuracy 80.1", href: HERE } },
+  { kind: "claim" },
+  { kind: "section" },
+];
+
 export const FULL_PAGE: RunPageData = {
   ...SAMPLE_PAGE,
+  chain: SAMPLE_CHAIN,
   run: {
     ...SAMPLE_RUN,
     results: SAMPLE_RUN.results.map((result) => ({

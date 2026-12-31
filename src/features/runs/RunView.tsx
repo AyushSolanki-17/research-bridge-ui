@@ -1,4 +1,5 @@
 import { ButtonLink } from "@/components/ui/Button";
+import { Chain } from "@/components/ui/Chain";
 import { Icon } from "@/components/ui/Icon";
 import { LinkedRecords } from "@/components/ui/LinkedRecords";
 import { LoadedView } from "@/components/ui/LoadedView";
@@ -6,7 +7,6 @@ import { PageHeader, Split } from "@/components/ui/Page";
 import { StateTag } from "@/components/ui/StateTag";
 import { formatMoment } from "@/lib/dates";
 import type { Loaded } from "@/lib/useLoaded";
-import { type ClaimStepLinks, ClaimSteps } from "./ClaimSteps";
 import { RunFiles, ScriptLog, ToRepeatIt } from "./RunDetails";
 import { RunNumbers } from "./RunNumbers";
 import { type Correction, MarkNotValid, Recounted, RunHistory } from "./RunSide";
@@ -30,8 +30,6 @@ export type RunLinksTo = {
   /** Left out when the run has no experiment. */
   conclude?: string;
   flaggedClaims: string;
-  /** Where the steps from decision to paper lead. */
-  steps?: ClaimStepLinks;
 };
 
 type RunViewProps = {
@@ -86,7 +84,7 @@ function RunPage({ data, links, onCorrect, onInvalidate }: RunPageProps) {
           </>
         }
       />
-      <ClaimSteps current="result" links={links.steps ?? {}} />
+      {data.chain && <Chain steps={data.chain} current="result" />}
       <CorrectedNote run={run} claims={claims} href={links.flaggedClaims} />
       <WarningNote run={run} />
       <Split

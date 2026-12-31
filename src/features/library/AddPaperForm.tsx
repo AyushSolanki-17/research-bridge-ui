@@ -1,0 +1,50 @@
+import { type FormEvent, useState } from "react";
+import { Button } from "@/components/ui/Button";
+import { Form, TextField } from "@/components/ui/Form";
+import { ErrorMessage, Warning } from "@/components/ui/Messages";
+
+type AddPaperFormProps = {
+  /** A rejected promise keeps the form open with the DOI. */
+  onAdd: (doi: string) => void | Promise<void>;
+  onDone: () => void;
+};
+
+export function AddPaperForm({ onAdd, onDone }: AddPaperFormProps) {
+  const [doi, setDoi] = useState("");
+  const [isMissing, setIsMissing] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [error, setError] = useState<Error>();
+
+  async function save(event: FormEvent) {
+    event.preventDefault();
+    if (!doi.trim()) return setIsMissing(true);
+    setIsSaving(true);
+    setError(undefined);
+    try {
+      await onAdd(doi.trim());
+      onDone();
+    } catch (failure) {
+      setError(failure instanceof Error ? failure : new Error("We could not add this paper."));
+      setIsSaving(false);
+    }
+  }
+
+  return (
+    <Form onSubmit={save} noValidate>
+      <TextField
+        label="DOI"
+        hint="We look up its title, authors and licence in OpenAlex."
+        value={doi}
+        onChange={(event) => {
+          setDoi(event.target.value);
+          setIsMissing(false);
+        }}
+      />
+      {isMissing && <Warning>Write the DOI first.</Warning>}
+      {error && <ErrorMessage error={error} />}
+      <Button type="submit" variant="primary" disabled={isSaving}>
+        {isSaving ? "Looking it up…" : "Add to library"}
+      </Button>
+    </Form>
+  );
+}

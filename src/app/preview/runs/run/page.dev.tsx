@@ -37,7 +37,6 @@ export default function RunPreview() {
     repeat: HERE,
     files: "/preview/runs/files",
     flaggedClaims: HERE,
-    steps: { decision: HERE, plan: HERE },
   };
   const withExperiment = { ...links, conclude: HERE };
   const actions = {

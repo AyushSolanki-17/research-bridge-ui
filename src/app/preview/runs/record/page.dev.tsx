@@ -8,7 +8,7 @@ import type { KeyRequest, NewKey } from "@/features/keys/keys";
 import { ENDING_KEY, NEW_KEY } from "@/features/keys/samples";
 import { type ArrivedRun, RecordRunView } from "@/features/runs/RecordRunView";
 import type { RecordData } from "@/features/runs/record";
-import { SAMPLE_IMPORT, SAMPLE_RECORD } from "@/features/runs/samples";
+import { SAMPLE_CHAIN, SAMPLE_IMPORT, SAMPLE_RECORD } from "@/features/runs/samples";
 
 const HERE = "/preview/runs/record";
 
@@ -21,7 +21,6 @@ export default function RecordRunPreview() {
     preview: hasPreview ? SAMPLE_IMPORT : undefined,
     cancelHref: HERE,
     changeHref: HERE,
-    steps: { decision: HERE, plan: HERE },
     onImportTracker: (tracker: string) => setLast(`Bring from ${tracker}`),
     addressGuideHref: HERE,
     onMakeKey: (request: KeyRequest) => setNewKey({ ...NEW_KEY, ...request }),
@@ -41,7 +40,7 @@ export default function RecordRunPreview() {
     <>
       <Variants
         variants={{
-          Ready: view(SAMPLE_RECORD),
+          Ready: view({ ...SAMPLE_RECORD, chain: SAMPLE_CHAIN }),
           "No key yet": view({ ...SAMPLE_RECORD, keys: [] }),
           "Key ends soon": view({ ...SAMPLE_RECORD, keys: [ENDING_KEY] }),
           Localhost: view({ ...SAMPLE_RECORD, server_address: "http://localhost:8000" }),

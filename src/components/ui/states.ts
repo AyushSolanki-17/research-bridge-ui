@@ -122,6 +122,10 @@ export const STATE_LOOKS = {
     uncommitted_code: ["Uncommitted code", "branch", "orange"],
     code_version_not_known: ["Code version not known", "circleQuestion", "orange"],
     has_opposing_proof: ["Has opposing proof", "scale", "orange"],
+    code_not_committed: ["Uncommitted code", "branch", "orange"],
+    only_one_run: ["Rests on one run", "circleDashedDot", "orange"],
+    reported_by_agent: ["Reported by an agent", "agent", "orange"],
+    speaks_against: ["Has opposing proof", "scale", "orange"],
   },
   test: {
     passed: ["Passed", "check", "green"],

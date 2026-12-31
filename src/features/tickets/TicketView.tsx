@@ -14,6 +14,7 @@ import { fetchTicket } from "./api";
 import { TicketDialog } from "./TicketDialog";
 import { TicketLinks, TicketMarks } from "./TicketFacts";
 import { TicketHistory } from "./TicketHistory";
+import { TicketRecords } from "./TicketRecords";
 import { TicketSteps } from "./TicketSteps";
 import type { TicketWithHistory } from "./ticket";
 import styles from "./tickets.module.css";
@@ -54,7 +55,14 @@ export function TicketView({ projectId, ticketId }: TicketViewProps) {
         meta={<TicketMarks ticket={ticket} />}
         actions={<Button onClick={() => setIsEditing(true)}>Edit ticket</Button>}
       />
-      <Split aside={<TicketDetailsPanel ticket={ticket} project={project} />}>
+      <Split
+        aside={
+          <>
+            <TicketDetailsPanel ticket={ticket} project={project} />
+            {ticket.linked && <TicketRecords projectId={project.id} linked={ticket.linked} />}
+          </>
+        }
+      >
         <TicketSteps ticket={ticket} onChange={reload} />
         <TicketWork ticket={ticket} />
         <TicketHistory lines={ticket.history} />

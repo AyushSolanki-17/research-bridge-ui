@@ -1,5 +1,7 @@
 /** Runs as the server describes them, and plain functions about them. */
 
+import type { Step } from "@/components/ui/Chain";
+
 export type RunState = "running" | "finished" | "failed" | "no_news" | "not_valid";
 
 export type NumberSource =
@@ -98,6 +100,8 @@ export type RunPageData = {
   repeated: RepeatedAnswer[];
   claims: ClaimUse[];
   reports: RecordRef[];
+  /** The way from the question to the paper, when the server gives it. */
+  chain?: Step[];
   /** The comparison table that holds this run. */
   comparison?: (RecordRef & { rows: number }) | null;
 };

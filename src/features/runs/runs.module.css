@@ -276,45 +276,6 @@
   font-weight: 600;
 }
 
-.steps {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-4);
-  padding: var(--space-3) var(--space-6);
-  border-bottom: 1px solid var(--line);
-  font-size: var(--text-small);
-}
-
-.steps ol {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.steps li {
-  display: flex;
-  gap: var(--space-2);
-  color: var(--mut);
-}
-
-.steps li + li::before {
-  content: "›";
-}
-
-.steps li[aria-current="step"] {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.steps li[aria-current="step"]::before {
-  color: var(--mut);
-  font-weight: 400;
-}
-
 .base {
   fill: var(--ink);
 }

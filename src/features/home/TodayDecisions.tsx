@@ -1,31 +1,56 @@
 import Link from "next/link";
 import { Button, ButtonLink } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 import { Note } from "@/components/ui/Messages";
 import { Section } from "@/components/ui/Page";
 import { Row, Rows } from "@/components/ui/Rows";
-import { ACTION_WORDS, AREA_WORDS, type DecisionItem } from "./today";
+import {
+  ACTION_WORDS,
+  AREA_ICONS,
+  AREA_WORDS,
+  type Area,
+  type DecisionItem,
+  KIND_ICONS,
+} from "./today";
 import styles from "./today.module.css";
+
+/** An answer that was just given, which can still be taken back. */
+export type Answered = { words: string; onUndo: () => void };
 
 type DecisionsProps = {
   decisions: DecisionItem[];
   onAnswer: (decisionId: string, optionId: string) => void;
+  answered?: Answered | undefined;
 };
 
 /** The first decision in full, and the rest as a short list, in the server's order. */
-export function Decisions({ decisions, onAnswer }: DecisionsProps) {
+export function Decisions({ decisions, onAnswer, answered }: DecisionsProps) {
   const [first, ...rest] = decisions;
-  if (!first) {
-    return (
-      <Section title="Waiting for me">
-        <Note>Nothing waits for you.</Note>
-      </Section>
-    );
-  }
   return (
     <>
-      <First first={first} total={decisions.length} onAnswer={onAnswer} />
+      {answered && <Saved {...answered} />}
+      {first ? (
+        <First first={first} total={decisions.length} onAnswer={onAnswer} />
+      ) : (
+        <Section title="Waiting for me">
+          <Note>Nothing waits for you.</Note>
+        </Section>
+      )}
       {rest.length > 0 && <Then decisions={rest} />}
     </>
+  );
+}
+
+function Saved({ words, onUndo }: Answered) {
+  return (
+    <div role="status" className={styles.saved}>
+      <Icon name="circleCheck" />
+      <p>{words}</p>
+      <Button size="small" onClick={onUndo}>
+        <Icon name="undo" size={14} />
+        Undo
+      </Button>
+    </div>
   );
 }
 
@@ -38,7 +63,8 @@ function First({ first, total, onAnswer }: FirstProps) {
       tone="needs"
       actions={
         <span className={styles.meta}>
-          {[AREA_WORDS[first.area], first.waiting].filter(Boolean).join(" · ")}
+          <Track area={first.area} />
+          {first.waiting && <span>{first.waiting}</span>}
         </span>
       }
     >
@@ -69,11 +95,16 @@ function Then({ decisions }: { decisions: DecisionItem[] }) {
         {decisions.map((item) => (
           <Row
             key={item.id}
-            title={<Link href={item.href}>{item.title}</Link>}
+            title={
+              <span className={styles.kindRow}>
+                <Icon name={KIND_ICONS[item.kind]} size={15} />
+                <Link href={item.href}>{item.title}</Link>
+              </span>
+            }
             detail={item.detail}
             end={
               <>
-                <span className={styles.meta}>{AREA_WORDS[item.area]}</span>
+                <Track area={item.area} />
                 <ButtonLink
                   href={item.href}
                   size="small"
@@ -87,5 +118,14 @@ function Then({ decisions }: { decisions: DecisionItem[] }) {
         ))}
       </Rows>
     </Section>
+  );
+}
+
+function Track({ area }: { area: Area }) {
+  return (
+    <span className={styles.track}>
+      <Icon name={AREA_ICONS[area]} size={13} />
+      {AREA_WORDS[area]}
+    </span>
   );
 }

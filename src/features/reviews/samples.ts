@@ -3,6 +3,7 @@
 import type { Attempt, ReviewData, ReviewPlaces, WorkRecord } from "./reviews";
 
 export const SAMPLE_REVIEW_PLACES: ReviewPlaces = {
+  steps: "/preview/agents/activity",
   queue: "/preview/agents/queue",
   review: "/preview/reviews/review",
   record: "/preview/reviews/work-record",

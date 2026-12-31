@@ -27,13 +27,20 @@ export type SprintDetail = {
   id: string;
   title: string;
   goal: string;
+  state: PlanSprint["state"];
   dates: "planned" | "active" | "finished";
   start: string | null;
   end: string | null;
   epic: { label: string; href: string } | null;
   tickets: SprintTicket[];
   parts: { name: string; branch: string }[];
-  pulls: { repository: string; label: string | null; href: string | null; detail: string }[];
+  pulls: {
+    repository: string;
+    label: string | null;
+    href: string | null;
+    detail: string;
+    state: "open" | "merged" | null;
+  }[];
   needs: string[];
   frees: string[];
   /** True while an agent works on one of its tickets, so it cannot be finished. */
@@ -44,7 +51,8 @@ export type Finishing = {
   sprint: SprintDetail;
   /** Other sprints that unfinished tickets can move to. */
   targets: { id: string; title: string }[];
-  after: string[];
+  /** What finishing changes, besides what is always true. */
+  after: { title: string; detail: string }[];
 };
 
 export type TimelineItem = {
@@ -55,6 +63,8 @@ export type TimelineItem = {
   start: string | null;
   end: string | null;
   needs: string | null;
+  /** How far a sprint is. Milestones and deadlines have none. */
+  state: PlanSprint["state"] | null;
 };
 
 export type TimelineData = { items: TimelineItem[]; warning: string | null };

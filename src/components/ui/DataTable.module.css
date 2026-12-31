@@ -2,7 +2,14 @@
   /* Holds the hidden headings, which would otherwise widen the page. */
   position: relative;
   overflow-x: auto;
-  border-bottom: 1px solid var(--line);
+  margin: var(--space-4) var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+/* Inside a section the space around it is there already. */
+:global(section) > .box {
+  margin: 0;
 }
 
 .table {
@@ -18,10 +25,6 @@
   border-bottom: 1px solid var(--line2);
   text-align: left;
   vertical-align: top;
-}
-
-.table tr > :first-child {
-  padding-left: var(--space-6);
 }
 
 .table th {
@@ -47,4 +50,10 @@
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+}
+
+@media (max-width: 40rem) {
+  .box {
+    margin-inline: var(--space-5);
+  }
 }

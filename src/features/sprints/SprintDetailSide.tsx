@@ -2,11 +2,23 @@ import Link from "next/link";
 import { Note } from "@/components/ui/Messages";
 import { Section } from "@/components/ui/Page";
 import { KeyFacts, Row, Rows } from "@/components/ui/Rows";
-import type { SprintDetail } from "./plan";
+import screen from "@/components/ui/screen.module.css";
+import { Tag } from "@/components/ui/Tag";
+import { countsOf, type SprintDetail } from "./plan";
 
 export function SprintDetailSide({ sprint }: { sprint: SprintDetail }) {
   return (
     <>
+      <Section title="Counts">
+        <ul className={`${screen.counts} ${screen.compact}`}>
+          {countsOf(sprint.tickets).map(({ label, count }) => (
+            <li key={label}>
+              <b>{count}</b>
+              {label}
+            </li>
+          ))}
+        </ul>
+      </Section>
       <Section title="Parts and branches">
         {sprint.parts.length === 0 && <Note>The parts are set when the sprint starts.</Note>}
         {sprint.parts.length > 0 && (
@@ -31,6 +43,7 @@ export function SprintDetailSide({ sprint }: { sprint: SprintDetail }) {
                 )
               }
               detail={pull.detail}
+              end={pull.state && <Tag>{pull.state === "open" ? "Open" : "Merged"}</Tag>}
             />
           ))}
         </Rows>

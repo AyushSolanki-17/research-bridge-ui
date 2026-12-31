@@ -1,0 +1,125 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-6) var(--space-2) 0.875rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+  font-size: 0.8125rem;
+}
+
+.path {
+  display: flex;
+  flex: 1 1 14rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  color: var(--mut);
+  overflow-wrap: anywhere;
+}
+
+.path a {
+  color: var(--mut);
+}
+
+.crumb::before {
+  content: "/";
+  margin-right: var(--space-2);
+}
+
+.where {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.search,
+.quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: 0 0.6875rem;
+  border: 1px solid var(--ctl2);
+  border-radius: var(--radius-control);
+  color: var(--mut);
+}
+
+.search {
+  flex: 0 1 14.375rem;
+}
+
+.search span {
+  flex: 1;
+}
+
+.search kbd {
+  padding: 0 0.3125rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  background: var(--soft);
+  font-size: var(--text-tiny);
+}
+
+.bell {
+  position: relative;
+  display: inline-flex;
+  padding: var(--space-2);
+}
+
+.dot {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--mark);
+}
+
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 5px;
+  background: var(--sel);
+  color: var(--ink);
+  font-size: 0.59375rem;
+  font-weight: 600;
+}
+
+.big {
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: 0.71875rem;
+}
+
+@media (max-width: 40rem) {
+  .bar {
+    padding-inline: var(--space-4);
+  }
+
+  /* The path takes the first line, so the buttons stay together on the second. */
+  .path {
+    flex-basis: 100%;
+  }
+
+  .search {
+    flex: none;
+    margin-left: auto;
+  }
+
+  .search > span,
+  .search kbd,
+  .quiet {
+    display: none;
+  }
+}

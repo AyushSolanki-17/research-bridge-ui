@@ -40,11 +40,11 @@ export function QueueView({ data, places, now = new Date(), ...actions }: QueueV
         actions={
           <>
             <ButtonLink href={places.connect}>
-              <Icon name="plug" />
+              <Icon name="plug" size={15} />
               Connect an agent
             </ButtonLink>
             <ButtonLink href={places.newTask} variant="primary">
-              <Icon name="plus" />
+              <Icon name="plus" size={15} />
               Queue a task
             </ButtonLink>
           </>
@@ -102,7 +102,12 @@ function Queue({ queue, places, now, onQueueAgain, onMakeWait, onIgnore }: Queue
         {queue.tasks.length === 0 && (
           <EmptyState
             title="The queue is empty"
-            action={<ButtonLink href={places.newTask}>Queue a task</ButtonLink>}
+            action={
+              <ButtonLink href={places.newTask}>
+                <Icon name="plus" size={15} />
+                Queue a task
+              </ButtonLink>
+            }
           >
             Choose a ticket or a sprint, and one of your agents can take it.
           </EmptyState>

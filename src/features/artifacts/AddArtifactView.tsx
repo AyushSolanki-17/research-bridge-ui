@@ -34,9 +34,10 @@ export function AddArtifactView({ data, listHref, ...rest }: AddArtifactViewProp
         actions={
           <>
             <ButtonLink href={listHref}>Cancel</ButtonLink>
-            {/* An agent sends its own file, so there is nothing to add by hand. */}
-            {way !== "agent" && data.status === "ready" && (
-              <Button type="submit" form={formId} variant="primary">
+            {data.status === "ready" && (
+              // An agent sends its own file, so there is nothing to add by hand there.
+              <Button type="submit" form={formId} variant="primary" disabled={way === "agent"}>
+                <Icon name="plus" size={15} />
                 Add
               </Button>
             )}

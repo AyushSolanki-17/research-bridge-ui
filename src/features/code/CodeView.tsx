@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 import { LoadedView } from "@/components/ui/LoadedView";
 import { PageHeader, Section } from "@/components/ui/Page";
 import { type PathStep, StepPath } from "@/components/ui/StepPath";
@@ -27,8 +28,14 @@ export function CodeView({ data, steps, onRefresh, onConnect, now = new Date() }
         summary={data.status === "ready" && answerAge(data.value.answered_at, now)}
         actions={
           <>
-            <Button onClick={onRefresh}>Update now</Button>
-            <Button onClick={onConnect}>Connect a repository</Button>
+            <Button onClick={onRefresh}>
+              <Icon name="refresh" size={15} />
+              Update now
+            </Button>
+            <Button onClick={onConnect}>
+              <Icon name="plus" size={15} />
+              Connect a repository
+            </Button>
           </>
         }
       />

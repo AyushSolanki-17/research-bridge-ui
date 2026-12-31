@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { Button, ButtonLink } from "@/components/ui/Button";
+import { cx } from "@/components/ui/cx";
 import { type Column, DataTable } from "@/components/ui/DataTable";
+import { Icon } from "@/components/ui/Icon";
 import { LoadedView } from "@/components/ui/LoadedView";
 import { Note } from "@/components/ui/Messages";
 import { PageHeader, Section } from "@/components/ui/Page";
+import { Segmented } from "@/components/ui/Segmented";
 import { StateTag } from "@/components/ui/StateTag";
 import { type PathStep, StepPath } from "@/components/ui/StepPath";
 import type { Loaded } from "@/lib/useLoaded";
@@ -38,8 +41,16 @@ export function SprintFlowView(props: SprintFlowViewProps) {
         summary="Sprints in one column can run at the same time."
         actions={
           <>
-            <ButtonLink href={timelineHref}>Timeline</ButtonLink>
+            <Segmented
+              label="View"
+              chosen="flow"
+              items={[
+                { id: "flow", label: "Flow" },
+                { id: "timeline", label: "Timeline", href: timelineHref },
+              ]}
+            />
             <Button variant="primary" onClick={onNew}>
+              <Icon name="plus" size={15} />
               New sprint
             </Button>
           </>
@@ -76,14 +87,29 @@ function Columns({ sprints, agentHref }: { sprints: PlanSprint[]; agentHref: str
         const inColumn = sprints.filter((sprint) => sprint.column === number);
         return (
           <div key={number} className={styles.column}>
+            {index > 0 && (
+              <span className={styles.arrow}>
+                <Icon name="chevronRight" />
+              </span>
+            )}
             <h2>{stageName(index, inColumn.length)}</h2>
             {inColumn.map((sprint) => (
-              <article key={sprint.id} className={styles.node}>
+              <article
+                key={sprint.id}
+                className={cx(styles.node, sprint.state === "started" && styles.current)}
+              >
                 <Link href={sprint.href}>{sprint.title}</Link>
-                <StateTag kind="sprint" state={sprint.state} />
+                <StateTag
+                  kind="sprint"
+                  state={sprint.state}
+                  {...(sprint.state === "waiting" && {
+                    label: `Waiting for ${sprint.needs.join(", ")}`,
+                  })}
+                />
                 <span>{sprint.detail}</span>
                 {sprint.state === "ready" && (
                   <ButtonLink href={agentHref} size="small">
+                    <Icon name="agent" size={14} />
                     Give to an agent
                   </ButtonLink>
                 )}

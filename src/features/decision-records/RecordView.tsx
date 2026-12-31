@@ -7,7 +7,12 @@ import screen from "@/components/ui/screen.module.css";
 import { Tag } from "@/components/ui/Tag";
 import { WhyStrip } from "@/components/ui/Trail";
 import type { Loaded } from "@/lib/useLoaded";
-import { RecordDecision, type RecordDecisionActions } from "./RecordDecision";
+import {
+  DecisionButtons,
+  RecordDecision,
+  type RecordDecisionActions,
+  useDecision,
+} from "./RecordDecision";
 import { RecordSide } from "./RecordSide";
 import type { DecisionRecord, Option } from "./records";
 
@@ -42,6 +47,7 @@ const COLUMNS: Column<Option>[] = [
 type OpenedProps = Omit<RecordViewProps, "data"> & { record: DecisionRecord };
 
 function Opened({ record, listHref, ...actions }: OpenedProps) {
+  const decision = useDecision(record, actions);
   const why = record.ticket ? [...record.why, record.ticket] : record.why;
   return (
     <>
@@ -55,12 +61,13 @@ function Opened({ record, listHref, ...actions }: OpenedProps) {
           </>
         }
         summary={`Decision record ${record.number}`}
+        actions={record.state === "proposed" && <DecisionButtons decision={decision} />}
       />
       {why.length > 0 && <WhyStrip links={why} />}
       <Split
         aside={
           <>
-            <RecordDecision record={record} {...actions} />
+            <RecordDecision record={record} decision={decision} onReplace={actions.onReplace} />
             <RecordSide record={record} />
           </>
         }

@@ -1,6 +1,7 @@
 import { type FormEvent, useState } from "react";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Choice, TextAreaField } from "@/components/ui/Form";
+import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Page";
 import { type AgentPlaces, ago } from "./agents";
 import styles from "./agents.module.css";
@@ -55,10 +56,14 @@ export function AnswerSection(props: AnswerSectionProps) {
         />
         <div className={styles.buttons}>
           <Button type="submit" variant="primary" disabled={!answer}>
+            <Icon name="send" size={15} />
             Send answer
           </Button>
           <ButtonLink href={places.activity}>Open what it did</ButtonLink>
-          <Button onClick={() => onTakeBack(detail.question.id)}>Take the task back</Button>
+          <Button onClick={() => onTakeBack(detail.question.id)}>
+            <Icon name="undo" size={15} />
+            Take the task back
+          </Button>
         </div>
       </form>
     </Section>

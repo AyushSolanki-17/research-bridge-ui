@@ -56,6 +56,7 @@ export const SAMPLE_SPRINT: SprintDetail = {
   id: "s2",
   title: "Window experiments",
   goal: "Find the smallest window that keeps accuracy within one point.",
+  state: "started",
   dates: "active",
   start: "2026-12-14",
   end: "2027-01-09",
@@ -73,8 +74,14 @@ export const SAMPLE_SPRINT: SprintDetail = {
     { name: "Tests", branch: "memory-test" },
   ],
   pulls: [
-    { repository: "ldm-code", label: "31", href: HREF, detail: "1 check failed · Open" },
-    { repository: "ldm-paper", label: null, href: null, detail: "No pull request yet" },
+    { repository: "ldm-code", label: "31", href: HREF, detail: "1 check failed", state: "open" },
+    {
+      repository: "ldm-paper",
+      label: null,
+      href: null,
+      detail: "No pull request yet",
+      state: null,
+    },
   ],
   needs: ["Working baseline (Done)"],
   frees: ["Paper figures"],
@@ -92,7 +99,9 @@ export const SAMPLE_FINISHING: Finishing = {
     { id: "s3", title: "Public code" },
     { id: "s4", title: "Paper figures" },
   ],
-  after: ["“Paper figures” becomes ready. It was waiting only for this sprint."],
+  after: [
+    { title: "“Paper figures” becomes ready", detail: "It was waiting only for this sprint" },
+  ],
 };
 
 function dated(
@@ -102,17 +111,34 @@ function dated(
   start: string | null,
   end: string,
   needs: string | null = null,
+  state: TimelineData["items"][number]["state"] = null,
 ) {
-  return { id, kind, title, href: kind === "sprint" ? HREF : null, start, end, needs };
+  return { id, kind, title, href: kind === "sprint" ? HREF : null, start, end, needs, state };
 }
 
 export const SAMPLE_TIMELINE: TimelineData = {
   items: [
-    dated("a", "sprint", "Working baseline", "2026-12-01", "2026-12-12"),
-    dated("b", "sprint", "Window experiments", "2026-12-14", "2027-01-09", "Working baseline"),
+    dated("a", "sprint", "Working baseline", "2026-12-01", "2026-12-12", null, "done"),
+    dated(
+      "b",
+      "sprint",
+      "Window experiments",
+      "2026-12-14",
+      "2027-01-09",
+      "Working baseline",
+      "started",
+    ),
     dated("c", "milestone", "Window size chosen", null, "2027-01-12"),
-    dated("d", "sprint", "Public code", "2026-12-18", "2027-01-15", "Working baseline"),
-    dated("e", "sprint", "Paper figures", "2027-01-09", "2027-01-30", "Window experiments"),
+    dated("d", "sprint", "Public code", "2026-12-18", "2027-01-15", "Working baseline", "ready"),
+    dated(
+      "e",
+      "sprint",
+      "Paper figures",
+      "2027-01-09",
+      "2027-01-30",
+      "Window experiments",
+      "waiting",
+    ),
     dated("f", "deadline", "Paper due", null, "2027-03-14", "Everything except Public code"),
   ],
   warning: "If “Window experiments” ends more than 9 days late, the figures and results overlap.",

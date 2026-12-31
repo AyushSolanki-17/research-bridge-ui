@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { type Column, DataTable } from "@/components/ui/DataTable";
 import { FilterMenu } from "@/components/ui/FilterMenu";
+import { Icon } from "@/components/ui/Icon";
 import { LoadedView } from "@/components/ui/LoadedView";
 import { Note } from "@/components/ui/Messages";
 import { PageHeader, Split } from "@/components/ui/Page";
@@ -28,8 +29,12 @@ export function RecordsView({ data, filters, places, onFilter }: RecordsViewProp
         summary="Why the code is the way it is. One short file for each decision."
         actions={
           <>
-            <ButtonLink href={places.templates}>Templates</ButtonLink>
+            <ButtonLink href={places.templates}>
+              <Icon name="templates" size={15} />
+              Templates
+            </ButtonLink>
             <ButtonLink href={places.write} variant="primary">
+              <Icon name="plus" size={15} />
               Write one
             </ButtonLink>
           </>

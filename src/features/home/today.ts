@@ -2,7 +2,7 @@
 
 export type Area = "research" | "engineering";
 
-export type DecisionKind = "question" | "review" | "suggestion" | "claim" | "run";
+export type DecisionKind = "question" | "permission" | "review" | "suggestion" | "claim" | "run";
 
 export type DecisionItem = {
   id: string;
@@ -39,11 +39,23 @@ export type TodayData = {
 
 export const ACTION_WORDS: Record<DecisionKind, string> = {
   question: "Answer",
+  permission: "Look",
   review: "Review",
   suggestion: "Look",
   claim: "Check",
   run: "Look",
 };
+
+export const KIND_ICONS = {
+  question: "chatQuestion",
+  permission: "shieldCheck",
+  review: "eye",
+  suggestion: "sparkles",
+  claim: "refresh",
+  run: "loader",
+} as const;
+
+export const AREA_ICONS = { research: "bookOpen", engineering: "code" } as const;
 
 export const AREA_WORDS: Record<Area, string> = {
   research: "Research",

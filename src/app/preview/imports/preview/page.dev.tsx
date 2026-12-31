@@ -21,6 +21,7 @@ export default function ImportPreviewPage() {
     cancelHref: "/preview/sprints/flow",
     onSource: setSource,
     onImport: (choices: object) => setDone(JSON.stringify(choices)),
+    onFix: (itemId: string) => setDone(`Fix item ${itemId}`),
   };
   const view = (value: ImportPreview) => (
     <ImportView data={{ status: "ready", value }} {...actions} />

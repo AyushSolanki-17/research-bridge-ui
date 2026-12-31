@@ -36,7 +36,7 @@ export function NewTaskView({ data, places, onQueue, now = new Date() }: NewTask
             <ButtonLink href={places.queue}>Cancel</ButtonLink>
             {canAdd && (
               <Button type="submit" form={formId} variant="primary">
-                <Icon name="plus" />
+                <Icon name="plus" size={15} />
                 Add to queue
               </Button>
             )}

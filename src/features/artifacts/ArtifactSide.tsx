@@ -48,6 +48,7 @@ function Links({ artifact, kind, title, whenEmpty }: LinksProps) {
               key={link.href + link.label}
               title={<Link href={link.href}>{link.label}</Link>}
               detail={link.detail}
+              end={link.is_checked && <Tag tone="green">Passed</Tag>}
             />
           ))}
         </Rows>
@@ -75,7 +76,7 @@ function Versions({ artifact, onCompare }: VersionsProps) {
               detail={[formatMoment(version.saved_at), version.note].filter(Boolean).join(" · ")}
               end={
                 version.number === artifact.version ? (
-                  <Tag tone="green">Latest</Tag>
+                  <Tag tone="solid">Latest</Tag>
                 ) : (
                   <Button
                     size="small"

@@ -30,55 +30,113 @@
   overflow-wrap: anywhere;
 }
 
-.chart {
+.scroll {
+  overflow-x: auto;
   padding: var(--space-5) var(--space-6);
   border-bottom: 1px solid var(--line);
   font-size: var(--text-small);
 }
 
-.months,
+.chart {
+  min-width: 36rem;
+}
+
+.weeks {
+  min-width: 72rem;
+}
+
 .line {
   display: grid;
-  grid-template-columns: minmax(6rem, 12rem) minmax(0, 1fr);
+  grid-template-columns: 11rem minmax(0, 1fr);
   gap: var(--space-4);
+  align-items: center;
+  min-height: 2.5rem;
+  overflow-wrap: anywhere;
 }
 
 .months {
-  grid-template-columns: repeat(auto-fit, minmax(2rem, 1fr));
-  margin-left: calc(min(12rem, 35%) + var(--space-4));
-  color: var(--mut);
+  display: flex;
 }
 
-.line {
-  align-items: center;
-  min-height: 1.75rem;
-  overflow-wrap: anywhere;
+.months > span {
+  flex-basis: 0;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 var(--space-3);
+  border-left: 1px solid var(--line);
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .track {
   position: relative;
-  height: 0.875rem;
-  margin-right: 0.875rem;
+  height: 1.75rem;
+  border-left: 1px solid var(--line2);
 }
 
 .bar,
 .point {
   position: absolute;
   top: 0;
+  display: flex;
+  align-items: center;
   height: 100%;
-  border-radius: var(--radius-control);
+  overflow: hidden;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bar {
+  padding: 0 var(--space-3);
+  border: 1.5px solid transparent;
+  border-radius: 3px;
   background: var(--blue);
+  color: var(--card);
+}
+
+.done {
+  background: var(--green);
+}
+
+.ready,
+.waiting {
+  border: 1.5px dashed var(--ctl);
+  background: var(--grayb);
+  color: var(--ink);
 }
 
 .point {
-  width: 0.875rem;
-  rotate: 45deg;
-  border-radius: 1px;
+  gap: var(--space-2);
+  margin-left: -6px;
+}
+
+.before {
+  flex-direction: row-reverse;
+  margin: 0 -6px 0 0;
+}
+
+.column {
+  position: relative;
+}
+
+.arrow {
+  position: absolute;
+  top: 2.25rem;
+  left: -1.0625rem;
+  color: var(--mut);
+}
+
+.current {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px var(--blue);
 }
 
 @media (max-width: 40rem) {
-  .columns,
-  .chart {
-    padding-inline: var(--space-5);
+  .line {
+    grid-template-columns: 8rem minmax(0, 1fr);
+  }
+
+  .arrow {
+    display: none;
   }
 }

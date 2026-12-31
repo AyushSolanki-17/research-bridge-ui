@@ -43,6 +43,11 @@ export function AttemptSection({ attempt, number, places }: AttemptSectionProps)
       actions={
         <span className={styles.by}>
           <Tag tone={tone}>{word}</Tag>
+          {attempt.state === "stopped" && places.steps && (
+            <ButtonLink href={places.steps} size="small">
+              See steps
+            </ButtonLink>
+          )}
           {attempt.state === "review" && (
             <ButtonLink href={places.review} size="small" variant="primary">
               Review
@@ -59,42 +64,45 @@ export function AttemptSection({ attempt, number, places }: AttemptSectionProps)
         columns={columns}
         keyOf={(item) => item.id}
       />
-      <KeyFacts
-        facts={[
-          { name: "Problems", value: attempt.problems.join(" ") || "None reported" },
-          { name: "Files", value: changedWords(attempt.files) },
-          {
-            name: "Runs",
-            value: <Links items={attempt.runs.map((run) => [run.name, run.href])} />,
-          },
-          {
-            name: "Pull request",
-            value: (
-              <Links
-                items={attempt.pull_requests.map((item) => [
-                  `#${item.number} ${item.title}`,
-                  item.href,
-                ])}
-              />
-            ),
-          },
-          {
-            name: "Commits",
-            value: (
-              <Links
-                items={attempt.commits.map((item) => [
-                  `${item.sha.slice(0, 7)} ${item.message}`,
-                  item.href,
-                ])}
-              />
-            ),
-          },
-          {
-            name: "Artifacts",
-            value: <Links items={attempt.artifacts.map((item) => [item.title, item.href])} />,
-          },
-        ]}
-      />
+      <div className={styles.boxed}>
+        <h3>Problems and files</h3>
+        <KeyFacts
+          facts={[
+            { name: "Problems", value: attempt.problems.join(" ") || "None reported" },
+            { name: "Files", value: changedWords(attempt.files) },
+            {
+              name: "Runs",
+              value: <Links items={attempt.runs.map((run) => [run.name, run.href])} />,
+            },
+            {
+              name: "Pull request",
+              value: (
+                <Links
+                  items={attempt.pull_requests.map((item) => [
+                    `#${item.number} ${item.title}`,
+                    item.href,
+                  ])}
+                />
+              ),
+            },
+            {
+              name: "Commits",
+              value: (
+                <Links
+                  items={attempt.commits.map((item) => [
+                    `${item.sha.slice(0, 7)} ${item.message}`,
+                    item.href,
+                  ])}
+                />
+              ),
+            },
+            {
+              name: "Artifacts",
+              value: <Links items={attempt.artifacts.map((item) => [item.title, item.href])} />,
+            },
+          ]}
+        />
+      </div>
     </Section>
   );
 }

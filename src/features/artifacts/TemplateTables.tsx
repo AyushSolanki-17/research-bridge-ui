@@ -1,5 +1,6 @@
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { type Column, DataTable } from "@/components/ui/DataTable";
+import { Icon } from "@/components/ui/Icon";
 import { Note } from "@/components/ui/Messages";
 import { Section } from "@/components/ui/Page";
 import styles from "./artifacts.module.css";
@@ -102,6 +103,7 @@ export function GuidelineList({ guidelines, onEdit, onNew }: GuidelineListProps)
         />
       )}
       <Button size="small" onClick={onNew}>
+        <Icon name="plus" size={15} />
         Write a guideline
       </Button>
       <div className={styles.note}>

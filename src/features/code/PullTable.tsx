@@ -26,7 +26,14 @@ const COLUMNS: Column<PullRequest>[] = [
     heading: "Checks",
     cell: ({ checks }) => <StateTag kind="test" state={checks.state} label={checkWords(checks)} />,
   },
-  { heading: "Code state", cell: (pull) => <Tag>{CODE_STATE_WORDS[pull.code_state]}</Tag> },
+  {
+    heading: "Code state",
+    cell: (pull) => (
+      <Tag tone={pull.code_state === "merged" ? "solid" : "plain"}>
+        {CODE_STATE_WORDS[pull.code_state]}
+      </Tag>
+    ),
+  },
   {
     heading: "Ticket state",
     cell: ({ ticket }) => (ticket ? <StateTag kind="ticket" state={ticket.state} /> : "No ticket"),

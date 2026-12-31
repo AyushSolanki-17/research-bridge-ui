@@ -22,7 +22,7 @@ export function ConnectSide({ places, newToken, onMakeToken }: ConnectSideProps)
         </p>
         <div className={styles.buttons}>
           <Button size="small" onClick={onMakeToken}>
-            <Icon name="key" />
+            <Icon name="key" size={15} />
             Make a token
           </Button>
         </div>

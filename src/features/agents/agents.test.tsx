@@ -56,7 +56,7 @@ describe("agent queue", () => {
     renderQueue();
     await person.click(screen.getByRole("button", { name: "State" }));
     await person.click(screen.getByRole("menuitem", { name: "Queued" }));
-    expect(screen.getByText("2 of 8 tasks")).toBeTruthy();
+    expect(screen.getByText("2 of 9 tasks")).toBeTruthy();
   });
 
   it("says that an empty queue is empty", () => {

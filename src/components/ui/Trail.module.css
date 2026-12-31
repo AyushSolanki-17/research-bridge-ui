@@ -30,3 +30,19 @@
     padding-inline: var(--space-5);
   }
 }
+
+.progress {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.progress > span {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.progress > .reached {
+  background: var(--mark);
+}

@@ -88,6 +88,18 @@ export const SAMPLE_TASKS: Task[] = [
     questions: [{ id: "q1", text: "Lower the batch size, or skip 32k?", asked_at: minutesAgo(40) }],
   }),
   task("t2", "WEB-6", "Fix the menu on phones", { last_word: "Running the tests" }),
+  task("t9", "WEB-7", "Add a publications page", {
+    state: "asking",
+    agent: "Codex",
+    questions: [
+      {
+        id: "q2",
+        text: "May I add one package? It uses the network",
+        asked_at: minutesAgo(12),
+        is_permission: true,
+      },
+    ],
+  }),
   task("t3", "LDM-15", "Tidy the config", {
     ...UNTAKEN,
     agent: null,

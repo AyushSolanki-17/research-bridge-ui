@@ -22,6 +22,9 @@ The parts are in [`src/components/ui`](../../src/components/ui).
 | `FilterMenu` | A small button that narrows a list |
 | [`screen.module.css`](../../src/components/ui/screen.module.css) | Small layout classes: filter bar, stacked cell, note, counts |
 | `Icon` | The line icons |
+| `Tag` | A status in words. A known word gets its icon |
+| `Segmented` | A few views of one thing, side by side |
+| `AgentBlock` | The agent that speaks on a screen: picture, name and model |
 
 Preview pages are at `/preview/...` while developing, such as `/preview/shared/states`, `/preview/shared/controls` and `/preview/shared/records`. Each sample shows in the light and the dark colours, from [`Preview`](../../src/components/preview/Preview.tsx).
 

@@ -1,6 +1,9 @@
-import { type ReactNode, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { type ReactNode, useContext, useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { FrameContext } from "@/components/ui/frameContext";
 import styles from "./Preview.module.css";
+import { previewFrame } from "./previewFrame";
 
 /** A screen with its states: choose one, and light or dark. */
 export function Variants({ variants }: { variants: Record<string, ReactNode> }) {
@@ -10,6 +13,13 @@ export function Variants({ variants }: { variants: Record<string, ReactNode> }) 
   // Screens get their data in the browser, so dates are written as the person sees them.
   const [isShown, setIsShown] = useState(false);
   useEffect(() => setIsShown(true), []);
+  // The frame around the screen is the one the design draws there.
+  const frame = useContext(FrameContext);
+  const screen = usePathname()?.replace("/preview/", "") ?? "";
+  useEffect(() => {
+    frame?.setOverride(previewFrame(screen, isDark));
+    return () => frame?.setOverride(null);
+  }, [frame, screen, isDark]);
   return (
     <div className={`${isDark ? "dark" : "light"} ${styles.screen}`}>
       <div role="toolbar" aria-label="Preview" className={styles.toolbar}>

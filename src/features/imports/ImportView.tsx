@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { type Column, DataTable } from "@/components/ui/DataTable";
 import { SelectField } from "@/components/ui/Form";
+import { Icon } from "@/components/ui/Icon";
 import { LoadedView } from "@/components/ui/LoadedView";
 import { Note } from "@/components/ui/Messages";
 import { PageHeader } from "@/components/ui/Page";
@@ -28,6 +28,8 @@ type ImportViewProps = {
   cancelHref: string;
   onSource: (source: Source) => void;
   onImport: (choices: Record<string, Choice>) => void;
+  /** Opens an item with a problem, to put it right. */
+  onFix: (itemId: string) => void;
 };
 
 /** A preview of an import. Nothing is saved until the person confirms. */
@@ -42,11 +44,15 @@ export function ImportView({ data, ...rest }: ImportViewProps) {
 type PreviewProps = Omit<ImportViewProps, "data"> & { preview: ImportPreview };
 
 const SOURCES: [Source, string][] = [
+  ["zotero", "Zotero"],
   ["github", "GitHub Issues"],
   ["file", "Backlog file"],
+  ["ris", "RIS"],
+  ["bibtex", "BibTeX"],
+  ["free_app", "Free app"],
 ];
 
-function Preview({ preview, source, cancelHref, onSource, onImport }: PreviewProps) {
+function Preview({ preview, source, cancelHref, onSource, onImport, onFix }: PreviewProps) {
   const [chosen, setChosen] = useState<Record<string, Choice>>({});
   const count = savedCount(preview, chosen);
   const submit = () =>
@@ -91,7 +97,7 @@ function Preview({ preview, source, cancelHref, onSource, onImport }: PreviewPro
         <DataTable
           label="What was found"
           items={preview.items}
-          columns={columns(chosen, (id, choice) => setChosen({ ...chosen, [id]: choice }))}
+          columns={columns(chosen, (id, choice) => setChosen({ ...chosen, [id]: choice }), onFix)}
           keyOf={(item) => item.id}
         />
       )}
@@ -107,6 +113,7 @@ function Preview({ preview, source, cancelHref, onSource, onImport }: PreviewPro
 function columns(
   chosen: Record<string, Choice>,
   onChoose: (id: string, choice: Choice) => void,
+  onFix: (id: string) => void,
 ): Column<ImportItem>[] {
   return [
     {
@@ -134,7 +141,8 @@ function columns(
       cell: (item) => {
         const choices = choicesFor(item.found);
         if (choices.length === 0) {
-          return item.found === "problem" ? "Skipped" : "Nothing to do";
+          if (item.found !== "problem") return "Nothing to do";
+          return <Problem item={item} onFix={onFix} onSkip={(id) => onChoose(id, "skip")} />;
         }
         return (
           <div className={`${screen.stacked} ${screen.quietLabel}`}>
@@ -152,10 +160,35 @@ function columns(
                 </option>
               ))}
             </SelectField>
-            {item.compare_href && <Link href={item.compare_href}>Compare the two</Link>}
+            {item.compare_href && (
+              <ButtonLink href={item.compare_href} size="small">
+                <Icon name="copy" size={14} />
+                Compare the two
+              </ButtonLink>
+            )}
           </div>
         );
       },
     },
   ];
+}
+
+type ProblemProps = {
+  item: ImportItem;
+  onFix: (id: string) => void;
+  onSkip: (id: string) => void;
+};
+
+/** An item that cannot be saved as it is. Skipped unless it is put right. */
+function Problem({ item, onFix, onSkip }: ProblemProps) {
+  return (
+    <span className={screen.buttons}>
+      <Button size="small" onClick={() => onFix(item.id)} aria-label={`Fix ${item.title}`}>
+        Fix
+      </Button>
+      <Button size="small" onClick={() => onSkip(item.id)} aria-label={`Skip ${item.title}`}>
+        Skip
+      </Button>
+    </span>
+  );
 }

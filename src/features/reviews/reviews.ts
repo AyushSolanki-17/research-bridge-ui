@@ -65,6 +65,8 @@ export type ReviewPlaces = {
   sprint?: string;
   newTask?: string;
   code?: string;
+  /** Each step an agent took. */
+  steps?: string;
 };
 
 /** The checks of an attempt in one sentence. */

@@ -1,6 +1,7 @@
 "use client";
 
 import { Button, ButtonLink } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 import { LoadedView } from "@/components/ui/LoadedView";
 import { PageHeader, Split } from "@/components/ui/Page";
 import { StateTag } from "@/components/ui/StateTag";
@@ -45,7 +46,10 @@ function Running({ detail, places, now, onTakeBack, onMessage }: RunningProps) {
         summary={summary.filter(Boolean).join(" · ")}
         actions={
           <>
-            <Button onClick={() => onTakeBack(task.id)}>Take it back</Button>
+            <Button onClick={() => onTakeBack(task.id)}>
+              <Icon name="undo" size={15} />
+              Take it back
+            </Button>
             {places.review && (
               <ButtonLink href={places.review} variant="primary">
                 When it finishes: review

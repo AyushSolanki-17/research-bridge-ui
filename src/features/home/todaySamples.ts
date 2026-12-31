@@ -32,6 +32,16 @@ export const SAMPLE_TODAY: TodayData = {
       options: [],
     },
     {
+      id: "d5",
+      kind: "permission",
+      area: "engineering",
+      title: "Allow Codex to install one package",
+      detail: "WEB-7 · Add a publications page · uses the network",
+      waiting: null,
+      href: HREF,
+      options: [],
+    },
+    {
       id: "d3",
       kind: "claim",
       area: "research",

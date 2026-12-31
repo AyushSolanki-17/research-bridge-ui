@@ -14,6 +14,7 @@ describe("import", () => {
         source="github"
         cancelHref="/back"
         onSource={vi.fn()}
+        onFix={vi.fn()}
         onImport={save}
       />,
     );

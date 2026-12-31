@@ -1,6 +1,7 @@
 "use client";
 
 import { ButtonLink } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 import { LoadedView } from "@/components/ui/LoadedView";
 import { PageHeader, Split } from "@/components/ui/Page";
 import { StepPath } from "@/components/ui/StepPath";
@@ -57,7 +58,12 @@ function Review({ review, places, onReview }: ReviewProps) {
           </>
         }
         actions={
-          pullRequest && <ButtonLink href={pullRequest.href}>Open the pull request</ButtonLink>
+          pullRequest && (
+            <ButtonLink href={pullRequest.href}>
+              <Icon name="pullRequest" size={15} />
+              Open the pull request
+            </ButtonLink>
+          )
         }
       />
       <WhyStrip links={review.why} />

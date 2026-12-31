@@ -25,7 +25,7 @@ function Lines({ lines, whenEmpty }: { lines: TodayLine[]; whenEmpty: string }) 
 export function TodayLists({ today }: { today: TodayData }) {
   return (
     <div className={styles.pair}>
-      <Section title="Blocked">
+      <Section title="Blocked" icon="octagonAlert">
         <Lines lines={today.blocked} whenEmpty="Nothing is blocked." />
       </Section>
       <Section title="Next in each project">
@@ -38,10 +38,18 @@ export function TodayLists({ today }: { today: TodayData }) {
 export function TodayAside({ today }: { today: TodayData }) {
   return (
     <>
-      <Section title="Due and overdue">
+      <Section title="Due and overdue" icon="calendarDays">
         <Lines lines={today.due} whenEmpty="No deadline is near." />
       </Section>
-      <Section title="Running now">
+      <Section
+        title="Running now"
+        icon="loader"
+        actions={
+          <span className={styles.meta} aria-disabled="true" title="Not built yet">
+            All
+          </span>
+        }
+      >
         <Lines lines={today.running} whenEmpty="Nothing is running." />
       </Section>
       <Section title="Recent">

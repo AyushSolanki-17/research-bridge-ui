@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 import { LoadedView } from "@/components/ui/LoadedView";
 import { PageHeader, Split } from "@/components/ui/Page";
 import { StateTag } from "@/components/ui/StateTag";
@@ -7,7 +8,7 @@ import { type PathStep, StepPath } from "@/components/ui/StepPath";
 import screen from "@/components/ui/screen.module.css";
 import { formatDay } from "@/lib/dates";
 import type { Loaded } from "@/lib/useLoaded";
-import { countsOf, type SprintDetail } from "./plan";
+import type { SprintDetail } from "./plan";
 import { SprintDetailSide } from "./SprintDetailSide";
 import { SprintTickets } from "./SprintTickets";
 
@@ -44,6 +45,7 @@ function Opened({ sprint, steps, agentHref, finishHref }: OpenedProps) {
         way={<StepPath label="Hand out work" steps={steps} current={0} />}
         meta={
           <>
+            <StateTag kind="sprint" state={sprint.state} />
             <StateTag kind="sprintDates" state={sprint.dates} />
             <span className={screen.small}>{dates(sprint)}</span>
           </>
@@ -56,7 +58,10 @@ function Opened({ sprint, steps, agentHref, finishHref }: OpenedProps) {
         actions={
           !isFinished && (
             <>
-              <ButtonLink href={agentHref}>Give to an agent</ButtonLink>
+              <ButtonLink href={agentHref}>
+                <Icon name="agent" size={15} />
+                Give to an agent
+              </ButtonLink>
               <ButtonLink href={finishHref} variant="primary">
                 Finish sprint
               </ButtonLink>
@@ -65,14 +70,6 @@ function Opened({ sprint, steps, agentHref, finishHref }: OpenedProps) {
         }
       />
       <Split aside={<SprintDetailSide sprint={sprint} />}>
-        <ul className={screen.counts}>
-          {countsOf(sprint.tickets).map(({ label, count }) => (
-            <li key={label}>
-              <b>{count}</b>
-              {label}
-            </li>
-          ))}
-        </ul>
         <SprintTickets tickets={sprint.tickets} />
       </Split>
     </>

@@ -5,7 +5,13 @@ import type { PathStep } from "@/components/ui/StepPath";
 export type TaskState =
   "queued" | "taken" | "asking" | "in_review" | "approved" | "sent_back" | "no_news";
 
-export type Question = { id: string; text: string; asked_at: string };
+export type Question = {
+  id: string;
+  text: string;
+  asked_at: string;
+  /** True when the agent asks to be allowed something, not for an opinion. */
+  is_permission?: boolean;
+};
 
 export type Task = {
   id: string;

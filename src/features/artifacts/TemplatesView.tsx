@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 import { LoadedView } from "@/components/ui/LoadedView";
 import { PageHeader, Split } from "@/components/ui/Page";
 import { Tabs } from "@/components/ui/Tabs";
@@ -34,8 +35,12 @@ export function TemplatesView({ data, addHref, agentsHref, ...actions }: Templat
         summary="What you and your agents follow when you write something"
         actions={
           <>
-            <Button onClick={actions.onBringIn}>Bring in templates</Button>
+            <Button onClick={actions.onBringIn}>
+              <Icon name="uploadTray" size={15} />
+              Bring in templates
+            </Button>
             <Button variant="primary" onClick={actions.onNewTemplate}>
+              <Icon name="plus" size={15} />
               New template
             </Button>
           </>

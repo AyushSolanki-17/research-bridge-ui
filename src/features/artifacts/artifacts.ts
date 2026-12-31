@@ -30,6 +30,8 @@ export type ArtifactLink = {
   label: string;
   href: string;
   detail: string | null;
+  /** The numbers it gives were compared with the run, and they agree. */
+  is_checked?: boolean;
 };
 
 export type Artifact = {

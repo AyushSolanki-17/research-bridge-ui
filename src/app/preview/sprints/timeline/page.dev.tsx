@@ -15,7 +15,10 @@ const long: TimelineData = {
 
 export default function TimelinePreview() {
   const [done, setDone] = useState("");
-  const actions = { onAddMilestone: () => setDone("Add a milestone") };
+  const actions = {
+    onAddMilestone: () => setDone("Add a milestone"),
+    onSeeOptions: () => setDone("See options"),
+  };
   const view = (value: TimelineData) => (
     <TimelineView data={{ status: "ready", value }} {...actions} />
   );

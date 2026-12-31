@@ -25,7 +25,7 @@ These take their data as props and can be seen only on their preview pages. The 
 | [`FinishSprintView`](../../src/features/sprints/FinishSprintView.tsx) | Where unfinished tickets go | `/preview/sprints/finish` |
 | [`TimelineView`](../../src/features/sprints/TimelineView.tsx) | Sprints, milestones and paper deadlines, also as a list | `/preview/sprints/timeline` |
 
-A sprint cannot be finished while an agent works on one of its tickets. Tests: `src/features/sprints/plan.test.tsx`.
+The timeline can be shown by month or by week. Its warning offers "See options", which has no screen yet. A sprint cannot be finished while an agent works on one of its tickets. Tests: `src/features/sprints/plan.test.tsx`.
 
 ## Checks
 

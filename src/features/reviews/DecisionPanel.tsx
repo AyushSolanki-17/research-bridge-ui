@@ -81,8 +81,12 @@ function YourDecision({ review, onReview }: Omit<DecisionPanelProps, "places">) 
         />
         {isMissing && <p role="alert">Write a comment, so that the agent knows what to change.</p>}
         <div className={styles.buttons}>
-          <Button type="submit">Send back</Button>
+          <Button type="submit">
+            <Icon name="undo" size={15} />
+            Send back
+          </Button>
           <Button variant={isClean ? "primary" : "default"} onClick={() => decide("approve")}>
+            <Icon name="check" size={15} />
             {isClean ? "Approve" : "Approve anyway"}
           </Button>
         </div>

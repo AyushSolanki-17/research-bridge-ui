@@ -1,7 +1,7 @@
 "use client";
 
+import { AgentBlock } from "@/components/ui/AgentBlock";
 import { LoadedView } from "@/components/ui/LoadedView";
-import { MadeBy } from "@/components/ui/MadeBy";
 import { PageHeader, Split } from "@/components/ui/Page";
 import { Tag } from "@/components/ui/Tag";
 import { DecisionStrip, WhyStrip } from "@/components/ui/Trail";
@@ -43,10 +43,9 @@ function Asked({ detail, places, isAnswered, now = new Date(), ...actions }: Ask
         crumbs={[{ label: "Agents", href: places.queue }, { label: detail.ticket_key }]}
         way={<DecisionStrip {...detail.position} />}
         meta={
-          <>
-            <MadeBy maker={{ by: "agent", name: detail.agent, model: detail.model }} />
+          <AgentBlock name={detail.agent} model={detail.model}>
             <Tag tone="waiting">Waiting for me</Tag>
-          </>
+          </AgentBlock>
         }
       />
       <WhyStrip links={detail.why} />

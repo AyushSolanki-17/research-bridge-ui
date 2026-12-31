@@ -2,6 +2,7 @@ import Link from "next/link";
 import { type FormEvent, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/Form";
+import { Icon } from "@/components/ui/Icon";
 import { Note } from "@/components/ui/Messages";
 import { Section } from "@/components/ui/Page";
 import { ReportedByAgent } from "@/components/ui/ReportedByAgent";
@@ -65,6 +66,7 @@ export function MessageBox({ onSend }: { onSend: (text: string) => void }) {
           onChange={(event) => setText(event.target.value)}
         />
         <Button type="submit" disabled={!text.trim()}>
+          <Icon name="send" size={15} />
           Leave message
         </Button>
       </form>

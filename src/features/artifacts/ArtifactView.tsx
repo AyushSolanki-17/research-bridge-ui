@@ -63,10 +63,19 @@ function Opened({ detail, places, comparison, ...actions }: OpenedProps) {
               <Icon name="download" size={15} />
               Download
             </Button>
-            <Button onClick={() => actions.onSaveToGithub(artifact.id)}>Save to GitHub</Button>
-            {places.ideas && <ButtonLink href={places.ideas}>Find ideas in it</ButtonLink>}
+            <Button onClick={() => actions.onSaveToGithub(artifact.id)}>
+              <Icon name="branch" size={15} />
+              Save to GitHub
+            </Button>
+            {places.ideas && (
+              <ButtonLink href={places.ideas}>
+                <Icon name="bulb" size={15} />
+                Find ideas in it
+              </ButtonLink>
+            )}
             {places.claim && (
               <ButtonLink href={places.claim} variant="primary">
+                <Icon name="scale" size={15} />
                 Use in a claim
               </ButtonLink>
             )}

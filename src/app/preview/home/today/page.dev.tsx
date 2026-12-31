@@ -21,6 +21,10 @@ const long: TodayData = {
 export default function TodayPreview() {
   const [done, setDone] = useState("");
   const answer = (id: string, option: string) => setDone(`Answered ${id}: ${option}`);
+  const answered = {
+    words: "Lowered to 2. Claude Code reads it when it next checks in.",
+    onUndo: () => setDone("Undo"),
+  };
   const view = (value: TodayData) => (
     <TodayView data={{ status: "ready", value }} onAnswer={answer} />
   );
@@ -29,6 +33,13 @@ export default function TodayPreview() {
       <Variants
         variants={{
           Ready: view(SAMPLE_TODAY),
+          Answered: (
+            <TodayView
+              data={{ status: "ready", value: SAMPLE_TODAY }}
+              onAnswer={answer}
+              answered={answered}
+            />
+          ),
           "Nothing waits": view({ ...SAMPLE_TODAY, decisions: [] }),
           "First day": view(FIRST_DAY),
           "Long text": view(long),

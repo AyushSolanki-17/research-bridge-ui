@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { type ReactNode, useEffect, useRef } from "react";
+import { type ReactNode, useContext, useEffect, useRef } from "react";
 import { cx } from "./cx";
+import { FrameContext } from "./frameContext";
+import { Icon, type IconName } from "./Icon";
 import styles from "./Page.module.css";
 import { SidePanel } from "./SidePanel";
 
@@ -25,10 +27,17 @@ export function PageHeader(props: PageHeaderProps) {
     document.title = `${title} - Research Bridge`;
   }, [title]);
   useEffect(() => heading.current?.focus(), []);
+  // Inside the app's frame the path is in the top bar. Alone, it stays above the title.
+  const frame = useContext(FrameContext);
+  const path = JSON.stringify(crumbs);
+  useEffect(() => {
+    frame?.setCrumbs(JSON.parse(path));
+    return () => frame?.setCrumbs([]);
+  }, [frame, path]);
 
   return (
     <header className={styles.header}>
-      {crumbs.length > 0 && (
+      {!frame && crumbs.length > 0 && (
         <nav className={styles.crumbs} aria-label="Path">
           {crumbs.map((crumb) => (
             <span key={crumb.label}>
@@ -66,6 +75,7 @@ export function Split({ children, aside }: { children: ReactNode; aside: ReactNo
 
 type SectionProps = {
   title: string;
+  icon?: IconName | undefined;
   /** Hides the heading from view and keeps it for screen readers. */
   isTitleHidden?: boolean;
   count?: number;
@@ -76,11 +86,16 @@ type SectionProps = {
 
 /** A part of a screen, divided from the next by a thin line. */
 export function Section(props: SectionProps) {
-  const { title, count, actions, tone = "plain", isTitleHidden = false, children } = props;
+  const { title, icon, count, actions, tone = "plain", isTitleHidden = false, children } = props;
   return (
     <section className={cx(styles.section, tone === "needs" && styles.needs)} aria-label={title}>
       <div className={cx(styles.sectionTop, isTitleHidden && styles.hidden)}>
         <h2>
+          {icon && (
+            <span className={styles.headingIcon}>
+              <Icon name={icon} size={15} />
+            </span>
+          )}
           {title}{" "}
           {count !== undefined && count > 0 && <span className={styles.count}>{count}</span>}
         </h2>

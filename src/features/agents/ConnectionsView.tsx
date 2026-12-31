@@ -36,7 +36,7 @@ export function ConnectionsView({ data, places, now = new Date(), ...rest }: Con
         summary="Programs you start yourself. They reach your work through one connection each."
         actions={
           <ButtonLink href={places.connect} variant="primary">
-            <Icon name="plug" />
+            <Icon name="plug" size={15} />
             Connect an agent
           </ButtonLink>
         }
@@ -62,7 +62,12 @@ function Connections({ data, places, now, onAllow, onDisconnect, onNewToken }: C
     return (
       <EmptyState
         title="No agent is connected"
-        action={<ButtonLink href={places.connect}>Connect an agent</ButtonLink>}
+        action={
+          <ButtonLink href={places.connect}>
+            <Icon name="plug" size={15} />
+            Connect an agent
+          </ButtonLink>
+        }
       >
         Connect one, and it can take tasks from the queue.
       </EmptyState>

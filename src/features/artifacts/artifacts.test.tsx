@@ -92,7 +92,7 @@ describe("add an artifact", () => {
   it("adds a link only with an address", async () => {
     const person = userEvent.setup();
     const add = renderAdd();
-    expect(screen.queryByRole("button", { name: "Add" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Add" })).toHaveProperty("disabled", true);
     await person.click(screen.getByRole("tab", { name: "A link" }));
     await person.click(screen.getByRole("button", { name: "Add" }));
     expect(add).not.toHaveBeenCalled();

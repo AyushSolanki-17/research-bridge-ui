@@ -5,8 +5,10 @@ import { useState } from "react";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { type Column, DataTable } from "@/components/ui/DataTable";
 import { SelectField } from "@/components/ui/Form";
+import { Icon } from "@/components/ui/Icon";
 import { LoadedView } from "@/components/ui/LoadedView";
 import { PageHeader, Section } from "@/components/ui/Page";
+import { Row, Rows } from "@/components/ui/Rows";
 import { StateTag } from "@/components/ui/StateTag";
 import screen from "@/components/ui/screen.module.css";
 import type { Loaded } from "@/lib/useLoaded";
@@ -27,6 +29,20 @@ export function FinishSprintView({ data, ...rest }: FinishSprintViewProps) {
     </LoadedView>
   );
 }
+
+/** True of every sprint that is finished. */
+const ALWAYS = [
+  {
+    title: "Code is not merged",
+    detail: "Finishing a sprint does not merge code",
+    icon: "pullRequest" as const,
+  },
+  {
+    title: "Nothing is deleted",
+    detail: "Tickets, tries and results stay with the sprint",
+    icon: "archive" as const,
+  },
+];
 
 function Finish({
   sprint,
@@ -106,13 +122,22 @@ function Finish({
         />
       )}
       <Section title="What happens next">
-        <ul>
-          {after.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-          <li>Finishing a sprint does not merge code.</li>
-          <li>Nothing is deleted. Tickets, tries and results stay with the sprint.</li>
-        </ul>
+        <Rows>
+          {[...after.map((line) => ({ ...line, icon: "circlePlay" as const })), ...ALWAYS].map(
+            (line) => (
+              <Row
+                key={line.title}
+                title={
+                  <span className={screen.track}>
+                    <Icon name={line.icon} size={15} />
+                    <b>{line.title}</b>
+                  </span>
+                }
+                detail={line.detail}
+              />
+            ),
+          )}
+        </Rows>
       </Section>
     </>
   );

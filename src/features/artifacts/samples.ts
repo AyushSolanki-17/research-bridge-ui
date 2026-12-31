@@ -33,7 +33,13 @@ const REPORT: Artifact = {
   missing_parts: [],
   links: [
     { ...TICKET, label: "LDM-12 Add windowed attention" },
-    { kind: "run", label: "Runs 3, 5, 7 and 9", href: HREF, detail: "Numbers checked" },
+    {
+      kind: "run",
+      label: "Runs 3, 5, 7 and 9",
+      href: HREF,
+      detail: "Numbers checked",
+      is_checked: true,
+    },
     { kind: "claim", label: "Window 512 halves memory use", href: HREF, detail: "Supports" },
     { kind: "code", label: "model/attention.py", href: HREF, detail: "a41c9e2" },
   ],
@@ -148,7 +154,8 @@ export const SAMPLE_ADD: AddData = {
 };
 
 function template(id: string, name: string, must: string[], used: number) {
-  const text = [`# {title}`, ...must.map((part) => `## ${part}`)].join("\n");
+  const front = ["---", `kind: ${id}`, "status: proposed", "---"];
+  const text = [...front, `# {title}`, ...must.map((part) => `## ${part}`)].join("\n");
   return { id, name, kind: id, text, must_have: must, used, lives_in: null };
 }
 

@@ -34,9 +34,12 @@ export function ArtifactsView({ data, places, ...rest }: ArtifactsViewProps) {
         summary="Everything people and agents wrote for this project, in one place"
         actions={
           <>
-            <ButtonLink href={places.templates}>Templates</ButtonLink>
+            <ButtonLink href={places.templates}>
+              <Icon name="templates" size={15} />
+              Templates
+            </ButtonLink>
             <ButtonLink href={places.add} variant="primary">
-              <Icon name="plus" />
+              <Icon name="plus" size={15} />
               Add
             </ButtonLink>
           </>

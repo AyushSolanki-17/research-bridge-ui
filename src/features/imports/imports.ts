@@ -27,7 +27,7 @@ export type ImportPreview = {
   counts: Record<Found, number>;
 };
 
-export type Source = "file" | "github";
+export type Source = "zotero" | "github" | "file" | "ris" | "bibtex" | "free_app";
 
 /** What can be chosen for an item. The first choice is the safe one, taken unless changed. */
 export function choicesFor(found: Found): [Choice, string][] {

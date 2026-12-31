@@ -22,7 +22,7 @@ export function WaitingForMe({ tasks, places, now }: WaitingForMeProps) {
               key={question.id}
               title={
                 <span className={styles.asked}>
-                  <Icon name="circleQuestion" size={18} />
+                  <Icon name={question.is_permission ? "shieldCheck" : "chatQuestion"} size={18} />
                   <Link href={places.task(task.id)}>{question.text}</Link>
                 </span>
               }

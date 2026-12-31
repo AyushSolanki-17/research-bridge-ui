@@ -1,0 +1,168 @@
+"use client";
+
+import { useState } from "react";
+import { ButtonLink } from "@/components/ui/Button";
+import { Dialog } from "@/components/ui/Dialog";
+import { Icon } from "@/components/ui/Icon";
+import { LoadedView } from "@/components/ui/LoadedView";
+import { type Crumb, PageHeader, Section, Split } from "@/components/ui/Page";
+import { StateTag } from "@/components/ui/StateTag";
+import { Tag } from "@/components/ui/Tag";
+import type { Loaded } from "@/lib/useLoaded";
+import { AnswerForm } from "./AnswerForm";
+import { HypothesisForm } from "./HypothesisForm";
+import { QuestionForm } from "./QuestionForm";
+import { About, Answer, EvidenceSoFar, Hypotheses } from "./QuestionSections";
+import { LinkedRows, type PaperSummary, QuestionSides, type Stated } from "./QuestionSides";
+import type {
+  Decision,
+  Evidence,
+  Hypothesis,
+  Linked,
+  NewHypothesis,
+  NewQuestion,
+  Paths,
+  Question,
+} from "./research";
+import type { Saved } from "./SubmitForm";
+
+export type QuestionPage = {
+  question: Question;
+  hypotheses: Hypothesis[];
+  evidence: Evidence[];
+  allEvidenceHref?: string;
+  claims: Stated[] | Linked[];
+  ideas: Stated[];
+  papers: PaperSummary;
+  experiments: Stated[];
+  tickets: Stated[];
+  decisions: Decision[];
+  /** A line about what is linked to a record, by its ID. */
+  notes: Record<string, string>;
+};
+
+export type QuestionActions = {
+  onEdit: (question: NewQuestion) => Saved;
+  onAnswer: (answer: string, behind: string[]) => Saved;
+  onDrop: (reason: string) => Saved;
+  onAddHypothesis: (hypothesis: NewHypothesis) => Saved;
+  onChangeHypothesis: (hypothesis: Hypothesis, changes: NewHypothesis) => Saved;
+};
+
+type QuestionViewProps = QuestionActions & {
+  data: Loaded<QuestionPage>;
+  paths: Paths;
+  crumbs?: Crumb[];
+};
+
+/** One research question: what is expected, what is known, and what works on it. */
+export function QuestionView({ data, ...rest }: QuestionViewProps) {
+  return (
+    <LoadedView data={data} label="Loading the question…">
+      {(page) => <ReadyQuestion page={page} {...rest} />}
+    </LoadedView>
+  );
+}
+
+type Open = "edit" | "answer" | "add" | Hypothesis;
+
+type ReadyProps = QuestionActions & { page: QuestionPage; paths: Paths; crumbs?: Crumb[] };
+
+function ReadyQuestion({ page, paths, crumbs = [], ...actions }: ReadyProps) {
+  const [open, setOpen] = useState<Open>();
+  const { question } = page;
+  return (
+    <>
+      <PageHeader
+        title={question.text}
+        crumbs={crumbs}
+        meta={
+          <>
+            <Tag tone="blue" icon="circleQuestion">
+              Research question
+            </Tag>
+            <StateTag kind="question" state={question.state} />
+          </>
+        }
+        actions={
+          <ButtonLink variant="primary" href="/discover">
+            <Icon name="compass" />
+            Find papers
+          </ButtonLink>
+        }
+      />
+      <Split
+        aside={
+          <QuestionSides
+            papers={page.papers}
+            experiments={page.experiments}
+            tickets={page.tickets}
+            decisions={page.decisions}
+            paths={paths}
+          />
+        }
+      >
+        <About question={question} onEdit={() => setOpen("edit")} />
+        <Hypotheses
+          hypotheses={page.hypotheses}
+          notes={page.notes}
+          onAdd={() => setOpen("add")}
+          onChange={setOpen}
+        />
+        <EvidenceSoFar
+          evidence={page.evidence}
+          {...(page.allEvidenceHref && { allHref: page.allEvidenceHref })}
+        />
+        <Answer question={question} onWrite={() => setOpen("answer")} onDrop={actions.onDrop} />
+        <Section title="Claims from this question">
+          <LinkedRows records={page.claims} empty="No claims from this question yet." />
+        </Section>
+        <Section title="Ideas from this question">
+          <LinkedRows records={page.ideas} empty="No ideas from this question yet." />
+        </Section>
+      </Split>
+      {open && (
+        <QuestionDialog open={open} page={page} onClose={() => setOpen(undefined)} {...actions} />
+      )}
+    </>
+  );
+}
+
+type DialogProps = QuestionActions & { open: Open; page: QuestionPage; onClose: () => void };
+
+function QuestionDialog({ open, page, onClose, ...actions }: DialogProps) {
+  if (open === "edit") {
+    return (
+      <Dialog title="Edit the question" onClose={onClose}>
+        <QuestionForm start={page.question} onSave={actions.onEdit} onDone={onClose} />
+      </Dialog>
+    );
+  }
+  if (open === "answer") {
+    const choices = [
+      ...page.evidence.map((item) => ({ id: item.id, title: item.quote })),
+      ...page.experiments,
+    ];
+    return (
+      <Dialog title="Write an answer" onClose={onClose}>
+        <AnswerForm choices={choices} onSave={actions.onAnswer} onDone={onClose} />
+      </Dialog>
+    );
+  }
+  if (open === "add") {
+    return (
+      <Dialog title="Add a hypothesis" onClose={onClose}>
+        <HypothesisForm onSave={actions.onAddHypothesis} onDone={onClose} />
+      </Dialog>
+    );
+  }
+  return (
+    <Dialog title="Change the hypothesis" onClose={onClose}>
+      <HypothesisForm
+        start={open}
+        onSave={(changes) => actions.onChangeHypothesis(open, changes)}
+        onDone={onClose}
+      />
+    </Dialog>
+  );
+}

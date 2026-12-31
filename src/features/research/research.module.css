@@ -1,0 +1,148 @@
+.quote {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.quote blockquote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.90625rem;
+}
+
+.says {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--mut);
+  font-size: var(--text-tiny);
+  font-weight: 600;
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+}
+
+.quotes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16.25rem, 100%), 1fr));
+  gap: var(--space-4);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.list > li + li {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line2);
+}
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  color: var(--mut);
+  font-size: var(--text-small);
+}
+
+.counts b {
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.text {
+  max-width: 84ch;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.quiet {
+  color: var(--mut);
+  overflow-wrap: anywhere;
+}
+
+.start {
+  align-self: flex-start;
+}
+
+.refusals li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.refusals li + li {
+  border-top: 1px solid var(--line2);
+}
+
+.refusals strong {
+  font-weight: 500;
+}
+
+.refusals p {
+  color: var(--mut);
+  font-size: var(--text-small);
+}
+
+.refused {
+  display: flex;
+  color: var(--red);
+}
+
+.byline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.changed strong {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.chain {
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--line);
+  background: var(--soft);
+}
+
+.changed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--orgl);
+  background: var(--orgb);
+  overflow-wrap: anywhere;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-4);
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.missing {
+  color: var(--redt);
+}

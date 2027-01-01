@@ -27,7 +27,7 @@ The parts are in [`src/components`](../../src/components), in folders by purpose
 | `ReportedByAgent` | The mark on text that an agent wrote about its own work |
 | `FilterMenu` | A small button that narrows a list |
 | [`screen.module.css`](../../src/components/layout/screen.module.css) | Small layout classes: stacked cell, note, counts |
-| `Icon` | The line icons |
+| `Icon` | The line icons, from Lucide. Its drawings are in `Icon.tsx` and in `controlShapes`, `fileShapes` and `thingShapes` beside it |
 | `Tag` | A status in words. A known word gets its icon |
 | `Segmented` | A few views of one thing, side by side |
 | `AgentBlock` | The agent that speaks on a screen: picture, name and model |

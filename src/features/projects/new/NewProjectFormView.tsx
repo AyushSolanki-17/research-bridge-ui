@@ -16,6 +16,7 @@ import {
   shownParts,
 } from "../data/project";
 import styles from "../projects.module.css";
+import { KindArt } from "./KindArt";
 
 const TYPES: { kind: ProjectKind; text: string }[] = [
   { kind: "engineering", text: "For code only. Example: a lab website." },
@@ -102,6 +103,7 @@ function TypeChoice({ kind, onChoose }: { kind: ProjectKind; onChoose: (k: Proje
               onChange={() => onChoose(type.kind)}
               label={
                 <>
+                  <KindArt kind={type.kind} />
                   <strong>{type.kind === "both" ? "Both" : KIND_NAMES[type.kind]}</strong>
                   <span className={styles.quiet}>{type.text}</span>
                 </>

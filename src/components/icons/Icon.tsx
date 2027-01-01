@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import { CONTROL_SHAPES } from "./controlShapes";
+import { FILE_SHAPES } from "./fileShapes";
+import { THING_SHAPES } from "./thingShapes";
 
 /** The design's line icons. Each is decoration: the words beside it say what it means. */
 const SHAPES = {
@@ -813,7 +816,9 @@ const SHAPES = {
   ),
 } satisfies Record<string, ReactNode>;
 
-export type IconName = keyof typeof SHAPES;
+const ALL_SHAPES = { ...SHAPES, ...CONTROL_SHAPES, ...FILE_SHAPES, ...THING_SHAPES };
+
+export type IconName = keyof typeof ALL_SHAPES;
 
 export function Icon({ name, size = 14 }: { name: IconName; size?: number }) {
   return (
@@ -828,7 +833,7 @@ export function Icon({ name, size = 14 }: { name: IconName; size?: number }) {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      {SHAPES[name]}
+      {ALL_SHAPES[name]}
     </svg>
   );
 }

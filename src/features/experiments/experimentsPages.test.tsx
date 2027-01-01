@@ -65,7 +65,7 @@ test("after concluding, next links carry the experiment id without filling text"
   await waitFor(() => expect(changes).toHaveLength(1));
 
   expect(screen.getByRole("link", { name: "Write a claim" }).getAttribute("href")).toBe(
-    "/projects/p1/claims?question=q1",
+    "/projects/p1/claims?question=q1&experiment=e1",
   );
   expect(screen.getByRole("link", { name: "Answer the question" }).getAttribute("href")).toBe(
     "/projects/p1/questions/q1?experiment=e1",

@@ -10,8 +10,8 @@ import { useConcludeExperiment, useExperiment, useExperiments } from "./data/que
 
 function concludeLinks(base: string, experimentId: string, questionId?: string) {
   const claimHref = questionId
-    ? `${base}/claims?question=${encodeURIComponent(questionId)}`
-    : `${base}/claims?new=1`;
+    ? `${base}/claims?question=${encodeURIComponent(questionId)}&experiment=${encodeURIComponent(experimentId)}`
+    : `${base}/claims?experiment=${encodeURIComponent(experimentId)}`;
   const answerHref = questionId
     ? `${base}/questions/${questionId}?experiment=${encodeURIComponent(experimentId)}`
     : undefined;

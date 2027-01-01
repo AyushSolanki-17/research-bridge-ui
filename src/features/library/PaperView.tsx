@@ -32,6 +32,8 @@ export type PaperPage = {
   notes: NoteRow[];
   questions: { id: string; text: string; href: string }[];
   tickets: { id: string; key: string; href: string }[];
+  /** When false, hides the "Link to" selector on the note form because the server does not store note links. */
+  canLinkNotes?: boolean;
 };
 
 export type PaperActions = {
@@ -81,7 +83,10 @@ function ReadyPaper({ page, crumbs = [], onAddNote, onLinkQuestion, onRemove }: 
           <>
             <div ref={form}>
               <Section title="New note">
-                <NoteForm targets={targetsOf(page)} onSave={onAddNote} />
+                <NoteForm
+                  targets={page.canLinkNotes === false ? [] : targetsOf(page)}
+                  onSave={onAddNote}
+                />
               </Section>
             </div>
             <PaperSides

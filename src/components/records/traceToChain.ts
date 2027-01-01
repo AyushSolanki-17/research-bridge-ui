@@ -5,6 +5,7 @@ import type { ExtendedChainItem, Step, StepKind } from "./Chain";
 
 const VALID_STEPS: ReadonlySet<string> = new Set<StepKind>([
   "question",
+  "paper",
   "decision",
   "ticket",
   "agent_work",

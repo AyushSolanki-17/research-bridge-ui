@@ -2,10 +2,11 @@
 
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { EmptyState } from "@/components/feedback/EmptyState";
 import { PartOff } from "@/components/layout/PartOff";
 import { AddLinkDialog } from "@/components/records/AddLinkDialog";
 import { LinkedRecords } from "@/components/records/LinkedRecords";
-import { toLinkGroups, useLinks } from "@/components/records/useLinks";
+import { toLinkGroups, useDeleteLink, useLinks } from "@/components/records/useLinks";
 import { joinLoaded } from "@/core/api/loaded";
 import { recordAddress } from "@/core/recordAddress";
 import type { LinkGroup, LinkItem } from "@/core/recordLinks";
@@ -15,6 +16,7 @@ import {
   useDecisions,
   useHypotheses,
   useQuestion,
+  useQuestions,
   useUpdateHypothesis,
   useUpdateQuestion,
 } from "./data/queries";
@@ -49,16 +51,38 @@ function buildQuestionPage(
     claims: linksOf(projectId, groups, "claim"),
     ideas: linksOf(projectId, groups, "idea"),
     papers: { linked: linksOf(projectId, groups, "paper") },
-    experiments: linksOf(projectId, groups, "experiment").map((item) => ({
-      ...item,
-      state: { kind: "experiment" as const, state: "planned" as const },
-    })),
-    tickets: linksOf(projectId, groups, "ticket").map((item) => ({
-      ...item,
-      state: { kind: "ticket" as const, state: "todo" as const },
-    })),
+    experiments: linksOf(projectId, groups, "experiment"),
+    tickets: linksOf(projectId, groups, "ticket"),
     decisions: decisions.filter((item) => item.question_id === questionId),
     notes: {},
+  };
+}
+
+function useQuestionActions(projectId: string, questionId: string, version: number | undefined) {
+  const update = useUpdateQuestion(projectId, questionId);
+  const addHypothesis = useCreateHypothesis(projectId);
+  const changeHypothesis = useUpdateHypothesis(projectId);
+  return {
+    onEdit: async (changes: Parameters<typeof update.mutateAsync>[0]) => {
+      if (version !== undefined) await update.mutateAsync({ ...changes, version });
+    },
+    onAnswer: async (answer: string) => {
+      if (version !== undefined) await update.mutateAsync({ state: "answered", answer, version });
+    },
+    onDrop: async (dropped_because: string) => {
+      if (version !== undefined) {
+        await update.mutateAsync({ state: "dropped", dropped_because, version });
+      }
+    },
+    onAddHypothesis: async (h: { text: string }) => {
+      await addHypothesis.mutateAsync({ question_id: questionId, text: h.text });
+    },
+    onChangeHypothesis: async (
+      h: { id: string; version: number },
+      changes: { text: string; state: "untested" | "supported" | "not_supported" | "unclear" },
+    ) => {
+      await changeHypothesis.mutateAsync({ id: h.id, body: { ...changes, version: h.version } });
+    },
   };
 }
 
@@ -66,12 +90,16 @@ function buildQuestionPage(
 export function QuestionPage({ projectId, questionId }: { projectId: string; questionId: string }) {
   const project = useProject(projectId);
   const question = useQuestion(questionId);
+  const questions = useQuestions(projectId);
   const hypotheses = useHypotheses(projectId);
   const decisions = useDecisions(projectId);
   const links = useLinks("question", questionId);
-  const update = useUpdateQuestion(projectId, questionId);
-  const addHypothesis = useCreateHypothesis(projectId);
-  const changeHypothesis = useUpdateHypothesis(projectId);
+  const removeLink = useDeleteLink();
+  const actions = useQuestionActions(
+    projectId,
+    questionId,
+    question.status === "ready" ? question.value.version : undefined,
+  );
   const experimentId = useSearchParams().get("experiment");
   const [isLinking, setIsLinking] = useState(false);
   const joined = joinLoaded({ project, question, hypotheses, decisions, links });
@@ -84,6 +112,13 @@ export function QuestionPage({ projectId, questionId }: { projectId: string; que
         description="Track research questions, hypotheses and decisions for this project."
         settingsHref={`${base}/settings`}
       />
+    );
+  }
+  if (questions.status === "ready" && !questions.value.some((item) => item.id === questionId)) {
+    return (
+      <EmptyState title="Research question not found in this project">
+        This question does not belong to this project.
+      </EmptyState>
     );
   }
 
@@ -101,15 +136,10 @@ export function QuestionPage({ projectId, questionId }: { projectId: string; que
           ),
         }
       : joined;
-
-  const crumbs =
-    project.status === "ready"
-      ? [
-          { label: project.value.name, href: base },
-          { label: "Questions and decisions", href: `${base}/questions` },
-        ]
-      : [{ label: "Questions and decisions", href: `${base}/questions` }];
-
+  const crumbs = [
+    ...(project.status === "ready" ? [{ label: project.value.name, href: base }] : []),
+    { label: "Questions and decisions", href: `${base}/questions` },
+  ];
   const linkGroups = links.status === "ready" ? toLinkGroups(projectId, links.value.groups) : [];
 
   return (
@@ -119,41 +149,14 @@ export function QuestionPage({ projectId, questionId }: { projectId: string; que
         paths={pathsOf(projectId)}
         crumbs={crumbs}
         startAnswering={Boolean(experimentId)}
-        onEdit={async (changes) => {
-          if (question.status === "ready") {
-            await update.mutateAsync({ ...changes, version: question.value.version });
-          }
-        }}
-        onAnswer={async (answer) => {
-          if (question.status === "ready") {
-            await update.mutateAsync({
-              state: "answered",
-              answer,
-              version: question.value.version,
-            });
-          }
-        }}
-        onDrop={async (dropped_because) => {
-          if (question.status === "ready") {
-            await update.mutateAsync({
-              state: "dropped",
-              dropped_because,
-              version: question.value.version,
-            });
-          }
-        }}
-        onAddHypothesis={async (hypothesis) => {
-          await addHypothesis.mutateAsync({ question_id: questionId, text: hypothesis.text });
-        }}
-        onChangeHypothesis={async (hypothesis, changes) => {
-          await changeHypothesis.mutateAsync({
-            id: hypothesis.id,
-            body: { text: changes.text, state: changes.state, version: hypothesis.version },
-          });
-        }}
+        {...actions}
       />
       {joined.status === "ready" && (
-        <LinkedRecords groups={linkGroups} onAdd={() => setIsLinking(true)} />
+        <LinkedRecords
+          groups={linkGroups}
+          onAdd={() => setIsLinking(true)}
+          onRemove={(linkId) => removeLink.mutate(linkId)}
+        />
       )}
       {isLinking && (
         <AddLinkDialog

@@ -22,6 +22,27 @@ export const RECORD_KINDS = [
 export const recordKindSchema = z.enum(RECORD_KINDS);
 export type RecordKind = z.infer<typeof recordKindSchema>;
 
+/** Directed (from_kind -> to_kind) pairs allowed by the server's traceability rules. */
+export const ALLOWED_LINK_PAIRS: Readonly<Record<RecordKind, readonly RecordKind[]>> = {
+  question: ["hypothesis", "decision", "paper", "ticket", "claim"],
+  hypothesis: ["decision", "paper", "ticket"],
+  paper: ["decision", "ticket", "experiment", "claim"],
+  decision: ["ticket", "experiment"],
+  ticket: ["claim", "experiment"],
+  experiment: ["decision"],
+  run: ["claim"],
+  claim: ["section"],
+  epic: [],
+  artifact: [],
+  section: [],
+  idea: [],
+  course: [],
+};
+
+export function allowedTargetsFrom(fromKind: RecordKind): readonly RecordKind[] {
+  return ALLOWED_LINK_PAIRS[fromKind];
+}
+
 export const linkSchema = z.object({
   id: z.string(),
   project_id: z.string(),

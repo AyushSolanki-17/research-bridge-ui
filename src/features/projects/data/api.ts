@@ -8,8 +8,12 @@ import {
   projectSchema,
 } from "./project";
 
-export function fetchProjects(signal: AbortSignal): Promise<Project[]> {
-  return request("/projects", { schema: z.array(projectSchema), signal });
+export function fetchProjects(
+  signal: AbortSignal,
+  state?: "active" | "archived" | "deleted",
+): Promise<Project[]> {
+  const path = state ? `/projects?state=${state}` : "/projects";
+  return request(path, { schema: z.array(projectSchema), signal });
 }
 
 export function fetchProject(id: string, signal: AbortSignal): Promise<Project> {

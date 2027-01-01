@@ -44,9 +44,7 @@ export function NameAndType({ settings, onSave }: NameAndTypeProps) {
           <TextField
             label="Short name"
             name="short_name"
-            required
-            pattern="[A-Za-z]{2,5}"
-            maxLength={5}
+            readOnly
             defaultValue={settings.short_name}
           />
         </FieldRow>

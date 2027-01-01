@@ -19,6 +19,7 @@ export function toLinkGroups(projectId: string, groups: LinkGroup[]): RecordGrou
     kind: group.kind,
     records: group.items.map((item) => ({
       id: item.id,
+      linkId: item.link_id,
       title: item.title,
       href: recordAddress(projectId, group.kind, item.id),
       ...(item.state ? { detail: item.state } : {}),

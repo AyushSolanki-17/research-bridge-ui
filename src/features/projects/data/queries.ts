@@ -30,6 +30,13 @@ export function useProjects() {
   return useLoadedQuery({ queryKey: LIST_KEY, queryFn: ({ signal }) => fetchProjects(signal) });
 }
 
+export function useProjectsByState(state: "archived" | "deleted") {
+  return useLoadedQuery({
+    queryKey: [...LIST_KEY, state],
+    queryFn: ({ signal }) => fetchProjects(signal, state),
+  });
+}
+
 export function useProject(projectId: string) {
   return useLoadedQuery({
     queryKey: recordKey(projectId),

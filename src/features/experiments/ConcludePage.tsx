@@ -7,6 +7,20 @@ import { useHypotheses } from "@/features/research";
 import { type ConcludePage as ConcludePageData, ConcludeView } from "./ConcludeView";
 import { useConcludeExperiment, useExperiment } from "./data/queries";
 
+function concludeLinks(base: string, experimentId: string, questionId?: string) {
+  const claimHref = questionId
+    ? `${base}/claims?question=${encodeURIComponent(questionId)}`
+    : `${base}/claims?new=1`;
+  const answerHref = questionId
+    ? `${base}/questions/${questionId}?experiment=${encodeURIComponent(experimentId)}`
+    : undefined;
+  return {
+    claimHref,
+    ...(answerHref ? { answerHref } : {}),
+    ideaHref: `${base}/questions`,
+  };
+}
+
 /** Page: write what an experiment showed. Never fills in the conclusion text. */
 export function ConcludePage({
   projectId,
@@ -52,32 +66,17 @@ export function ConcludePage({
         }
       : joined;
 
-  const crumbs =
-    project.status === "ready"
-      ? [
-          { label: project.value.name, href: base },
-          { label: "Experiments", href: `${base}/experiments` },
-          {
-            label: experiment.status === "ready" ? experiment.value.title : "Experiment",
-            href: `${base}/experiments/${experimentId}`,
-          },
-        ]
-      : [{ label: "Experiments", href: `${base}/experiments` }];
-
-  const answerHref = hypothesis
-    ? `${base}/questions/${hypothesis.question_id}?experiment=${encodeURIComponent(experimentId)}`
-    : undefined;
+  const crumbs = [
+    ...(project.status === "ready" ? [{ label: project.value.name, href: base }] : []),
+    { label: "Experiments", href: `${base}/experiments` },
+  ];
 
   return (
     <ConcludeView
       data={data}
       crumbs={crumbs}
       backHref={`${base}/experiments/${experimentId}`}
-      next={{
-        claimHref: `${base}/claims?experiment=${encodeURIComponent(experimentId)}`,
-        ...(answerHref ? { answerHref } : {}),
-        ideaHref: `${base}/questions`,
-      }}
+      next={concludeLinks(base, experimentId, hypothesis?.question_id)}
       onSave={async (conclusion) => {
         if (experiment.status !== "ready") return;
         await conclude.mutateAsync({

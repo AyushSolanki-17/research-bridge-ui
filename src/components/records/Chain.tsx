@@ -5,6 +5,7 @@ import styles from "./Chain.module.css";
 
 const STEP_NAMES = {
   question: "Question",
+  paper: "Paper",
   decision: "Decision",
   ticket: "Ticket",
   agent_work: "Agent’s work",
@@ -39,7 +40,7 @@ export function Chain({ steps, current }: { steps: Step[]; current?: StepKind })
         {steps.map(({ kind, record, extended }) => (
           <li key={kind} className={cx(styles.step, kind === current && styles.current)}>
             <span className={styles.kind}>{STEP_NAMES[kind]}</span>
-            {record ? (
+            {record && (
               <Link
                 href={record.href}
                 className={styles.record}
@@ -47,7 +48,8 @@ export function Chain({ steps, current }: { steps: Step[]; current?: StepKind })
               >
                 {record.title}
               </Link>
-            ) : (
+            )}
+            {!record && (!extended || extended.length === 0) && (
               <span className={styles.missing}>Not recorded</span>
             )}
             {extended && extended.length > 0 && (

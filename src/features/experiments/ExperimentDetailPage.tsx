@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/actions/Button";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
 import { PartOff } from "@/components/layout/PartOff";
 import { AddLinkDialog } from "@/components/records/AddLinkDialog";
 import type { RecordGroup } from "@/components/records/LinkedRecords";
@@ -9,10 +11,10 @@ import { joinLoaded } from "@/core/api/loaded";
 import { recordAddress } from "@/core/recordAddress";
 import { useProject } from "@/features/projects";
 import { useHypotheses } from "@/features/research";
-import { useExperiment } from "./data/queries";
+import { useExperiment, useStartExperiment } from "./data/queries";
 import { type ExperimentPage as ExperimentPageData, ExperimentView } from "./ExperimentView";
 
-/** Page: one experiment with its plan, linked records and conclusion. */
+/** Page: one experiment with its plan, start action, linked records and conclusion. */
 export function ExperimentDetailPage({
   projectId,
   experimentId,
@@ -24,6 +26,7 @@ export function ExperimentDetailPage({
   const experiment = useExperiment(experimentId);
   const hypotheses = useHypotheses(projectId);
   const links = useLinks("experiment", experimentId);
+  const start = useStartExperiment(projectId, experimentId);
   const [isLinking, setIsLinking] = useState(false);
   const joined = joinLoaded({ project, experiment, hypotheses, links });
   const base = `/projects/${projectId}`;
@@ -49,6 +52,7 @@ export function ExperimentDetailPage({
             kind: group.kind,
             records: group.items.map((entry) => ({
               id: entry.id,
+              linkId: entry.link_id,
               title: entry.title,
               href: recordAddress(projectId, group.kind, entry.id),
               ...(entry.state ? { detail: entry.state } : {}),
@@ -80,13 +84,10 @@ export function ExperimentDetailPage({
         })()
       : joined;
 
-  const crumbs =
-    project.status === "ready"
-      ? [
-          { label: project.value.name, href: base },
-          { label: "Experiments", href: `${base}/experiments` },
-        ]
-      : [{ label: "Experiments", href: `${base}/experiments` }];
+  const crumbs = [
+    ...(project.status === "ready" ? [{ label: project.value.name, href: base }] : []),
+    { label: "Experiments", href: `${base}/experiments` },
+  ];
 
   return (
     <>
@@ -98,6 +99,18 @@ export function ExperimentDetailPage({
         recordRunHref={`${base}/experiments/${experimentId}`}
         onAddLink={() => setIsLinking(true)}
       />
+      {joined.status === "ready" && joined.value.experiment.state === "planned" && (
+        <div>
+          <Button
+            variant="primary"
+            disabled={start.isPending}
+            onClick={() => start.mutate(joined.value.experiment.version)}
+          >
+            {start.isPending ? "Starting…" : "Start experiment"}
+          </Button>
+          {start.error instanceof Error && <ErrorPanel error={start.error} />}
+        </div>
+      )}
       {isLinking && (
         <AddLinkDialog
           projectId={projectId}

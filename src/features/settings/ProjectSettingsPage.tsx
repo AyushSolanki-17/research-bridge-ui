@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { ErrorPanel } from "@/components/feedback/ErrorPanel";
 import {
   useArchiveProject,
   useChangeProject,
@@ -39,26 +40,28 @@ export function ProjectSettingsPage({ projectId }: { projectId: string }) {
       : project;
 
   return (
-    <ProjectSettingsView
-      data={data}
-      onSave={(details) => {
-        change.mutate({
-          name: details.name,
-          short_name: details.short_name,
-          kind: details.kind,
-          uses_epics: details.uses_epics,
-        });
-      }}
-      onConnect={() => undefined}
-      onDisconnect={() => undefined}
-      onMakeKey={() => undefined}
-      onRevokeKey={() => undefined}
-      onArchive={() => archive.mutate()}
-      onUnarchive={() => unarchive.mutate()}
-      onDelete={(shortName) => {
-        remove.mutate(shortName, { onSuccess: () => router.push("/projects") });
-      }}
-      onRestore={() => restore.mutate()}
-    />
+    <>
+      <ProjectSettingsView
+        data={data}
+        onSave={(details) => {
+          change.mutate({
+            name: details.name,
+            kind: details.kind,
+            uses_epics: details.uses_epics,
+          });
+        }}
+        onConnect={() => undefined}
+        onDisconnect={() => undefined}
+        onMakeKey={() => undefined}
+        onRevokeKey={() => undefined}
+        onArchive={() => archive.mutate()}
+        onUnarchive={() => unarchive.mutate()}
+        onDelete={(shortName) => {
+          remove.mutate(shortName, { onSuccess: () => router.push("/projects") });
+        }}
+        onRestore={() => restore.mutate()}
+      />
+      {change.error instanceof Error && <ErrorPanel error={change.error} />}
+    </>
   );
 }

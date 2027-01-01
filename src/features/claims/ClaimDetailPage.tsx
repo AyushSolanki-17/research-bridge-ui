@@ -1,24 +1,29 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/actions/Button";
 import { PartOff } from "@/components/layout/PartOff";
 import { AddLinkDialog } from "@/components/records/AddLinkDialog";
+import { LinkedRecords } from "@/components/records/LinkedRecords";
 import { traceStepsToChain } from "@/components/records/traceToChain";
-import { useTrace } from "@/components/records/useLinks";
+import { toLinkGroups, useDeleteLink, useLinks, useTrace } from "@/components/records/useLinks";
 import { joinLoaded } from "@/core/api/loaded";
 import { recordAddress } from "@/core/recordAddress";
 import type { TraceStep } from "@/core/recordLinks";
+import { useProjectPapers } from "@/features/library";
 import { useProject } from "@/features/projects";
 import { type QuestionRecord, useQuestions } from "@/features/research";
+import { AddProofDialog } from "./AddProofDialog";
 import { type ClaimPage as ClaimPageData, ClaimView } from "./ClaimView";
 import type { ClaimRecord } from "./data/claim";
-import { useCheckProof, useClaim, useUpdateClaim } from "./data/queries";
+import { useAddProof, useCheckProof, useClaim, useUpdateClaim } from "./data/queries";
 import type { Targets } from "./ProofList";
 
 function buildClaimPage(
   projectId: string,
   item: ClaimRecord,
   questions: QuestionRecord[],
+  paperTitles: Map<string, string>,
   steps: TraceStep[],
 ): ClaimPageData {
   const base = `/projects/${projectId}`;
@@ -26,8 +31,11 @@ function buildClaimPage(
     item.proofs.map((proof) => [
       proof.target_id,
       {
-        title: proof.target_id,
-        href: proof.kind === "run" ? `${base}/experiments` : `${base}/papers/${proof.target_id}`,
+        title: paperTitles.get(proof.target_id) ?? proof.target_id,
+        href:
+          proof.kind === "run"
+            ? (recordAddress(projectId, "experiment", proof.target_id) ?? `${base}/experiments`)
+            : (recordAddress(projectId, "paper", proof.target_id) ?? base),
       },
     ]),
   );
@@ -38,7 +46,9 @@ function buildClaimPage(
         ...proof,
         source: {
           kind: proof.kind === "run" ? ("run" as const) : ("paper" as const),
-          ...(proof.kind === "run" ? { run: proof.target_id } : { paper: proof.target_id }),
+          ...(proof.kind === "run"
+            ? { run: proof.target_id }
+            : { paper: paperTitles.get(proof.target_id) ?? proof.target_id }),
           ...(proof.page ? { page: proof.page } : {}),
         },
       })),
@@ -54,15 +64,20 @@ function buildClaimPage(
   };
 }
 
-/** Page: one claim with its server flags, proofs and full trace chain. */
+/** Page: one claim with its server flags, proofs, links and full trace chain. */
 export function ClaimDetailPage({ projectId, claimId }: { projectId: string; claimId: string }) {
   const project = useProject(projectId);
   const claim = useClaim(claimId);
   const questions = useQuestions(projectId);
+  const papers = useProjectPapers(projectId);
   const trace = useTrace("claim", claimId);
+  const links = useLinks("claim", claimId);
+  const removeLink = useDeleteLink();
   const update = useUpdateClaim(projectId, claimId);
   const check = useCheckProof(projectId, claimId);
+  const addProof = useAddProof(projectId, claimId);
   const [isLinking, setIsLinking] = useState(false);
+  const [isAddingProof, setIsAddingProof] = useState(false);
   const joined = joinLoaded({ project, claim, questions, trace });
   const base = `/projects/${projectId}`;
 
@@ -76,6 +91,9 @@ export function ClaimDetailPage({ projectId, claimId }: { projectId: string; cla
     );
   }
 
+  const paperTitles = new Map(
+    (papers.status === "ready" ? papers.value : []).map((p) => [p.id, p.title ?? p.doi]),
+  );
   const data =
     joined.status === "ready"
       ? {
@@ -84,18 +102,17 @@ export function ClaimDetailPage({ projectId, claimId }: { projectId: string; cla
             projectId,
             joined.value.claim,
             joined.value.questions,
+            paperTitles,
             joined.value.trace.steps,
           ),
         }
       : joined;
 
-  const crumbs =
-    project.status === "ready"
-      ? [
-          { label: project.value.name, href: base },
-          { label: "Claims", href: `${base}/claims` },
-        ]
-      : [{ label: "Claims", href: `${base}/claims` }];
+  const crumbs = [
+    ...(project.status === "ready" ? [{ label: project.value.name, href: base }] : []),
+    { label: "Claims", href: `${base}/claims` },
+  ];
+  const linkGroups = links.status === "ready" ? toLinkGroups(projectId, links.value.groups) : [];
 
   return (
     <>
@@ -116,6 +133,27 @@ export function ClaimDetailPage({ projectId, claimId }: { projectId: string; cla
         onLinkOpposing={() => undefined}
         onAddLink={() => setIsLinking(true)}
       />
+      {joined.status === "ready" && (
+        <>
+          <Button variant="primary" onClick={() => setIsAddingProof(true)}>
+            Add proof
+          </Button>
+          <LinkedRecords
+            groups={linkGroups}
+            onAdd={() => setIsLinking(true)}
+            onRemove={(linkId) => removeLink.mutate(linkId)}
+          />
+        </>
+      )}
+      {isAddingProof && (
+        <AddProofDialog
+          papers={papers.status === "ready" ? papers.value : []}
+          isPending={addProof.isPending}
+          error={addProof.error instanceof Error ? addProof.error : null}
+          onSave={(body) => addProof.mutate(body, { onSuccess: () => setIsAddingProof(false) })}
+          onClose={() => setIsAddingProof(false)}
+        />
+      )}
       {isLinking && (
         <AddLinkDialog
           projectId={projectId}

@@ -70,14 +70,16 @@ export function NoteForm({ targets, onSave }: NoteFormProps) {
         }}
       />
       <TextField label="Page" value={page} onChange={(event) => setPage(event.target.value)} />
-      <SelectField label="Link to" value={link} onChange={(event) => setLink(event.target.value)}>
-        <option value="">Nothing</option>
-        {targets.map((target) => (
-          <option key={target.id} value={target.id}>
-            {target.label}
-          </option>
-        ))}
-      </SelectField>
+      {targets.length > 0 && (
+        <SelectField label="Link to" value={link} onChange={(event) => setLink(event.target.value)}>
+          <option value="">Nothing</option>
+          {targets.map((target) => (
+            <option key={target.id} value={target.id}>
+              {target.label}
+            </option>
+          ))}
+        </SelectField>
+      )}
       {isMissing && <Warning>Write the note first.</Warning>}
       {error && <ErrorPanel error={error} />}
       <Button type="submit" variant="primary" disabled={isSaving}>

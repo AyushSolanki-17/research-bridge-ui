@@ -5,7 +5,7 @@ import { useState } from "react";
 import { PartOff } from "@/components/layout/PartOff";
 import { AddLinkDialog } from "@/components/records/AddLinkDialog";
 import { LinkedRecords } from "@/components/records/LinkedRecords";
-import { useLinks } from "@/components/records/useLinks";
+import { toLinkGroups, useDeleteLink, useLinks } from "@/components/records/useLinks";
 import { joinLoaded } from "@/core/api/loaded";
 import { recordAddress } from "@/core/recordAddress";
 import { useProject } from "@/features/projects";
@@ -30,6 +30,7 @@ export function PaperDetailPage({ projectId, paperId }: { projectId: string; pap
   const updatePaper = useUpdateProjectPaper(projectId, paperId);
   const removePaper = useDeleteProjectPaper(projectId, paperId);
   const links = useLinks("paper", paperId);
+  const removeLink = useDeleteLink();
   const [isLinking, setIsLinking] = useState(false);
   const joined = joinLoaded({ project, paper, notes, questions });
   const base = `/projects/${projectId}`;
@@ -55,9 +56,10 @@ export function PaperDetailPage({ projectId, paperId }: { projectId: string; pap
             questions: joined.value.questions.map((question) => ({
               id: question.id,
               text: question.text,
-              href: `${base}/questions/${question.id}`,
+              href: recordAddress(projectId, "question", question.id) ?? base,
             })),
             tickets: [],
+            canLinkNotes: false,
           } satisfies PaperPage,
         }
       : joined;
@@ -70,18 +72,7 @@ export function PaperDetailPage({ projectId, paperId }: { projectId: string; pap
         ]
       : [{ label: "Papers", href: `${base}/papers` }];
 
-  const linkGroups =
-    links.status === "ready"
-      ? links.value.groups.map((group) => ({
-          kind: group.kind,
-          records: group.items.map((item) => ({
-            id: item.id,
-            title: item.title,
-            href: recordAddress(projectId, group.kind, item.id),
-            ...(item.state ? { detail: item.state } : {}),
-          })),
-        }))
-      : [];
+  const linkGroups = links.status === "ready" ? toLinkGroups(projectId, links.value.groups) : [];
 
   return (
     <>
@@ -105,7 +96,11 @@ export function PaperDetailPage({ projectId, paperId }: { projectId: string; pap
         }}
       />
       {joined.status === "ready" && (
-        <LinkedRecords groups={linkGroups} onAdd={() => setIsLinking(true)} />
+        <LinkedRecords
+          groups={linkGroups}
+          onAdd={() => setIsLinking(true)}
+          onRemove={(linkId) => removeLink.mutate(linkId)}
+        />
       )}
       {isLinking && (
         <AddLinkDialog

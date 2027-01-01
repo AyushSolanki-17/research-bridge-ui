@@ -6,7 +6,7 @@ import { PartOff } from "@/components/layout/PartOff";
 import { AddLinkDialog } from "@/components/records/AddLinkDialog";
 import { LinkedRecords } from "@/components/records/LinkedRecords";
 import { traceStepsToChain } from "@/components/records/traceToChain";
-import { toLinkGroups, useLinks, useTrace } from "@/components/records/useLinks";
+import { toLinkGroups, useDeleteLink, useLinks, useTrace } from "@/components/records/useLinks";
 import { joinLoaded } from "@/core/api/loaded";
 import { recordAddress } from "@/core/recordAddress";
 import { useProject } from "@/features/projects";
@@ -24,6 +24,7 @@ export function DecisionPage({ projectId, decisionId }: { projectId: string; dec
   const links = useLinks("decision", decisionId);
   const trace = useTrace("decision", decisionId);
   const replace = useReplaceDecision(projectId, decisionId);
+  const removeLink = useDeleteLink();
   const [isLinking, setIsLinking] = useState(false);
   const joined = joinLoaded({ project, decision, decisions, questions, links, trace });
 
@@ -93,7 +94,11 @@ export function DecisionPage({ projectId, decisionId }: { projectId: string; dec
         }}
       />
       {joined.status === "ready" && (
-        <LinkedRecords groups={linkGroups} onAdd={() => setIsLinking(true)} />
+        <LinkedRecords
+          groups={linkGroups}
+          onAdd={() => setIsLinking(true)}
+          onRemove={(linkId) => removeLink.mutate(linkId)}
+        />
       )}
       {isLinking && (
         <AddLinkDialog

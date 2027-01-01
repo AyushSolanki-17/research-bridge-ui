@@ -34,6 +34,7 @@ type ClaimListViewProps = {
   data: Loaded<ClaimList>;
   crumbs?: Crumb[];
   startWriting?: boolean;
+  startQuestionId?: string | null;
   onAdd: (claim: NewClaim) => void | Promise<void>;
 };
 
@@ -51,6 +52,7 @@ export function ClaimListView({
   data,
   crumbs = [],
   startWriting = false,
+  startQuestionId = null,
   onAdd,
 }: ClaimListViewProps) {
   const [isWriting, setIsWriting] = useState(startWriting);
@@ -77,6 +79,9 @@ export function ClaimListView({
             {isWriting && (
               <Dialog title="Write a claim" onClose={() => setIsWriting(false)}>
                 <ClaimForm
+                  {...(startQuestionId
+                    ? { start: { text: "", question_id: startQuestionId } }
+                    : {})}
                   questions={list.questions}
                   onSave={onAdd}
                   onDone={() => setIsWriting(false)}

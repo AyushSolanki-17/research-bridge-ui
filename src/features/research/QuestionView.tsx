@@ -34,8 +34,8 @@ export type QuestionPage = {
   claims: Stated[] | Linked[];
   ideas: Stated[] | Linked[];
   papers: PaperSummary;
-  experiments: Stated[];
-  tickets: Stated[];
+  experiments: (Stated | Linked)[];
+  tickets: (Stated | Linked)[];
   decisions: Decision[];
   /** A line about what is linked to a record, by its ID. */
   notes: Record<string, string>;

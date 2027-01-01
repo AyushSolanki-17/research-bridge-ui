@@ -8,6 +8,7 @@ export {
   useDeleteProject,
   useProject,
   useProjects,
+  useProjectsByState,
   useRestoreProject,
   useUnarchiveProject,
 } from "./data/queries";

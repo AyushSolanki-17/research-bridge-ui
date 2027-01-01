@@ -3,22 +3,11 @@
 import type { RecordGroup } from "@/components/records/LinkedRecords";
 import { useLinks } from "@/components/records/useLinks";
 import { joinLoaded } from "@/core/api/loaded";
+import { recordAddress } from "@/core/recordAddress";
 import { useProject } from "@/features/projects";
 import { useHypotheses } from "@/features/research";
 import { useExperiment } from "./data/queries";
 import { type ExperimentPage as ExperimentPageData, ExperimentView } from "./ExperimentView";
-
-function recordHref(projectId: string, kind: string, id: string): string {
-  const base = `/projects/${projectId}`;
-  if (kind === "question") return `${base}/questions/${id}`;
-  if (kind === "decision") return `${base}/decisions/${id}`;
-  if (kind === "paper") return `${base}/papers/${id}`;
-  if (kind === "ticket") return `${base}/tickets/${id}`;
-  if (kind === "experiment") return `${base}/experiments/${id}`;
-  if (kind === "claim") return `${base}/claims/${id}`;
-  if (kind === "section") return `${base}/paper-plan`;
-  return base;
-}
 
 /** Page: one experiment with its plan, linked records and conclusion. */
 export function ExperimentDetailPage({
@@ -47,7 +36,7 @@ export function ExperimentDetailPage({
             records: group.items.map((entry) => ({
               id: entry.id,
               title: entry.title,
-              href: recordHref(projectId, group.kind, entry.id),
+              href: recordAddress(projectId, group.kind, entry.id),
               ...(entry.state ? { detail: entry.state } : {}),
             })),
           }));
@@ -56,7 +45,7 @@ export function ExperimentDetailPage({
             .flatMap((group) =>
               group.items.map((entry) => ({
                 title: entry.title,
-                href: recordHref(projectId, group.kind, entry.id),
+                href: recordAddress(projectId, group.kind, entry.id) ?? base,
               })),
             );
           return {

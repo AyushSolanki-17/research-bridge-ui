@@ -3,23 +3,12 @@
 import { traceStepsToChain } from "@/components/records/traceToChain";
 import { useTrace } from "@/components/records/useLinks";
 import { joinLoaded } from "@/core/api/loaded";
+import { recordAddress } from "@/core/recordAddress";
 import { useProject } from "@/features/projects";
 import { useQuestions } from "@/features/research";
 import { type ClaimPage as ClaimPageData, ClaimView } from "./ClaimView";
 import { useCheckProof, useClaim, useUpdateClaim } from "./data/queries";
 import type { Targets } from "./ProofList";
-
-function hrefFor(projectId: string, kind: string, id: string): string | undefined {
-  const base = `/projects/${projectId}`;
-  if (kind === "question") return `${base}/questions/${id}`;
-  if (kind === "decision") return `${base}/decisions/${id}`;
-  if (kind === "paper") return `${base}/papers/${id}`;
-  if (kind === "ticket") return `${base}/tickets/${id}`;
-  if (kind === "experiment") return `${base}/experiments/${id}`;
-  if (kind === "claim") return `${base}/claims/${id}`;
-  if (kind === "section") return `${base}/paper-plan`;
-  return undefined;
-}
 
 /** Page: one claim with its server flags, proofs and full trace chain. */
 export function ClaimDetailPage({ projectId, claimId }: { projectId: string; claimId: string }) {
@@ -68,7 +57,7 @@ export function ClaimDetailPage({ projectId, claimId }: { projectId: string; cla
               },
               projectHref: base,
               chain: traceStepsToChain(joined.value.trace.steps, (kind, id) =>
-                hrefFor(projectId, kind, id),
+                recordAddress(projectId, kind, id),
               ),
               targets,
               opposing: [],

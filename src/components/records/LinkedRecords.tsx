@@ -10,7 +10,8 @@ import styles from "./LinkedRecords.module.css";
 export type LinkedRecord = {
   id: string;
   title: string;
-  href: string;
+  /** Left out when this kind of record does not have a screen yet. */
+  href?: string | undefined;
   detail?: string;
   /** Usually a state tag. */
   end?: ReactNode;
@@ -44,7 +45,7 @@ export function LinkedRecords({ title = "Linked records", groups, onAdd }: Linke
             {group.records.map((record) => (
               <Row
                 key={record.id}
-                title={<Link href={record.href}>{record.title}</Link>}
+                title={record.href ? <Link href={record.href}>{record.title}</Link> : record.title}
                 detail={record.detail}
                 end={record.end}
               />

@@ -4,22 +4,11 @@ import { useRouter } from "next/navigation";
 import { traceStepsToChain } from "@/components/records/traceToChain";
 import { useLinks, useTrace } from "@/components/records/useLinks";
 import { joinLoaded } from "@/core/api/loaded";
+import { recordAddress } from "@/core/recordAddress";
 import { useProject } from "@/features/projects";
 import { type DecisionPage as DecisionPageData, DecisionView } from "./DecisionView";
 import { useDecision, useDecisions, useQuestions, useReplaceDecision } from "./data/queries";
 import { type Linked, pathsOf } from "./research";
-
-function stepHref(projectId: string, kind: string, id: string): string | undefined {
-  const base = `/projects/${projectId}`;
-  if (kind === "question") return `${base}/questions/${id}`;
-  if (kind === "decision") return `${base}/decisions/${id}`;
-  if (kind === "paper") return `${base}/papers/${id}`;
-  if (kind === "ticket") return `${base}/tickets/${id}`;
-  if (kind === "experiment") return `${base}/experiments/${id}`;
-  if (kind === "claim") return `${base}/claims/${id}`;
-  if (kind === "section") return `${base}/paper-plan`;
-  return undefined;
-}
 
 /** Page: one decision with its reason, refused options, history and trace. */
 export function DecisionPage({ projectId, decisionId }: { projectId: string; decisionId: string }) {
@@ -47,7 +36,7 @@ export function DecisionPage({ projectId, decisionId }: { projectId: string; dec
               .map((item) => ({
                 id: item.id,
                 title: item.title,
-                href: stepHref(projectId, group.kind, item.id) ?? `${base}/questions`,
+                href: recordAddress(projectId, group.kind, item.id) ?? `${base}/questions`,
                 ...(item.state ? { detail: item.state } : {}),
               })),
           );
@@ -56,7 +45,7 @@ export function DecisionPage({ projectId, decisionId }: { projectId: string; dec
             value: {
               decision: current,
               chain: traceStepsToChain(joined.value.trace.steps, (kind, id) =>
-                stepHref(projectId, kind, id),
+                recordAddress(projectId, kind, id),
               ),
               behind: [],
               cameFrom,

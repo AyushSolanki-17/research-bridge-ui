@@ -18,13 +18,13 @@ export function PaperSides({ paper, questions, onLinkQuestion }: PaperSidesProps
 
   const linked = questions.find((question) => question.id === paper.question_id);
 
-  async function link(questionId: string) {
+  function link(questionId: string) {
     setError(undefined);
-    try {
-      await onLinkQuestion(questionId || null);
-    } catch (failure) {
-      setError(failure instanceof Error ? failure : new Error("We could not link the question."));
-    }
+    Promise.resolve()
+      .then(() => onLinkQuestion(questionId || null))
+      .then(undefined, (failure: unknown) => {
+        setError(failure instanceof Error ? failure : new Error("We could not link the question."));
+      });
   }
 
   return (

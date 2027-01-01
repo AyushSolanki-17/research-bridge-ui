@@ -34,5 +34,7 @@ export function projectLinks(projectId: string): Links {
     board: `${base}/board`,
     tickets: `${base}/tickets`,
     sprints: `${base}/sprints`,
+    questions: `${base}/questions`,
+    papers: `${base}/papers`,
   };
 }

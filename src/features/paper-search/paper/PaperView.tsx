@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { KeyFacts } from "@/components/data/Rows";
 import { LoadedView } from "@/components/feedback/LoadedView";
 import { Warning } from "@/components/feedback/Messages";
@@ -8,10 +9,14 @@ import { byline, citationCount, type Paper, titleOf } from "../data/paper";
 import styles from "../papers.module.css";
 import { type Linked, LinkedPapers } from "./LinkedPapers";
 
-type PaperViewProps = { data: Loaded<Paper>; linked: Linked };
+type PaperViewProps = {
+  data: Loaded<Paper>;
+  linked: Linked;
+  asideExtra?: (paper: Paper) => ReactNode;
+};
 
 /** View: one paper, with its details and the papers it is linked to. */
-export function PaperView({ data, linked }: PaperViewProps) {
+export function PaperView({ data, linked, asideExtra }: PaperViewProps) {
   return (
     <LoadedView
       data={data}
@@ -19,12 +24,20 @@ export function PaperView({ data, linked }: PaperViewProps) {
       errorTitle="We could not load the paper"
       wayOut={{ label: "Find papers", href: "/discover" }}
     >
-      {(paper) => <ReadyPaper paper={paper} linked={linked} />}
+      {(paper) => <ReadyPaper paper={paper} linked={linked} asideExtra={asideExtra} />}
     </LoadedView>
   );
 }
 
-function ReadyPaper({ paper, linked }: { paper: Paper; linked: Linked }) {
+function ReadyPaper({
+  paper,
+  linked,
+  asideExtra,
+}: {
+  paper: Paper;
+  linked: Linked;
+  asideExtra?: ((paper: Paper) => ReactNode) | undefined;
+}) {
   return (
     <>
       <PageHeader
@@ -33,7 +46,14 @@ function ReadyPaper({ paper, linked }: { paper: Paper; linked: Linked }) {
         summary={byline(paper)}
       />
       {paper.retracted && <Warning>OpenAlex marks this paper as retracted.</Warning>}
-      <Split aside={<PaperDetails paper={paper} />}>
+      <Split
+        aside={
+          <>
+            <PaperDetails paper={paper} />
+            {asideExtra?.(paper)}
+          </>
+        }
+      >
         <Section title="Abstract">
           <p className={styles.abstract}>
             {paper.abstract ?? "OpenAlex has no abstract for this paper."}

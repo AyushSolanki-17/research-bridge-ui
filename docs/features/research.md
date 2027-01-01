@@ -2,17 +2,17 @@
 
 A person sees what they ask, what they decided and what followed.
 
-**Not connected yet.** The screens take their data as props and can be seen only on their preview pages while developing.
+Connected to the server.
 
-| Screen | Preview |
+| Screen | Address |
 |---|---|
-| [`QuestionsView`](../../src/features/research/QuestionsView.tsx): every question, hypothesis and decision | `/preview/research/questions` |
-| [`QuestionView`](../../src/features/research/QuestionView.tsx): one question with its evidence, claims and ideas | `/preview/research/question` |
-| [`DecisionView`](../../src/features/research/DecisionView.tsx): one decision with its chain, reason and history | `/preview/research/decision` |
+| [`QuestionsPage`](../../src/features/research/QuestionsPage.tsx): every question, hypothesis and decision | `/projects/[projectId]/questions` and `/projects/[projectId]/decisions` |
+| [`QuestionPage`](../../src/features/research/QuestionPage.tsx): one question with its hypotheses, decisions and linked records | `/projects/[projectId]/questions/[questionId]` |
+| [`DecisionPage`](../../src/features/research/DecisionPage.tsx): one decision with its trace chain, reason and history | `/projects/[projectId]/decisions/[decisionId]` |
 
 ## How it works
 
-Each view gets its data and its save functions as props. A save function may return a promise: the form stays open and shows the error when the promise is rejected. The types, with the field names of the server, are in [`research.ts`](../../src/features/research/research.ts). The evidence, claims, ideas and other linked records are passed in beside them.
+The pages load questions, hypotheses and decisions through [`data/queries.ts`](../../src/features/research/data/queries.ts) and [`data/api.ts`](../../src/features/research/data/api.ts), checked by the Zod schemas in [`data/research.ts`](../../src/features/research/data/research.ts). Linked records and the decision trace come from the shared [`useLinks` and `useTrace`](../../src/components/records/useLinks.ts) hooks and [`recordLinks.ts`](../../src/core/recordLinks.ts). Each view receives loaded data and save callbacks. Preview pages still live under `/preview/research/`.
 
 ## Rules and limits
 

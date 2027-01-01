@@ -36,20 +36,25 @@ export function NoteForm({ targets, onSave }: NoteFormProps) {
     };
   }
 
-  async function save(event: FormEvent) {
+  function save(event: FormEvent) {
     event.preventDefault();
     if (!text.trim()) return setIsMissing(true);
     setIsSaving(true);
     setError(undefined);
-    try {
-      await onSave({ text: text.trim(), page: page.trim() || null, ...linkTo(link) });
-      setText("");
-      setPage("");
-      setLink("");
-    } catch (failure) {
-      setError(failure instanceof Error ? failure : new Error("We could not save this note."));
-    }
-    setIsSaving(false);
+    Promise.resolve()
+      .then(() => onSave({ text: text.trim(), page: page.trim() || null, ...linkTo(link) }))
+      .then(
+        () => {
+          setText("");
+          setPage("");
+          setLink("");
+          setIsSaving(false);
+        },
+        (failure: unknown) => {
+          setError(failure instanceof Error ? failure : new Error("We could not save this note."));
+          setIsSaving(false);
+        },
+      );
   }
 
   return (

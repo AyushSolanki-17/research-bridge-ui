@@ -16,25 +16,29 @@ export function AddPaperForm({ onAdd, onDone }: AddPaperFormProps) {
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<Error>();
 
-  async function save(event: FormEvent) {
+  function save(event: FormEvent) {
     event.preventDefault();
     if (!doi.trim()) return setIsMissing(true);
     setIsSaving(true);
     setError(undefined);
-    try {
-      await onAdd(doi.trim());
-      onDone();
-    } catch (failure) {
-      setError(failure instanceof Error ? failure : new Error("We could not add this paper."));
-      setIsSaving(false);
-    }
+    Promise.resolve()
+      .then(() => onAdd(doi.trim()))
+      .then(
+        () => {
+          onDone();
+        },
+        (failure: unknown) => {
+          setError(failure instanceof Error ? failure : new Error("We could not add this paper."));
+          setIsSaving(false);
+        },
+      );
   }
 
   return (
     <Form onSubmit={save} noValidate>
       <TextField
         label="DOI"
-        hint="We look up its title, authors and licence in OpenAlex."
+        hint="Your DOI is sent to OpenAlex to look up its title, authors and licence."
         value={doi}
         onChange={(event) => {
           setDoi(event.target.value);

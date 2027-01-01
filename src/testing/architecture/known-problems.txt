@@ -5,13 +5,7 @@
 1 no-own-error-handling src/features/claims/ClaimView.tsx
 1 no-own-error-handling src/features/epics/EpicForm.tsx
 1 no-own-error-handling src/features/experiments/ConcludeView.tsx
-1 no-own-error-handling src/features/library/AddPaperForm.tsx
-1 no-own-error-handling src/features/library/NoteForm.tsx
-1 no-own-error-handling src/features/library/PaperSides.tsx
-1 no-own-error-handling src/features/library/PaperView.tsx
 1 no-own-error-handling src/features/manuscripts/SectionForm.tsx
-1 no-own-error-handling src/features/research/QuestionSections.tsx
-1 no-own-error-handling src/features/research/SubmitForm.tsx
 1 shared-parts src/features/accounts/PeopleView.tsx
 1 shared-parts src/features/agents/ConnectionsTable.tsx
 1 shared-parts src/features/artifacts/AddWays.tsx

@@ -32,7 +32,7 @@ export type QuestionPage = {
   evidence: Evidence[];
   allEvidenceHref?: string;
   claims: Stated[] | Linked[];
-  ideas: Stated[];
+  ideas: Stated[] | Linked[];
   papers: PaperSummary;
   experiments: Stated[];
   tickets: Stated[];

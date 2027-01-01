@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useCitations, usePaper, useReferences } from "../data/queries";
+import { AddToProjectSection } from "./AddToProjectSection";
 import type { Direction } from "./LinkedPapers";
 import { PaperView } from "./PaperView";
 
@@ -16,6 +17,7 @@ export function PaperPage({ paperId }: { paperId: string }) {
   return (
     <PaperView
       data={paper}
+      asideExtra={(item) => <AddToProjectSection doi={item.doi} />}
       linked={{
         references,
         citations,

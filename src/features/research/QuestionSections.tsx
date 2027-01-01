@@ -153,16 +153,23 @@ function Drop({ onDrop }: { onDrop: (reason: string) => Saved }) {
   const [error, setError] = useState<Error>();
   const [isSaving, setIsSaving] = useState(false);
 
-  async function drop(reason: string) {
+  function drop(reason: string) {
     setIsSaving(true);
     setError(undefined);
-    try {
-      await onDrop(reason);
-      setIsAsking(false);
-    } catch (failure) {
-      setError(failure instanceof Error ? failure : new Error("We could not drop the question."));
-    }
-    setIsSaving(false);
+    Promise.resolve()
+      .then(() => onDrop(reason))
+      .then(
+        () => {
+          setIsAsking(false);
+          setIsSaving(false);
+        },
+        (failure: unknown) => {
+          setError(
+            failure instanceof Error ? failure : new Error("We could not drop the question."),
+          );
+          setIsSaving(false);
+        },
+      );
   }
 
   if (!isAsking) {

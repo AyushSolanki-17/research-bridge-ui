@@ -22,20 +22,24 @@ export function SubmitForm({ confirm, missing, onSubmit, onDone, children }: Sub
   const [error, setError] = useState<Error>();
   const [isSaving, setIsSaving] = useState(false);
 
-  async function save(event: FormEvent) {
+  function save(event: FormEvent) {
     event.preventDefault();
     const found = missing() ?? "";
     setProblem(found);
     if (found) return;
     setIsSaving(true);
     setError(undefined);
-    try {
-      await onSubmit();
-      onDone();
-    } catch (failure) {
-      setError(failure instanceof Error ? failure : new Error("We could not save this."));
-      setIsSaving(false);
-    }
+    Promise.resolve()
+      .then(() => onSubmit())
+      .then(
+        () => {
+          onDone();
+        },
+        (failure: unknown) => {
+          setError(failure instanceof Error ? failure : new Error("We could not save this."));
+          setIsSaving(false);
+        },
+      );
   }
 
   return (

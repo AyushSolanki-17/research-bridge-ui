@@ -2,12 +2,14 @@
 
 A person sees the papers of a project and writes notes on them.
 
-**Not connected yet.** The screens take their data as props and can be seen only on their preview pages while developing.
+Connected to the server.
 
-| Screen | Preview |
+| Screen | Address |
 |---|---|
-| [`PaperListView`](../../src/features/library/PaperListView.tsx): the papers, with licence, notes and question | `/preview/library/papers` |
-| [`PaperView`](../../src/features/library/PaperView.tsx): one paper's notes and facts | `/preview/library/notes` |
+| [`PapersPage`](../../src/features/library/PapersPage.tsx): the papers, with licence, notes and question | `/projects/[projectId]/papers` |
+| [`PaperDetailPage`](../../src/features/library/PaperDetailPage.tsx): one paper's notes and facts | `/projects/[projectId]/papers/[paperId]` |
+
+On the explorer paper page (`/papers/[paperId]`), [`AddToProjectSection`](../../src/features/paper-search/paper/AddToProjectSection.tsx) lists the research projects that already have the paper (matched by normalized DOI) and lets you add it to another project. Adding a paper by DOI tells the person that the DOI is sent to OpenAlex.
 
 ## Rules and limits
 

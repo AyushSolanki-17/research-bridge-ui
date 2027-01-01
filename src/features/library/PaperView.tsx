@@ -170,14 +170,20 @@ function RemoveDialog({ page, onRemove, onClose }: RemoveProps) {
   const [error, setError] = useState<Error>();
   const count = page.notes.length;
 
-  async function remove() {
+  function remove() {
     setError(undefined);
-    try {
-      await onRemove();
-      onClose();
-    } catch (failure) {
-      setError(failure instanceof Error ? failure : new Error("We could not remove this paper."));
-    }
+    Promise.resolve()
+      .then(() => onRemove())
+      .then(
+        () => {
+          onClose();
+        },
+        (failure: unknown) => {
+          setError(
+            failure instanceof Error ? failure : new Error("We could not remove this paper."),
+          );
+        },
+      );
   }
 
   return (

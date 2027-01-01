@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { wrongField } from "@/core/errors/ApiError";
+import { recordAddress } from "@/core/recordAddress";
 import type { Project } from "@/features/projects";
 
 const stateSchema = z.enum(["todo", "in_progress", "review", "done"]);
@@ -125,7 +126,7 @@ export function sidesOf(project: Project): Side[] {
 }
 
 export function ticketAddress(ticket: Pick<Ticket, "id" | "project_id">): string {
-  return `/projects/${ticket.project_id}/tickets/${ticket.id}`;
+  return recordAddress(ticket.project_id, "ticket", ticket.id);
 }
 
 /** Puts a ticket in its new place, as the server will do. A list without it stays the same. */

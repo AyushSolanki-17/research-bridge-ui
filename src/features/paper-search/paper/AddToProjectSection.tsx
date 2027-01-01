@@ -9,6 +9,7 @@ import { ErrorPanel } from "@/components/feedback/ErrorPanel";
 import { Note } from "@/components/feedback/Messages";
 import { SelectField } from "@/components/forms/Form";
 import { Section } from "@/components/layout/Page";
+import { recordAddress } from "@/core/recordAddress";
 import { addProjectPaper, fetchProjectPapers, normalizeDoi } from "@/features/library";
 import { projectKey, useProjects } from "@/features/projects";
 
@@ -65,7 +66,7 @@ export function AddToProjectSection({ doi }: { doi: string | null }) {
             <Row
               key={item.projectId}
               title={
-                <Link href={`/projects/${item.projectId}/papers/${item.paperId}`}>
+                <Link href={recordAddress(item.projectId, "paper", item.paperId)}>
                   {item.projectName}
                 </Link>
               }

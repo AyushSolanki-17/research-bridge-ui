@@ -1,11 +1,12 @@
 "use client";
 
+import { InProject } from "@/components/layout/NotInProject";
 import { PartOff } from "@/components/layout/PartOff";
 import { joinLoaded } from "@/core/api/loaded";
 import { useProject } from "@/features/projects";
 import { useHypotheses } from "@/features/research";
 import { type ConcludePage as ConcludePageData, ConcludeView } from "./ConcludeView";
-import { useConcludeExperiment, useExperiment } from "./data/queries";
+import { useConcludeExperiment, useExperiment, useExperiments } from "./data/queries";
 
 function concludeLinks(base: string, experimentId: string, questionId?: string) {
   const claimHref = questionId
@@ -22,13 +23,16 @@ function concludeLinks(base: string, experimentId: string, questionId?: string) 
 }
 
 /** Page: write what an experiment showed. Never fills in the conclusion text. */
-export function ConcludePage({
-  projectId,
-  experimentId,
-}: {
-  projectId: string;
-  experimentId: string;
-}) {
+export function ConcludePage(props: { projectId: string; experimentId: string }) {
+  const records = useExperiments(props.projectId);
+  return (
+    <InProject records={records} id={props.experimentId} what="experiment">
+      <ConcludeScreen {...props} />
+    </InProject>
+  );
+}
+
+function ConcludeScreen({ projectId, experimentId }: { projectId: string; experimentId: string }) {
   const project = useProject(projectId);
   const experiment = useExperiment(experimentId);
   const hypotheses = useHypotheses(projectId);

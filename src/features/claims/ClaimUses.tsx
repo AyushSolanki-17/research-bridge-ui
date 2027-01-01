@@ -7,7 +7,7 @@ import { formatMoment } from "@/core/dates";
 import type { ClaimUse, ClaimWithHistory } from "./claims";
 
 const KINDS: [ClaimUse["kind"], string, (id: string) => string][] = [
-  ["section", "Sections", () => "paper"],
+  ["section", "Sections", () => "paper-plan"],
   ["artifact", "Artifacts", (id) => `artifacts/${id}`],
   ["epic", "Epic", (id) => `epics/${id}`],
   ["idea", "Ideas", (id) => `ideas/${id}`],

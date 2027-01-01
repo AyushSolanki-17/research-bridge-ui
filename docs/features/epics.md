@@ -13,6 +13,8 @@ Connected to the server.
 
 Pages load epics through [`data/queries.ts`](../../src/features/epics/data/queries.ts) and [`data/api.ts`](../../src/features/epics/data/api.ts), checked by [`data/epic.ts`](../../src/features/epics/data/epic.ts). When a project has `uses_epics: false`, the page renders [`PartOff`](../../src/components/layout/PartOff.tsx) instead of an error.
 
+An epic opened under another project's address says that it is not in this project.
+
 ## Checks
 
 `src/features/epics/epics.test.tsx` and `src/features/epics/epicsPages.test.tsx`.

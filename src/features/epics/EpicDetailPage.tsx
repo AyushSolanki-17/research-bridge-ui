@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { InProject } from "@/components/layout/NotInProject";
 import { PartOff } from "@/components/layout/PartOff";
 import { AddLinkDialog } from "@/components/records/AddLinkDialog";
 import { LinkedRecords } from "@/components/records/LinkedRecords";
@@ -9,7 +10,7 @@ import { joinLoaded } from "@/core/api/loaded";
 import { recordAddress } from "@/core/recordAddress";
 import { useProject } from "@/features/projects";
 import type { EpicRecord } from "./data/epic";
-import { useEpic } from "./data/queries";
+import { useEpic, useEpics } from "./data/queries";
 import { type EpicPage as EpicPageData, EpicView } from "./EpicView";
 import type { Epic } from "./epics";
 
@@ -61,7 +62,16 @@ function buildEpicPage(projectId: string, item: EpicRecord): EpicPageData {
 }
 
 /** Page: one epic with its tickets grouped by sprint, outcomes and linked records. */
-export function EpicDetailPage({ projectId, epicId }: { projectId: string; epicId: string }) {
+export function EpicDetailPage(props: { projectId: string; epicId: string }) {
+  const records = useEpics(props.projectId);
+  return (
+    <InProject records={records} id={props.epicId} what="epic">
+      <EpicScreen {...props} />
+    </InProject>
+  );
+}
+
+function EpicScreen({ projectId, epicId }: { projectId: string; epicId: string }) {
   const project = useProject(projectId);
   const epic = useEpic(epicId);
   const links = useLinks("epic", epicId);

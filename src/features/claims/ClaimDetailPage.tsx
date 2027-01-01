@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/actions/Button";
+import { InProject } from "@/components/layout/NotInProject";
 import { PartOff } from "@/components/layout/PartOff";
 import { AddLinkDialog } from "@/components/records/AddLinkDialog";
 import { LinkedRecords } from "@/components/records/LinkedRecords";
@@ -21,6 +22,7 @@ import {
   useCheckProof,
   useClaim,
   useClaimSections,
+  useClaims,
   useUpdateClaim,
 } from "./data/queries";
 import type { Targets } from "./ProofList";
@@ -90,7 +92,16 @@ function sectionsHoldingClaim(
 }
 
 /** Page: one claim with its server flags, proofs, links and full trace chain. */
-export function ClaimDetailPage({ projectId, claimId }: { projectId: string; claimId: string }) {
+export function ClaimDetailPage(props: { projectId: string; claimId: string }) {
+  const records = useClaims(props.projectId);
+  return (
+    <InProject records={records} id={props.claimId} what="claim">
+      <ClaimScreen {...props} />
+    </InProject>
+  );
+}
+
+function ClaimScreen({ projectId, claimId }: { projectId: string; claimId: string }) {
   const project = useProject(projectId);
   const claim = useClaim(claimId);
   const questions = useQuestions(projectId);

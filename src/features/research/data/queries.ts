@@ -116,9 +116,10 @@ export function useReplaceDecision(projectId: string, decisionId: string) {
     mutationFn: (body: CreateDecisionBody) => replaceDecision(decisionId, body),
     onSettled: () => {
       void queries.invalidateQueries({ queryKey: ["decision", decisionId] });
-      void queries.invalidateQueries({ queryKey: projectKey(projectId) });
       void queries.invalidateQueries({ queryKey: ["links"] });
       void queries.invalidateQueries({ queryKey: ["trace"] });
+      // Waited for: the new decision opens next, and must be in the project's list by then.
+      return queries.invalidateQueries({ queryKey: projectKey(projectId) });
     },
   });
 }

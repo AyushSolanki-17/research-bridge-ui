@@ -29,17 +29,18 @@ export function AddProofDialog({ papers, isPending, error, onSave, onClose }: Ad
   );
   const [quote, setQuote] = useState("");
   const [page, setPage] = useState("");
-  const [missing, setMissing] = useState(false);
+  const [missing, setMissing] = useState("");
 
   function save(event: FormEvent) {
     event.preventDefault();
-    if (!targetId) return setMissing(true);
+    if (!targetId) return setMissing("Choose a paper first.");
+    if (!page.trim()) return setMissing("Write the page number first.");
     onSave({
       kind: "paper",
       target_id: targetId,
       meaning,
       ...(quote.trim() ? { quote: quote.trim() } : {}),
-      ...(page.trim() ? { page: page.trim() } : {}),
+      page: page.trim(),
     });
   }
 
@@ -52,7 +53,7 @@ export function AddProofDialog({ papers, isPending, error, onSave, onClose }: Ad
           disabled={papers.length === 0}
           onChange={(event) => {
             setTargetId(event.target.value);
-            setMissing(false);
+            setMissing("");
           }}
         >
           <option value="">
@@ -82,11 +83,14 @@ export function AddProofDialog({ papers, isPending, error, onSave, onClose }: Ad
           onChange={(event) => setQuote(event.target.value)}
         />
         <TextField
-          label="Page (optional)"
+          label="Page"
           value={page}
-          onChange={(event) => setPage(event.target.value)}
+          onChange={(event) => {
+            setPage(event.target.value);
+            setMissing("");
+          }}
         />
-        {missing && <Warning>Choose a paper first.</Warning>}
+        {missing && <Warning>{missing}</Warning>}
         {error && <ErrorPanel error={error} />}
         <Button type="submit" variant="primary" disabled={isPending || papers.length === 0}>
           {isPending ? "Saving…" : "Save proof"}

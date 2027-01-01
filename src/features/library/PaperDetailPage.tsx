@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { InProject } from "@/components/layout/NotInProject";
 import { PartOff } from "@/components/layout/PartOff";
 import { AddLinkDialog } from "@/components/records/AddLinkDialog";
 import { LinkedRecords } from "@/components/records/LinkedRecords";
@@ -15,12 +16,22 @@ import {
   useDeleteProjectPaper,
   usePaperNotes,
   useProjectPaper,
+  useProjectPapers,
   useUpdateProjectPaper,
 } from "./data/queries";
 import { type PaperPage, PaperView } from "./PaperView";
 
 /** Page: one paper in a project with its notes and facts. */
-export function PaperDetailPage({ projectId, paperId }: { projectId: string; paperId: string }) {
+export function PaperDetailPage(props: { projectId: string; paperId: string }) {
+  const records = useProjectPapers(props.projectId);
+  return (
+    <InProject records={records} id={props.paperId} what="paper">
+      <PaperScreen {...props} />
+    </InProject>
+  );
+}
+
+function PaperScreen({ projectId, paperId }: { projectId: string; paperId: string }) {
   const router = useRouter();
   const project = useProject(projectId);
   const paper = useProjectPaper(paperId);

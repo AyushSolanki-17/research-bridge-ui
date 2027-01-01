@@ -14,6 +14,8 @@ Connected to the server.
 
 The pages load questions, hypotheses and decisions through [`data/queries.ts`](../../src/features/research/data/queries.ts) and [`data/api.ts`](../../src/features/research/data/api.ts), checked by the Zod schemas in [`data/research.ts`](../../src/features/research/data/research.ts). Linked records and the decision trace come from the shared [`useLinks` and `useTrace`](../../src/components/records/useLinks.ts) hooks and [`recordLinks.ts`](../../src/core/recordLinks.ts). Each view receives loaded data and save callbacks. Preview pages still live under `/preview/research/`.
 
+A question or decision opened under another project's address says that it is not in this project.
+
 ## Rules and limits
 
 - A research question, a hypothesis and a decision need their words. A decision also needs a reason, and each refused option needs a name and why.

@@ -14,6 +14,8 @@ Connected to the server.
 
 Pages load experiments through [`data/queries.ts`](../../src/features/experiments/data/queries.ts) and [`data/api.ts`](../../src/features/experiments/data/api.ts), checked by [`data/experiment.ts`](../../src/features/experiments/data/experiment.ts). Linked records come from `useLinks`. After concluding, "Write a claim" and "Answer the question" link to the forms with `?experiment=<id>` without filling in text.
 
+An experiment opened under another project's address says that it is not in this project.
+
 ## Rules and limits
 
 - Failed experiments stay visible beside the others.

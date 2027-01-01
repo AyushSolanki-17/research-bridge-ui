@@ -13,6 +13,8 @@ Connected to the server.
 
 Pages load claims through [`data/queries.ts`](../../src/features/claims/data/queries.ts) and [`data/api.ts`](../../src/features/claims/data/api.ts), checked by [`data/claim.ts`](../../src/features/claims/data/claim.ts). Trace chains come from `useTrace` and are converted with [`traceStepsToChain`](../../src/components/records/traceToChain.ts). Trace items with `extended: true` are rendered beside direct items with a link icon and "(from the extended chain)".
 
+A claim opened under another project's address says that it is not in this project. A proof from a paper needs a page number.
+
 ## Rules and limits
 
 - Flags always come from the server; the browser never recomputes them.

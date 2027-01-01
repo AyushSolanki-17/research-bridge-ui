@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/actions/Button";
 import { ErrorPanel } from "@/components/feedback/ErrorPanel";
+import { InProject } from "@/components/layout/NotInProject";
 import { PartOff } from "@/components/layout/PartOff";
 import { AddLinkDialog } from "@/components/records/AddLinkDialog";
 import type { RecordGroup } from "@/components/records/LinkedRecords";
@@ -11,11 +12,20 @@ import { joinLoaded } from "@/core/api/loaded";
 import { recordAddress } from "@/core/recordAddress";
 import { useProject } from "@/features/projects";
 import { useHypotheses } from "@/features/research";
-import { useExperiment, useStartExperiment } from "./data/queries";
+import { useExperiment, useExperiments, useStartExperiment } from "./data/queries";
 import { type ExperimentPage as ExperimentPageData, ExperimentView } from "./ExperimentView";
 
 /** Page: one experiment with its plan, start action, linked records and conclusion. */
-export function ExperimentDetailPage({
+export function ExperimentDetailPage(props: { projectId: string; experimentId: string }) {
+  const records = useExperiments(props.projectId);
+  return (
+    <InProject records={records} id={props.experimentId} what="experiment">
+      <ExperimentScreen {...props} />
+    </InProject>
+  );
+}
+
+function ExperimentScreen({
   projectId,
   experimentId,
 }: {

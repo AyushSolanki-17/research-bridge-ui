@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { InProject } from "@/components/layout/NotInProject";
 import { PartOff } from "@/components/layout/PartOff";
 import { AddLinkDialog } from "@/components/records/AddLinkDialog";
 import { LinkedRecords } from "@/components/records/LinkedRecords";
@@ -15,7 +16,16 @@ import { useDecision, useDecisions, useQuestions, useReplaceDecision } from "./d
 import { type Linked, pathsOf } from "./research";
 
 /** Page: one decision with its reason, refused options, history and trace. */
-export function DecisionPage({ projectId, decisionId }: { projectId: string; decisionId: string }) {
+export function DecisionPage(props: { projectId: string; decisionId: string }) {
+  const records = useDecisions(props.projectId);
+  return (
+    <InProject records={records} id={props.decisionId} what="decision">
+      <DecisionScreen {...props} />
+    </InProject>
+  );
+}
+
+function DecisionScreen({ projectId, decisionId }: { projectId: string; decisionId: string }) {
   const router = useRouter();
   const project = useProject(projectId);
   const decision = useDecision(decisionId);

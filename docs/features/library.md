@@ -17,6 +17,8 @@ On the explorer paper page (`/papers/[paperId]`), [`AddToProjectSection`](../../
 - Removing a paper says how many notes go with it.
 - A note can name a ticket or question, shown as a link.
 
+A paper's page in another project's address says that it is not in this project.
+
 ## Fields that the server must add
 
 The screens expect these, and the server does not send them yet. A note also has `question_id` and `ticket_id`.

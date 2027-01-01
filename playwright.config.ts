@@ -19,7 +19,11 @@ export default defineConfig({
   use: { baseURL: WEB_URL, channel: "chrome", trace: "retain-on-failure" },
   projects: [
     { name: "computer", use: { viewport: { width: 1440, height: 900 } } },
-    { name: "phone", use: { ...devices["Pixel 7"], channel: "chrome" }, testMatch: /screens\.spec\.ts$/ },
+    {
+      name: "phone",
+      use: { ...devices["Pixel 7"], channel: "chrome" },
+      testMatch: /screens\.spec\.ts$/,
+    },
   ],
   webServer: {
     command: "npm run build && npx next start --hostname 127.0.0.1 --port 3190",

@@ -171,8 +171,6 @@ function ClaimScreen({ projectId, claimId }: { projectId: string; claimId: strin
         onCheck={async (proofIds) => {
           for (const proofId of proofIds) await check.mutateAsync(proofId);
         }}
-        onMarkOpposing={() => undefined}
-        onLinkOpposing={() => undefined}
       />
       {joined.status === "ready" && (
         <>

@@ -47,7 +47,7 @@ type AttentionProps = {
   targets: Targets;
   correctionHref?: string;
   onReword: () => void;
-  onMarkOpposing: (proofId: string) => void;
+  onMarkOpposing?: (proofId: string) => void;
 };
 
 /** What is wrong with a claim: one sentence for each flag, and the changed values. */
@@ -72,13 +72,14 @@ export function Attention(props: AttentionProps) {
             <Button size="small" onClick={onReword}>
               Reword the claim
             </Button>
-            {changed
-              .filter((proof) => proof.meaning !== "speaks_against")
-              .map((proof) => (
-                <Button key={proof.id} size="small" onClick={() => onMarkOpposing(proof.id)}>
-                  Mark {targets[proof.target_id]?.title ?? "the proof"} “Speaks against”
-                </Button>
-              ))}
+            {onMarkOpposing &&
+              changed
+                .filter((proof) => proof.meaning !== "speaks_against")
+                .map((proof) => (
+                  <Button key={proof.id} size="small" onClick={() => onMarkOpposing(proof.id)}>
+                    Mark {targets[proof.target_id]?.title ?? "the proof"} “Speaks against”
+                  </Button>
+                ))}
             {correctionHref && (
               <ButtonLink size="small" href={correctionHref}>
                 See the correction

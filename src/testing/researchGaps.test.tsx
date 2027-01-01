@@ -116,3 +116,61 @@ test("writes a linked record's state in words", () => {
   ]);
   expect(group?.records[0]?.detail).toBe("not started");
 });
+
+const PROOF = {
+  id: "pr1",
+  kind: "paper",
+  target_id: "pp1",
+  meaning: "supports",
+  quote: "Halved.",
+  page: "4",
+  value_when_linked: "2",
+  value_now: "3",
+  checked_at: "2027-01-01T00:00:00+00:00",
+};
+const CLAIM = {
+  id: "c1",
+  text: "Caching halves latency",
+  question_id: "q1",
+  state: "draft",
+  flags: ["result_changed"],
+  proofs: [PROOF],
+  version: 1,
+};
+const CLAIM_SERVER = {
+  "GET /api/projects/p1": PROJECT,
+  "GET /api/projects/p1/claims": [CLAIM],
+  "GET /api/projects/p1/questions": [QUESTION],
+  "GET /api/projects/p1/manuscripts": [],
+  "GET /api/projects/p1/papers": [
+    {
+      id: "pp1",
+      title: "Cache paper",
+      authors: [],
+      year: null,
+      venue: null,
+      doi: "10.1/x",
+      licence: null,
+      question_id: null,
+      note_count: 0,
+      version: 1,
+    },
+  ],
+  "GET /api/claims/c1": CLAIM,
+  "GET /api/claim/c1/trace": { steps: [] },
+  "GET /api/claim/c1/links": { groups: [] },
+};
+
+test("filters claims by the paper behind them", async () => {
+  fakeServer(CLAIM_SERVER);
+  const person = renderApp("/projects/p1/claims");
+  await person.click(await screen.findByRole("button", { name: "Filter by paper" }));
+  expect(await screen.findByText("Cache paper")).toBeDefined();
+});
+
+test("offers no way to mark a proof while nothing can save it", async () => {
+  fakeServer(CLAIM_SERVER);
+  renderApp("/projects/p1/claims/c1");
+  expect(await screen.findByRole("button", { name: "Reword the claim" })).toBeDefined();
+  expect(screen.queryByRole("button", { name: /Speaks against/ })).toBeNull();
+});

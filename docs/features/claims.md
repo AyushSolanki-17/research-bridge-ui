@@ -23,3 +23,5 @@ A claim opened under another project's address says that it is not in this proje
 ## Checks
 
 `src/features/claims/claims.test.tsx` and `src/features/claims/claimsPages.test.tsx`.
+
+The claims list filters by paper. Marking a proof as speaking against a claim is not offered: the server cannot yet change a proof's meaning.

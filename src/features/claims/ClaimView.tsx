@@ -41,8 +41,9 @@ export type ClaimActions = {
   onEdit: (claim: NewClaim) => Saved;
   /** Says that the person has looked at the new values. */
   onCheck: (proofIds: string[]) => Saved;
-  onMarkOpposing: (proofId: string) => Saved;
-  onLinkOpposing: (passageId: string) => Saved;
+  /** Left out where nothing can save it, and then the button is not offered. */
+  onMarkOpposing?: (proofId: string) => Saved;
+  onLinkOpposing?: (passageId: string) => Saved;
   onAddLink?: () => void;
 };
 
@@ -130,14 +131,21 @@ function ReadyClaim({ page, crumbs = [], ...actions }: ReadyProps) {
           targets={targets}
           {...(page.correctionHref && { correctionHref: page.correctionHref })}
           onReword={() => setIsEditing(true)}
-          onMarkOpposing={(id) => run(() => actions.onMarkOpposing(id))}
+          {...(actions.onMarkOpposing && {
+            onMarkOpposing: (id: string) => run(() => actions.onMarkOpposing?.(id)),
+          })}
         />
         <CurrentValues claim={claim} targets={targets} />
         <Section title={`Proof for ${proofsFor(claim).length}`}>
           {proofsFor(claim).length === 0 && <Note>Nothing proves it yet.</Note>}
           <ProofList proofs={proofsFor(claim)} targets={targets} />
         </Section>
-        <Against page={page} onLink={(id) => run(() => actions.onLinkOpposing(id))} />
+        <Against
+          page={page}
+          {...(actions.onLinkOpposing && {
+            onLink: (id: string) => run(() => actions.onLinkOpposing?.(id)),
+          })}
+        />
       </Split>
       {isEditing && (
         <Dialog title="Edit the claim" onClose={() => setIsEditing(false)}>
@@ -153,7 +161,7 @@ function ReadyClaim({ page, crumbs = [], ...actions }: ReadyProps) {
   );
 }
 
-function Against({ page, onLink }: { page: ClaimPage; onLink: (id: string) => void }) {
+function Against({ page, onLink }: { page: ClaimPage; onLink?: (id: string) => void }) {
   const against = proofsAgainst(page.claim);
   return (
     <Section title={`Proof against ${against.length}`}>
@@ -168,9 +176,11 @@ function Against({ page, onLink }: { page: ClaimPage; onLink: (id: string) => vo
                 key={passage.id}
                 title={<ProofQuote {...passage} />}
                 end={
-                  <Button size="small" onClick={() => onLink(passage.id)}>
-                    Link as opposing
-                  </Button>
+                  onLink && (
+                    <Button size="small" onClick={() => onLink(passage.id)}>
+                      Link as opposing
+                    </Button>
+                  )
                 }
               />
             ))}

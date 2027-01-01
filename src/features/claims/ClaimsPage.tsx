@@ -5,6 +5,7 @@ import { PartOff } from "@/components/layout/PartOff";
 import { useCreateLink } from "@/components/records/useLinks";
 import { joinLoaded } from "@/core/api/loaded";
 import { recordAddress } from "@/core/recordAddress";
+import { useProjectPapers } from "@/features/library";
 import { useProject } from "@/features/projects";
 import { useQuestions } from "@/features/research";
 import { type ClaimList, ClaimListView, type ClaimRow } from "./ClaimListView";
@@ -31,6 +32,7 @@ function toClaimRow(
   projectId: string,
   claim: ClaimRecord,
   sectionMap: Map<string, string[]>,
+  paperTitles: Map<string, string>,
 ): ClaimRow {
   const base = `/projects/${projectId}`;
   return {
@@ -54,7 +56,7 @@ function toClaimRow(
     },
     href: recordAddress(projectId, "claim", claim.id) ?? base,
     sections: sectionMap.get(claim.id) ?? [],
-    papers: [],
+    papers: claim.proofs.flatMap((proof) => paperTitles.get(proof.target_id) ?? []),
   };
 }
 
@@ -64,6 +66,7 @@ export function ClaimsPage({ projectId }: { projectId: string }) {
   const claims = useClaims(projectId);
   const questions = useQuestions(projectId);
   const sections = useClaimSections(projectId);
+  const papers = useProjectPapers(projectId);
   const create = useCreateClaim(projectId);
   const link = useCreateLink(projectId);
   const params = useSearchParams();
@@ -85,12 +88,19 @@ export function ClaimsPage({ projectId }: { projectId: string }) {
 
   const sectionMap =
     sections.status === "ready" ? sectionNamesByClaim(sections.value) : new Map<string, string[]>();
+  const paperTitles = new Map(
+    (papers.status === "ready" ? papers.value : []).map(
+      (paper) => [paper.id, paper.title ?? paper.doi] as const,
+    ),
+  );
   const data =
     joined.status === "ready"
       ? {
           status: "ready" as const,
           value: {
-            rows: joined.value.claims.map((claim) => toClaimRow(projectId, claim, sectionMap)),
+            rows: joined.value.claims.map((claim) =>
+              toClaimRow(projectId, claim, sectionMap, paperTitles),
+            ),
             questions: joined.value.questions.map(({ id, text }) => ({ id, text })),
           } satisfies ClaimList,
         }

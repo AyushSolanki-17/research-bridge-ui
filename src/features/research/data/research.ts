@@ -64,6 +64,7 @@ export type UpdateQuestionBody = {
   expected_output?: string;
   assumptions?: string;
   answer?: string | null;
+  answer_behind?: string[];
   dropped_because?: string | null;
   version?: number;
 };

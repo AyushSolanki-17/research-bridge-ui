@@ -66,8 +66,10 @@ function useQuestionActions(projectId: string, questionId: string, version: numb
     onEdit: async (changes: Parameters<typeof update.mutateAsync>[0]) => {
       if (version !== undefined) await update.mutateAsync({ ...changes, version });
     },
-    onAnswer: async (answer: string) => {
-      if (version !== undefined) await update.mutateAsync({ state: "answered", answer, version });
+    onAnswer: async (answer: string, behind: string[]) => {
+      if (version !== undefined) {
+        await update.mutateAsync({ state: "answered", answer, answer_behind: behind, version });
+      }
     },
     onDrop: async (dropped_because: string) => {
       if (version !== undefined) {

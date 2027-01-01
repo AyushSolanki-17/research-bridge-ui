@@ -29,7 +29,7 @@ export const ALLOWED_LINK_PAIRS: Readonly<Record<RecordKind, readonly RecordKind
   paper: ["decision", "ticket", "experiment", "claim"],
   decision: ["ticket", "experiment"],
   ticket: ["claim", "experiment"],
-  experiment: ["decision"],
+  experiment: ["decision", "claim"],
   run: ["claim"],
   claim: ["section"],
   epic: [],

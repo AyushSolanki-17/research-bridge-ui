@@ -84,8 +84,8 @@ function Papers({ papers }: { papers: PaperSummary }) {
 
 type QuestionSidesProps = {
   papers: PaperSummary;
-  experiments: Stated[];
-  tickets: Stated[];
+  experiments: (Stated | Linked)[];
+  tickets: (Stated | Linked)[];
   decisions: Decision[];
   paths: Paths;
 };

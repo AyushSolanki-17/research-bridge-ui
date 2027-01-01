@@ -31,8 +31,15 @@ export function projectLinks(projectId: string): Links {
   const base = `/projects/${projectId}`;
   return {
     overview: base,
+    epics: `${base}/epics`,
     board: `${base}/board`,
     tickets: `${base}/tickets`,
     sprints: `${base}/sprints`,
+    questions: `${base}/questions`,
+    papers: `${base}/papers`,
+    experiments: `${base}/experiments`,
+    claims: `${base}/claims`,
+    paperPlan: `${base}/paper-plan`,
+    projectSettings: `${base}/settings`,
   };
 }

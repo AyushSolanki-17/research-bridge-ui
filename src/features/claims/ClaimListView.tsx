@@ -33,6 +33,8 @@ export type ClaimList = { rows: ClaimRow[]; questions: { id: string; text: strin
 type ClaimListViewProps = {
   data: Loaded<ClaimList>;
   crumbs?: Crumb[];
+  startWriting?: boolean;
+  startQuestionId?: string | null;
   onAdd: (claim: NewClaim) => void | Promise<void>;
 };
 
@@ -46,8 +48,14 @@ function summaryOf(rows: ClaimRow[]): string {
 }
 
 /** Every claim of a project, with its proof and its flags. */
-export function ClaimListView({ data, crumbs = [], onAdd }: ClaimListViewProps) {
-  const [isWriting, setIsWriting] = useState(false);
+export function ClaimListView({
+  data,
+  crumbs = [],
+  startWriting = false,
+  startQuestionId = null,
+  onAdd,
+}: ClaimListViewProps) {
+  const [isWriting, setIsWriting] = useState(startWriting);
   const rows = data.status === "ready" ? data.value.rows : undefined;
   return (
     <>
@@ -71,6 +79,9 @@ export function ClaimListView({ data, crumbs = [], onAdd }: ClaimListViewProps) 
             {isWriting && (
               <Dialog title="Write a claim" onClose={() => setIsWriting(false)}>
                 <ClaimForm
+                  {...(startQuestionId
+                    ? { start: { text: "", question_id: startQuestionId } }
+                    : {})}
                   questions={list.questions}
                   onSave={onAdd}
                   onDone={() => setIsWriting(false)}

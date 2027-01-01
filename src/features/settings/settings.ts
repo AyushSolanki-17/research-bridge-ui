@@ -10,7 +10,7 @@ export type ProjectSettings = {
   short_name: string;
   kind: ProjectKind;
   uses_epics: boolean;
-  state: "active" | "archived";
+  state: "active" | "archived" | "deleted";
   repositories: Repository[];
   keys: ScriptKey[];
   /** The address that scripts send runs to. */

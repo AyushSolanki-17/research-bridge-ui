@@ -21,6 +21,8 @@ export const projectSchema = z.object({
   kind: kindSchema,
   /** The parts that are turned on. Show only these. */
   parts: z.array(partSchema),
+  state: z.enum(["active", "archived", "deleted"]).optional(),
+  uses_epics: z.boolean().optional(),
   milestones: z.array(milestoneSchema),
   next_deadline: milestoneSchema.nullable(),
 });

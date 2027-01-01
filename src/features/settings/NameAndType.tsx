@@ -8,6 +8,14 @@ import styles from "./settings.module.css";
 
 const KINDS: ProjectKind[] = ["engineering", "research", "both"];
 
+const HIDDEN_MESSAGE: Record<ProjectKind, string> = {
+  engineering:
+    "Research screens (questions, decisions, papers, experiments, claims, paper plan) will be hidden. Nothing is deleted.",
+  research:
+    "Engineering screens (agent work, code, pull requests, decision records) will be hidden. Nothing is deleted.",
+  both: "Changing the type hides screens. It never deletes their data.",
+};
+
 type NameAndTypeProps = {
   settings: ProjectSettings;
   onSave: (details: SettingsDetails) => void;
@@ -36,9 +44,7 @@ export function NameAndType({ settings, onSave }: NameAndTypeProps) {
           <TextField
             label="Short name"
             name="short_name"
-            required
-            pattern="[A-Za-z]{2,5}"
-            maxLength={5}
+            readOnly
             defaultValue={settings.short_name}
           />
         </FieldRow>
@@ -54,9 +60,7 @@ export function NameAndType({ settings, onSave }: NameAndTypeProps) {
             />
           ))}
         </ChoiceGroup>
-        <p className={styles.quiet}>
-          Changing the type hides screens. It never deletes their data.
-        </p>
+        <p className={styles.quiet}>{HIDDEN_MESSAGE[kind]}</p>
         <Choice
           type="checkbox"
           isSwitch

@@ -3,14 +3,24 @@ import { TextField } from "@/components/forms/Form";
 import { SaveForm } from "@/components/forms/SaveForm";
 import { useSaveForm } from "@/components/forms/useSaveForm";
 import { PageHeader, Section } from "@/components/layout/Page";
-import { type NewProject, newProjectFormSchema } from "../data/project";
+import { type NewProject, newProjectFormSchema, type ProjectKind } from "../data/project";
 import { ProjectFields } from "../ProjectFields";
 
 const EMPTY: NewProject = { name: "", goal: "", kind: "both", short_name: "" };
 
 /** View: the form for a new project. */
-export function NewProjectView({ onCreate }: { onCreate: (project: NewProject) => Promise<void> }) {
-  const form = useSaveForm({ schema: newProjectFormSchema, startValues: EMPTY, onSave: onCreate });
+export function NewProjectView({
+  startKind = "both",
+  onCreate,
+}: {
+  startKind?: ProjectKind;
+  onCreate: (project: NewProject) => Promise<void>;
+}) {
+  const form = useSaveForm({
+    schema: newProjectFormSchema,
+    startValues: { ...EMPTY, kind: startKind },
+    onSave: onCreate,
+  });
   return (
     <>
       <PageHeader

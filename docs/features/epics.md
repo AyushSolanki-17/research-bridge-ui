@@ -1,25 +1,24 @@
 # Epics
 
-A person sees the big goals that run over several sprints.
+A person groups tickets across sprints into epics, tracks outcomes, and turns epics off when not needed.
 
-**Not connected yet.** The screens take their data as props and can be seen only on their preview pages while developing.
+Connected to the server.
 
-| Screen | Preview |
+| Screen | Address |
 |---|---|
-| [`EpicListView`](../../src/features/epics/EpicListView.tsx): every epic | `/preview/epics/list` |
-| [`EpicView`](../../src/features/epics/EpicView.tsx): goal, tickets by sprint, what came out, stop when | `/preview/epics/epic` |
+| [`EpicsPage`](../../src/features/epics/EpicsPage.tsx): every epic of a project | `/projects/[projectId]/epics` |
+| [`EpicDetailPage`](../../src/features/epics/EpicDetailPage.tsx): one epic with sprint groups and outcomes | `/projects/[projectId]/epics/[epicId]` |
 
-The ticket page can show a ticket's epic, notes, claims, runs and artifacts with [`TicketRecords`](../../src/features/tickets/ticket/TicketRecords.tsx) (`/preview/tickets/records`). The real page shows them once the server sends `linked`.
+## How it works
 
-## Rules and limits
+Pages load epics through [`data/queries.ts`](../../src/features/epics/data/queries.ts) and [`data/api.ts`](../../src/features/epics/data/api.ts), checked by [`data/epic.ts`](../../src/features/epics/data/epic.ts). When a project has `uses_epics: false`, the page renders [`PartOff`](../../src/components/layout/PartOff.tsx) instead of an error.
 
-- The server works out an epic's state from its tickets.
-- A project with epics turned off shows a short explanation. Nothing is deleted.
+An epic opened under another project's address says that it is not in this project.
 
-## Fields that the server must add
+A stopped epic can be resumed.
 
-The screens expect these, and the server does not send them yet. An epic also has `question_id` and `decision_id`. A ticket with its history also has `linked`: `epic`, `notes`, `claims`, `runs` and `artifacts`, each a list of `id`, `title`, `detail` and, for a note, `paper_id`.
+When epics are on, the ticket page puts a ticket into an epic and links to it.
 
 ## Checks
 
-`src/features/epics/epics.test.tsx`. By hand: `make try`, then open the previews at 1280px and 400px, in light and dark.
+`src/features/epics/epics.test.tsx` and `src/features/epics/epicsPages.test.tsx`.

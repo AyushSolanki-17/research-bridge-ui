@@ -1,4 +1,5 @@
 import { Button, ButtonLink } from "@/components/actions/Button";
+import { DataTable } from "@/components/data/DataTable";
 import { ButtonRow } from "@/components/layout/Bars";
 import { Section } from "@/components/layout/Page";
 import { StateTag } from "@/components/records/StateTag";
@@ -13,28 +14,30 @@ type ValuesProps = { proofs: Proof[]; targets: Targets; showsOld: boolean };
 function Values({ proofs, targets, showsOld }: ValuesProps) {
   const first = proofs[0];
   return (
-    // biome-ignore lint/a11y/noNoninteractiveTabindex: a table that scrolls needs keyboard access.
-    <section className={styles.values} aria-label="Values behind the claim" tabIndex={0}>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Value</th>
-            {showsOld && first && (
-              <th scope="col">When I linked it, {formatDay(first.checked_at.slice(0, 10))}</th>
-            )}
-            <th scope="col">Now</th>
-          </tr>
-        </thead>
-        <tbody>
-          {proofs.map((proof) => (
-            <tr key={proof.id}>
-              <th scope="row">{targets[proof.target_id]?.title ?? "Source not found"}</th>
-              {showsOld && <td>{proof.value_when_linked}</td>}
-              <td>{proof.value_now ?? "Not known"}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <section className={styles.values} aria-label="Values behind the claim">
+      <DataTable
+        label="Values behind the claim"
+        items={proofs}
+        keyOf={(proof) => proof.id}
+        columns={[
+          {
+            heading: "Value",
+            cell: (proof) => targets[proof.target_id]?.title ?? "Source not found",
+          },
+          ...(showsOld && first
+            ? [
+                {
+                  heading: `When I linked it, ${formatDay(first.checked_at.slice(0, 10))}`,
+                  cell: (proof: Proof) => proof.value_when_linked,
+                },
+              ]
+            : []),
+          {
+            heading: "Now",
+            cell: (proof) => proof.value_now ?? "Not known",
+          },
+        ]}
+      />
     </section>
   );
 }
@@ -44,7 +47,7 @@ type AttentionProps = {
   targets: Targets;
   correctionHref?: string;
   onReword: () => void;
-  onMarkOpposing: (proofId: string) => void;
+  onMarkOpposing?: (proofId: string) => void;
 };
 
 /** What is wrong with a claim: one sentence for each flag, and the changed values. */
@@ -69,13 +72,14 @@ export function Attention(props: AttentionProps) {
             <Button size="small" onClick={onReword}>
               Reword the claim
             </Button>
-            {changed
-              .filter((proof) => proof.meaning !== "speaks_against")
-              .map((proof) => (
-                <Button key={proof.id} size="small" onClick={() => onMarkOpposing(proof.id)}>
-                  Mark {targets[proof.target_id]?.title ?? "the proof"} “Speaks against”
-                </Button>
-              ))}
+            {onMarkOpposing &&
+              changed
+                .filter((proof) => proof.meaning !== "speaks_against")
+                .map((proof) => (
+                  <Button key={proof.id} size="small" onClick={() => onMarkOpposing(proof.id)}>
+                    Mark {targets[proof.target_id]?.title ?? "the proof"} “Speaks against”
+                  </Button>
+                ))}
             {correctionHref && (
               <ButtonLink size="small" href={correctionHref}>
                 See the correction

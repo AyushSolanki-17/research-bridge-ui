@@ -12,6 +12,14 @@ const SCREENS = [
   "/projects/:id/board",
   "/projects/:id/tickets",
   "/projects/:id/sprints",
+  "/projects/:id/questions",
+  "/projects/:id/decisions",
+  "/projects/:id/papers",
+  "/projects/:id/experiments",
+  "/projects/:id/claims",
+  "/projects/:id/paper-plan",
+  "/projects/:id/epics",
+  "/projects/:id/settings",
 ];
 
 for (const address of SCREENS) {

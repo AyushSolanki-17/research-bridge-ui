@@ -4,24 +4,25 @@ import { Section } from "@/components/layout/Page";
 import { LinkedRecords, type RecordGroup } from "@/components/records/LinkedRecords";
 import { StateTag } from "@/components/records/StateTag";
 import { formatMoment } from "@/core/dates";
+import { recordAddress } from "@/core/recordAddress";
 import type { ClaimUse, ClaimWithHistory } from "./claims";
 
-const KINDS: [ClaimUse["kind"], string, (id: string) => string][] = [
-  ["section", "Sections", () => "paper"],
-  ["artifact", "Artifacts", (id) => `artifacts/${id}`],
-  ["epic", "Epic", (id) => `epics/${id}`],
-  ["idea", "Ideas", (id) => `ideas/${id}`],
+const KINDS: [ClaimUse["kind"], string][] = [
+  ["section", "Sections"],
+  ["artifact", "Artifacts"],
+  ["epic", "Epic"],
+  ["idea", "Ideas"],
 ];
 
-function groupsOf(uses: ClaimUse[], projectHref: string): RecordGroup[] {
-  return KINDS.map(([kind, name, path]) => ({
+function groupsOf(uses: ClaimUse[], projectId: string): RecordGroup[] {
+  return KINDS.map(([kind, name]) => ({
     kind: name,
     records: uses
       .filter((use) => use.kind === kind)
       .map((use) => ({
         id: use.id,
         title: use.title,
-        href: `${projectHref}/${path(use.id)}`,
+        href: recordAddress(projectId, kind, use.id),
         ...(use.detail && { detail: use.detail }),
         ...(use.state && { end: <StateTag kind="section" state={use.state} /> }),
       })),
@@ -30,17 +31,17 @@ function groupsOf(uses: ClaimUse[], projectHref: string): RecordGroup[] {
 
 type ClaimUsesProps = {
   claim: ClaimWithHistory;
-  projectHref: string;
+  projectId: string;
   onAddLink?: (() => void) | undefined;
 };
 
 /** Where a claim is used, and what happened to it. */
-export function ClaimUses({ claim, projectHref, onAddLink }: ClaimUsesProps) {
+export function ClaimUses({ claim, projectId, onAddLink }: ClaimUsesProps) {
   return (
     <>
       <LinkedRecords
         title="Used in"
-        groups={groupsOf(claim.used_in, projectHref)}
+        groups={groupsOf(claim.used_in, projectId)}
         {...(onAddLink && { onAdd: onAddLink })}
       />
       <Section title="History">

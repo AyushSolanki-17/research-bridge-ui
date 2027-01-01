@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { wrongField } from "@/core/errors/ApiError";
+import { recordAddress } from "@/core/recordAddress";
 import type { Project } from "@/features/projects";
 
 const stateSchema = z.enum(["todo", "in_progress", "review", "done"]);
@@ -32,6 +33,7 @@ export const ticketSchema = z.object({
   parent: linkSchema.nullable(),
   subtasks: z.array(linkSchema),
   sprint: z.object({ id: z.string(), title: z.string() }).nullable(),
+  epic_id: z.string().nullish(),
   block: z.object({ note: z.string(), since: z.string() }).nullable(),
   can_start: z.boolean(),
   /** Grows with each change. A change names the version that the person saw. */
@@ -55,6 +57,10 @@ const recordSchema = z.object({
   /** A note is read on its paper's page. */
   paper_id: z.string().optional(),
 });
+
+/** An epic, as far as a ticket needs it: what it can be put into. */
+export const epicChoiceSchema = z.object({ id: z.string(), title: z.string() });
+export type EpicChoice = z.infer<typeof epicChoiceSchema>;
 
 const linkedKindSchema = z.enum(["epic", "notes", "claims", "runs", "artifacts"]);
 
@@ -125,7 +131,7 @@ export function sidesOf(project: Project): Side[] {
 }
 
 export function ticketAddress(ticket: Pick<Ticket, "id" | "project_id">): string {
-  return `/projects/${ticket.project_id}/tickets/${ticket.id}`;
+  return recordAddress(ticket.project_id, "ticket", ticket.id);
 }
 
 /** Puts a ticket in its new place, as the server will do. A list without it stays the same. */

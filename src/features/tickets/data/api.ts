@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { apiPath, request } from "@/core/api/request";
 import {
+  type EpicChoice,
+  epicChoiceSchema,
   type Ticket,
   type TicketDetails,
   type TicketFilter,
@@ -45,6 +47,21 @@ export function changeTicket(id: string, version: number, details: TicketDetails
     schema: ticketSchema,
     method: "PATCH",
     body: { ...details, version },
+  });
+}
+
+export function fetchEpicChoices(projectId: string, signal?: AbortSignal): Promise<EpicChoice[]> {
+  return request(apiPath`/projects/${projectId}/epics`, {
+    schema: z.array(epicChoiceSchema),
+    signal,
+  });
+}
+
+export function putTicketInEpic(ticket: Ticket, epicId: string | null): Promise<Ticket> {
+  return request(apiPath`/tickets/${ticket.id}`, {
+    schema: ticketSchema,
+    method: "PATCH",
+    body: { epic_id: epicId, version: ticket.version },
   });
 }
 

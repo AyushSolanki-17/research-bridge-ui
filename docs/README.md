@@ -24,7 +24,7 @@ Start here to find how anything works.
 | [Paper page](features/paper-page.md) | Working |
 | [Shared parts and preview pages](features/shared-parts.md) | Working |
 | [First start and project kinds](features/first-start.md) | Screens only, not connected |
-| [Project settings and preferences](features/settings.md) | Screens only, not connected |
+| [Project settings and preferences](features/settings.md) | Working |
 | [Agents](features/agents.md) | Screens only, not connected |
 | [Reviews and work records](features/reviews.md) | Screens only, not connected |
 | [Artifacts and templates](features/artifacts.md) | Screens only, not connected |
@@ -34,12 +34,12 @@ Start here to find how anything works.
 | [Runs](features/runs.md) | Screens only, not connected |
 | [Keys for scripts](features/keys.md) | Screens only, not connected |
 | [Signing in and people](features/accounts.md) | Screens only, not connected |
-| [Questions, hypotheses and decisions](features/research.md) | Screens only, not connected |
-| [Experiments](features/experiments.md) | Screens only, not connected |
-| [Claims and their proof](features/claims.md) | Screens only, not connected |
-| [Paper plan](features/manuscripts.md) | Screens only, not connected |
-| [Papers and notes](features/library.md) | Screens only, not connected |
-| [Epics](features/epics.md) | Screens only, not connected |
+| [Questions, hypotheses and decisions](features/research.md) | Working |
+| [Experiments](features/experiments.md) | Working |
+| [Claims and their proof](features/claims.md) | Working |
+| [Paper plan](features/manuscripts.md) | Working |
+| [Papers and notes](features/library.md) | Working |
+| [Epics](features/epics.md) | Working |
 
 ## Feature file template
 

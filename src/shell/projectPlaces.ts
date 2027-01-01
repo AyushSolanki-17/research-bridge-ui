@@ -60,6 +60,6 @@ export function projectPlaces(links: Links, usesEpics = true): MenuPlace[] {
   return places.filter((place) => usesEpics || place.id !== "epics");
 }
 
-export function projectGroups(links: Links, parts: Part[]): PlaceGroup[] {
-  return menuGroups(projectPlaces(links), parts);
+export function projectGroups(links: Links, parts: Part[], usesEpics = true): PlaceGroup[] {
+  return menuGroups(projectPlaces(links, usesEpics), parts);
 }

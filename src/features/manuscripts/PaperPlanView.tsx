@@ -39,7 +39,7 @@ export type PaperPlan = {
 type PaperPlanViewProps = {
   data: Loaded<PaperPlan>;
   crumbs?: Crumb[];
-  onEditSection: (sectionId: string, plan: SectionPlan) => void | Promise<void>;
+  onEditSection?: (sectionId: string, plan: SectionPlan) => void | Promise<void>;
 };
 
 /** What is left before a paper can be sent, in counts. */
@@ -51,7 +51,11 @@ export function PaperPlanView({ data, crumbs = [], onEditSection }: PaperPlanVie
   );
 }
 
-type ReadyProps = Pick<PaperPlanViewProps, "onEditSection"> & { plan: PaperPlan; crumbs: Crumb[] };
+type ReadyProps = {
+  onEditSection?: ((sectionId: string, plan: SectionPlan) => void | Promise<void>) | undefined;
+  plan: PaperPlan;
+  crumbs: Crumb[];
+};
 
 function ReadyPlan({ plan, crumbs, onEditSection }: ReadyProps) {
   const [editing, setEditing] = useState<PaperSection>();
@@ -88,11 +92,11 @@ function ReadyPlan({ plan, crumbs, onEditSection }: ReadyProps) {
             authors={manuscript.authors}
             questions={plan.questions}
             links={plan.links}
-            onEdit={setEditing}
+            {...(onEditSection ? { onEdit: setEditing } : {})}
           />
         )}
       </Split>
-      {editing && (
+      {editing && onEditSection && (
         <Dialog title={`Plan ${editing.name}`} onClose={() => setEditing(undefined)}>
           <SectionForm
             section={editing}

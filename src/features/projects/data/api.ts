@@ -8,8 +8,12 @@ import {
   projectSchema,
 } from "./project";
 
-export function fetchProjects(signal: AbortSignal): Promise<Project[]> {
-  return request("/projects", { schema: z.array(projectSchema), signal });
+export function fetchProjects(
+  signal: AbortSignal,
+  state?: "active" | "archived" | "deleted",
+): Promise<Project[]> {
+  const path = state ? `/projects?state=${state}` : "/projects";
+  return request(path, { schema: z.array(projectSchema), signal });
 }
 
 export function fetchProject(id: string, signal: AbortSignal): Promise<Project> {
@@ -20,11 +24,45 @@ export function createProject(project: NewProject): Promise<Project> {
   return request("/projects", { schema: projectSchema, method: "POST", body: project });
 }
 
-export function changeProject(id: string, changes: ProjectDetails): Promise<Project> {
+export type ProjectChanges = Partial<ProjectDetails> & {
+  short_name?: string;
+  uses_epics?: boolean;
+};
+
+export function changeProject(id: string, changes: ProjectChanges): Promise<Project> {
   return request(apiPath`/projects/${id}`, {
     schema: projectSchema,
     method: "PATCH",
     body: changes,
+  });
+}
+
+export function archiveProject(id: string): Promise<Project> {
+  return request(apiPath`/projects/${id}/archive`, {
+    schema: projectSchema,
+    method: "POST",
+  });
+}
+
+export function unarchiveProject(id: string): Promise<Project> {
+  return request(apiPath`/projects/${id}/unarchive`, {
+    schema: projectSchema,
+    method: "POST",
+  });
+}
+
+export function deleteProject(id: string, shortName: string): Promise<Project> {
+  return request(apiPath`/projects/${id}`, {
+    schema: projectSchema,
+    method: "DELETE",
+    body: { short_name: shortName },
+  });
+}
+
+export function restoreProject(id: string): Promise<Project> {
+  return request(apiPath`/projects/${id}/restore`, {
+    schema: projectSchema,
+    method: "POST",
   });
 }
 

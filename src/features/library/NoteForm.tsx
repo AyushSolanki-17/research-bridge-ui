@@ -36,20 +36,25 @@ export function NoteForm({ targets, onSave }: NoteFormProps) {
     };
   }
 
-  async function save(event: FormEvent) {
+  function save(event: FormEvent) {
     event.preventDefault();
     if (!text.trim()) return setIsMissing(true);
     setIsSaving(true);
     setError(undefined);
-    try {
-      await onSave({ text: text.trim(), page: page.trim() || null, ...linkTo(link) });
-      setText("");
-      setPage("");
-      setLink("");
-    } catch (failure) {
-      setError(failure instanceof Error ? failure : new Error("We could not save this note."));
-    }
-    setIsSaving(false);
+    Promise.resolve()
+      .then(() => onSave({ text: text.trim(), page: page.trim() || null, ...linkTo(link) }))
+      .then(
+        () => {
+          setText("");
+          setPage("");
+          setLink("");
+          setIsSaving(false);
+        },
+        (failure: unknown) => {
+          setError(failure instanceof Error ? failure : new Error("We could not save this note."));
+          setIsSaving(false);
+        },
+      );
   }
 
   return (
@@ -65,14 +70,16 @@ export function NoteForm({ targets, onSave }: NoteFormProps) {
         }}
       />
       <TextField label="Page" value={page} onChange={(event) => setPage(event.target.value)} />
-      <SelectField label="Link to" value={link} onChange={(event) => setLink(event.target.value)}>
-        <option value="">Nothing</option>
-        {targets.map((target) => (
-          <option key={target.id} value={target.id}>
-            {target.label}
-          </option>
-        ))}
-      </SelectField>
+      {targets.length > 0 && (
+        <SelectField label="Link to" value={link} onChange={(event) => setLink(event.target.value)}>
+          <option value="">Nothing</option>
+          {targets.map((target) => (
+            <option key={target.id} value={target.id}>
+              {target.label}
+            </option>
+          ))}
+        </SelectField>
+      )}
       {isMissing && <Warning>Write the note first.</Warning>}
       {error && <ErrorPanel error={error} />}
       <Button type="submit" variant="primary" disabled={isSaving}>

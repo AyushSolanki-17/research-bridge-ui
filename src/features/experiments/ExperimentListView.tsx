@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ButtonLink } from "@/components/actions/Button";
+import { Button, ButtonLink } from "@/components/actions/Button";
 import { FilterMenu } from "@/components/actions/FilterMenu";
 import { DataTable } from "@/components/data/DataTable";
 import { EmptyState } from "@/components/feedback/EmptyState";
@@ -29,13 +29,14 @@ export type ExperimentRow = {
 type ExperimentListProps = {
   data: Loaded<ExperimentRow[]>;
   planHref: string;
+  onPlan?: () => void;
   proposalsHref?: string;
   crumbs?: Crumb[];
 };
 
 /** Every experiment of a project. Failed ones stay, and look like the others. */
 export function ExperimentListView(props: ExperimentListProps) {
-  const { data, planHref, proposalsHref, crumbs = [] } = props;
+  const { data, planHref, onPlan, proposalsHref, crumbs = [] } = props;
   return (
     <>
       <PageHeader
@@ -44,10 +45,17 @@ export function ExperimentListView(props: ExperimentListProps) {
         actions={
           <>
             {proposalsHref && <ButtonLink href={proposalsHref}>See proposals</ButtonLink>}
-            <ButtonLink variant="primary" href={planHref}>
-              <Icon name="plus" />
-              Plan an experiment
-            </ButtonLink>
+            {onPlan ? (
+              <Button variant="primary" onClick={onPlan}>
+                <Icon name="plus" />
+                Plan an experiment
+              </Button>
+            ) : (
+              <ButtonLink variant="primary" href={planHref}>
+                <Icon name="plus" />
+                Plan an experiment
+              </ButtonLink>
+            )}
           </>
         }
       />

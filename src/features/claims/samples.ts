@@ -113,7 +113,7 @@ const HISTORY = [
 
 export const SAMPLE_CLAIM: ClaimPage = {
   claim: { ...CHANGED_CLAIM, used_in: USED_IN, history: HISTORY },
-  projectHref: "/projects/ldm",
+  projectId: "ldm",
   chain: [
     { kind: "question", record: { title: "Windowed attention above 16k", href: "#q" } },
     { kind: "decision", record: { title: "Use the LongForm dataset", href: "#d" } },

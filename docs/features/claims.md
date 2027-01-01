@@ -1,24 +1,27 @@
 # Claims and their proof
 
-A person sees which claims are safe to send and which are not.
+A person traces a claim back to its question and forward to its section, and sees server-computed flags.
 
-**Not connected yet.** The screens take their data as props and can be seen only on their preview pages while developing.
+Connected to the server.
 
-| Screen | Preview |
+| Screen | Address |
 |---|---|
-| [`ClaimListView`](../../src/features/claims/ClaimListView.tsx): every claim, its proof and flags | `/preview/claims/list` |
-| [`ClaimView`](../../src/features/claims/ClaimView.tsx): one claim with its chain, proof and uses | `/preview/claims/claim` |
+| [`ClaimsPage`](../../src/features/claims/ClaimsPage.tsx): every claim with its server flags | `/projects/[projectId]/claims` |
+| [`ClaimDetailPage`](../../src/features/claims/ClaimDetailPage.tsx): one claim, its proofs and trace chain | `/projects/[projectId]/claims/[claimId]` |
+
+## How it works
+
+Pages load claims through [`data/queries.ts`](../../src/features/claims/data/queries.ts) and [`data/api.ts`](../../src/features/claims/data/api.ts), checked by [`data/claim.ts`](../../src/features/claims/data/claim.ts). Trace chains come from `useTrace` and are converted with [`traceStepsToChain`](../../src/components/records/traceToChain.ts). Trace items with `extended: true` are rendered beside direct items with a link icon and "(from the extended chain)".
+
+A claim opened under another project's address says that it is not in this project. A proof from a paper needs a page number.
 
 ## Rules and limits
 
-- The server sets the flags. Each has one sentence with the next step, in [`claims.ts`](../../src/features/claims/claims.ts).
-- When a result changed, the old and new value stand side by side until the person chooses "Check again". The claim's words never change by themselves.
-- Proof for and against is shown apart, as counts and never as one score.
-
-## Fields that the server must add
-
-The screens expect these, and the server does not send them yet. A single claim also has `used_in` (`kind`, `id`, `title`, `detail`, `state`) and `history` (`id`, `at`, `text`, `detail`).
+- Flags always come from the server; the browser never recomputes them.
+- Values behind a claim use the shared `DataTable` component.
 
 ## Checks
 
-`src/features/claims/claims.test.tsx`. By hand: `make try`, then open both previews at 1280px and 400px, in light and dark.
+`src/features/claims/claims.test.tsx` and `src/features/claims/claimsPages.test.tsx`.
+
+The claims list filters by paper. Marking a proof as speaking against a claim is not offered: the server cannot yet change a proof's meaning.

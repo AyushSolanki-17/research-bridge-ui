@@ -32,10 +32,10 @@ export type QuestionPage = {
   evidence: Evidence[];
   allEvidenceHref?: string;
   claims: Stated[] | Linked[];
-  ideas: Stated[];
+  ideas: Stated[] | Linked[];
   papers: PaperSummary;
-  experiments: Stated[];
-  tickets: Stated[];
+  experiments: (Stated | Linked)[];
+  tickets: (Stated | Linked)[];
   decisions: Decision[];
   /** A line about what is linked to a record, by its ID. */
   notes: Record<string, string>;
@@ -53,6 +53,9 @@ type QuestionViewProps = QuestionActions & {
   data: Loaded<QuestionPage>;
   paths: Paths;
   crumbs?: Crumb[];
+  startAnswering?: boolean;
+  /** What the answer form starts with behind it. */
+  startBehind?: string[];
 };
 
 /** One research question: what is expected, what is known, and what works on it. */
@@ -66,10 +69,23 @@ export function QuestionView({ data, ...rest }: QuestionViewProps) {
 
 type Open = "edit" | "answer" | "add" | Hypothesis;
 
-type ReadyProps = QuestionActions & { page: QuestionPage; paths: Paths; crumbs?: Crumb[] };
+type ReadyProps = QuestionActions & {
+  page: QuestionPage;
+  paths: Paths;
+  crumbs?: Crumb[];
+  startAnswering?: boolean;
+  startBehind?: string[];
+};
 
-function ReadyQuestion({ page, paths, crumbs = [], ...actions }: ReadyProps) {
-  const [open, setOpen] = useState<Open>();
+function ReadyQuestion({
+  page,
+  paths,
+  crumbs = [],
+  startAnswering = false,
+  startBehind = [],
+  ...actions
+}: ReadyProps) {
+  const [open, setOpen] = useState<Open | undefined>(startAnswering ? "answer" : undefined);
   const { question } = page;
   return (
     <>
@@ -127,7 +143,13 @@ function ReadyQuestion({ page, paths, crumbs = [], ...actions }: ReadyProps) {
         </Section>
       </Split>
       {open && (
-        <QuestionDialog open={open} page={page} onClose={() => setOpen(undefined)} {...actions} />
+        <QuestionDialog
+          open={open}
+          page={page}
+          startBehind={startBehind}
+          onClose={() => setOpen(undefined)}
+          {...actions}
+        />
       )}
     </>
   );
@@ -137,9 +159,14 @@ function behindChoices({ evidence, experiments }: QuestionPage) {
   return [...evidence.map((item) => ({ id: item.id, title: item.quote })), ...experiments];
 }
 
-type DialogProps = QuestionActions & { open: Open; page: QuestionPage; onClose: () => void };
+type DialogProps = QuestionActions & {
+  open: Open;
+  page: QuestionPage;
+  startBehind: string[];
+  onClose: () => void;
+};
 
-function QuestionDialog({ open, page, onClose, ...actions }: DialogProps) {
+function QuestionDialog({ open, page, startBehind, onClose, ...actions }: DialogProps) {
   if (open === "edit") {
     return (
       <Dialog title="Edit the question" onClose={onClose}>
@@ -150,7 +177,12 @@ function QuestionDialog({ open, page, onClose, ...actions }: DialogProps) {
   if (open === "answer") {
     return (
       <Dialog title="Write an answer" onClose={onClose}>
-        <AnswerForm choices={behindChoices(page)} onSave={actions.onAnswer} onDone={onClose} />
+        <AnswerForm
+          choices={behindChoices(page)}
+          start={startBehind}
+          onSave={actions.onAnswer}
+          onDone={onClose}
+        />
       </Dialog>
     );
   }

@@ -32,6 +32,8 @@ export type PaperPage = {
   notes: NoteRow[];
   questions: { id: string; text: string; href: string }[];
   tickets: { id: string; key: string; href: string }[];
+  /** When false, hides the "Link to" selector on the note form because the server does not store note links. */
+  canLinkNotes?: boolean;
 };
 
 export type PaperActions = {
@@ -81,7 +83,10 @@ function ReadyPaper({ page, crumbs = [], onAddNote, onLinkQuestion, onRemove }: 
           <>
             <div ref={form}>
               <Section title="New note">
-                <NoteForm targets={targetsOf(page)} onSave={onAddNote} />
+                <NoteForm
+                  targets={page.canLinkNotes === false ? [] : targetsOf(page)}
+                  onSave={onAddNote}
+                />
               </Section>
             </div>
             <PaperSides
@@ -170,14 +175,20 @@ function RemoveDialog({ page, onRemove, onClose }: RemoveProps) {
   const [error, setError] = useState<Error>();
   const count = page.notes.length;
 
-  async function remove() {
+  function remove() {
     setError(undefined);
-    try {
-      await onRemove();
-      onClose();
-    } catch (failure) {
-      setError(failure instanceof Error ? failure : new Error("We could not remove this paper."));
-    }
+    Promise.resolve()
+      .then(() => onRemove())
+      .then(
+        () => {
+          onClose();
+        },
+        (failure: unknown) => {
+          setError(
+            failure instanceof Error ? failure : new Error("We could not remove this paper."),
+          );
+        },
+      );
   }
 
   return (

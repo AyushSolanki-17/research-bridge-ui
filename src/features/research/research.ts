@@ -2,6 +2,7 @@
 
 import type { Source } from "@/components/records/SourceChip";
 import type { STATE_LOOKS } from "@/components/records/states";
+import { recordAddress } from "@/core/recordAddress";
 
 export type QuestionState = keyof typeof STATE_LOOKS.question;
 export type HypothesisState = keyof typeof STATE_LOOKS.hypothesis;
@@ -73,10 +74,9 @@ export type Paths = {
 };
 
 export function pathsOf(projectId: string): Paths {
-  const base = `/projects/${projectId}`;
   return {
-    question: (id) => `${base}/questions/${id}`,
-    decision: (id) => `${base}/decisions/${id}`,
+    question: (id) => recordAddress(projectId, "question", id),
+    decision: (id) => recordAddress(projectId, "decision", id),
   };
 }
 

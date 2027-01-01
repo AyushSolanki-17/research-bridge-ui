@@ -25,6 +25,23 @@ export function ArchiveSection({ settings, onArchive, onUnarchive }: ArchiveSect
   );
 }
 
+type RestoreSectionProps = {
+  onRestore: () => void;
+};
+
+export function RestoreSection({ onRestore }: RestoreSectionProps) {
+  return (
+    <Section title="Restore">
+      <p>This project is marked deleted. You can restore it within 30 days.</p>
+      <div>
+        <Button variant="primary" onClick={onRestore}>
+          Restore project
+        </Button>
+      </div>
+    </Section>
+  );
+}
+
 type DeleteSectionProps = {
   settings: ProjectSettings;
   onDelete: (shortName: string) => void;

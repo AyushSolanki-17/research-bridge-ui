@@ -21,17 +21,25 @@ export function SectionForm({ section, authors, questions, onSave, onDone }: Sec
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<Error>();
 
-  async function save(event: FormEvent) {
+  function save(event: FormEvent) {
     event.preventDefault();
     setIsSaving(true);
     setError(undefined);
-    try {
-      await onSave({ writer_id: writer || null, due: due || null, question_id: question || null });
-      onDone();
-    } catch (failure) {
-      setError(failure instanceof Error ? failure : new Error("We could not save this section."));
-      setIsSaving(false);
-    }
+    Promise.resolve()
+      .then(() =>
+        onSave({ writer_id: writer || null, due: due || null, question_id: question || null }),
+      )
+      .then(
+        () => {
+          onDone();
+        },
+        (failure: unknown) => {
+          setError(
+            failure instanceof Error ? failure : new Error("We could not save this section."),
+          );
+          setIsSaving(false);
+        },
+      );
   }
 
   return (

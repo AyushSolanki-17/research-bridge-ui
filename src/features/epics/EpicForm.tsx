@@ -39,18 +39,22 @@ export function EpicForm({ questions, decisions, onSave, onDone }: EpicFormProps
     setIsMissing(false);
   };
 
-  async function save(event: FormEvent) {
+  function save(event: FormEvent) {
     event.preventDefault();
     if (!epic.title.trim()) return setIsMissing(true);
     setIsSaving(true);
     setError(undefined);
-    try {
-      await onSave({ ...epic, title: epic.title.trim() });
-      onDone();
-    } catch (failure) {
-      setError(failure instanceof Error ? failure : new Error("We could not save this epic."));
-      setIsSaving(false);
-    }
+    Promise.resolve()
+      .then(() => onSave({ ...epic, title: epic.title.trim() }))
+      .then(
+        () => {
+          onDone();
+        },
+        (failure: unknown) => {
+          setError(failure instanceof Error ? failure : new Error("We could not save this epic."));
+          setIsSaving(false);
+        },
+      );
   }
 
   return (
@@ -69,30 +73,34 @@ export function EpicForm({ questions, decisions, onSave, onDone }: EpicFormProps
         value={epic.stop_when}
         onChange={set("stop_when")}
       />
-      <SelectField
-        label="Research question"
-        value={epic.question_id ?? ""}
-        onChange={(event) => setEpic({ ...epic, question_id: event.target.value || null })}
-      >
-        <option value="">No question</option>
-        {questions.map((item) => (
-          <option key={item.id} value={item.id}>
-            {item.title}
-          </option>
-        ))}
-      </SelectField>
-      <SelectField
-        label="Decision"
-        value={epic.decision_id ?? ""}
-        onChange={(event) => setEpic({ ...epic, decision_id: event.target.value || null })}
-      >
-        <option value="">No decision</option>
-        {decisions.map((item) => (
-          <option key={item.id} value={item.id}>
-            {item.title}
-          </option>
-        ))}
-      </SelectField>
+      {questions.length > 0 && (
+        <SelectField
+          label="Research question"
+          value={epic.question_id ?? ""}
+          onChange={(event) => setEpic({ ...epic, question_id: event.target.value || null })}
+        >
+          <option value="">No question</option>
+          {questions.map((item) => (
+            <option key={item.id} value={item.id}>
+              {item.title}
+            </option>
+          ))}
+        </SelectField>
+      )}
+      {decisions.length > 0 && (
+        <SelectField
+          label="Decision"
+          value={epic.decision_id ?? ""}
+          onChange={(event) => setEpic({ ...epic, decision_id: event.target.value || null })}
+        >
+          <option value="">No decision</option>
+          {decisions.map((item) => (
+            <option key={item.id} value={item.id}>
+              {item.title}
+            </option>
+          ))}
+        </SelectField>
+      )}
       {isMissing && <Warning>Give the epic a name first.</Warning>}
       {error && <ErrorPanel error={error} />}
       <Button type="submit" variant="primary" disabled={isSaving}>

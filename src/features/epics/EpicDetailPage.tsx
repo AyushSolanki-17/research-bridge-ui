@@ -27,6 +27,18 @@ function ticketStateOf(state: string): TicketState {
   return VALID_TICKET_STATES.has(state) ? (state as TicketState) : "todo";
 }
 
+/** The address of each outcome that has a screen, by its ID. */
+function outcomeAddresses(projectId: string, { outcomes }: EpicRecord): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(outcomes).flatMap(([kind, items]) =>
+      items.flatMap(({ id }) => {
+        const href = recordAddress(projectId, kind, id);
+        return href ? [[id, href]] : [];
+      }),
+    ),
+  );
+}
+
 function buildEpicPage(projectId: string, item: EpicRecord): EpicPageData {
   const base = `/projects/${projectId}`;
   return {
@@ -49,15 +61,10 @@ function buildEpicPage(projectId: string, item: EpicRecord): EpicPageData {
     decisions: [],
     boardHref: `${base}/board`,
     addTicketHref: `${base}/tickets`,
-    ticketHrefs: recordAddress(projectId, "ticket", ""),
+    // The view adds the ID after a slash.
+    ticketHrefs: recordAddress(projectId, "ticket", "").slice(0, -1),
     sprintHrefs: `${base}/sprints`,
-    outcomeHrefs: {
-      question: recordAddress(projectId, "question", ""),
-      decision: recordAddress(projectId, "decision", ""),
-      paper: recordAddress(projectId, "paper", ""),
-      experiment: recordAddress(projectId, "experiment", ""),
-      claim: recordAddress(projectId, "claim", ""),
-    },
+    outcomeHrefs: outcomeAddresses(projectId, item),
   };
 }
 

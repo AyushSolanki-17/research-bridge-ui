@@ -17,6 +17,8 @@ An epic opened under another project's address says that it is not in this proje
 
 A stopped epic can be resumed.
 
+When epics are on, the ticket page puts a ticket into an epic and links to it.
+
 ## Checks
 
 `src/features/epics/epics.test.tsx` and `src/features/epics/epicsPages.test.tsx`.

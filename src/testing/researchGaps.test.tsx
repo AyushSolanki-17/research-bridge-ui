@@ -174,3 +174,91 @@ test("offers no way to mark a proof while nothing can save it", async () => {
   expect(await screen.findByRole("button", { name: "Reword the claim" })).toBeDefined();
   expect(screen.queryByRole("button", { name: /Speaks against/ })).toBeNull();
 });
+
+test("puts a ticket into an epic and links to it", async () => {
+  const ticket = {
+    id: "t1",
+    project_id: "p1",
+    key: "RB-1",
+    title: "Build cache",
+    description: "",
+    side: "engineering",
+    checks: [],
+    state: "todo",
+    state_since: "2027-01-01T00:00:00+00:00",
+    priority: "normal",
+    reason: "",
+    needs: [],
+    parent: null,
+    subtasks: [],
+    sprint: null,
+    epic_id: null,
+    block: null,
+    can_start: true,
+    version: 2,
+    history: [],
+  };
+  let saved = ticket as Omit<typeof ticket, "epic_id"> & { epic_id: string | null };
+  const changes = fakeServer({
+    "GET /api/projects/p1": { ...PROJECT, uses_epics: true },
+    "GET /api/projects/p1/sprints": [],
+    "GET /api/projects/p1/epics": [
+      {
+        id: "ep1",
+        number: "RB-E1",
+        title: "Cache epic",
+        goal: "",
+        done_when: "",
+        stop_when: "",
+        state: "not_started",
+        stopped_reason: null,
+        tickets_by_sprint: [],
+        outcomes: {},
+        version: 1,
+      },
+    ],
+    "GET /api/tickets/t1": () => saved,
+    "GET /api/ticket/t1/links": { groups: [] },
+    "PATCH /api/tickets/t1": () => {
+      saved = { ...saved, epic_id: "ep1", version: 3 };
+      return saved;
+    },
+  });
+  const person = renderApp("/projects/p1/tickets/t1");
+  await person.selectOptions(await screen.findByRole("combobox", { name: "Epic" }), "ep1");
+  expect(await screen.findByRole("link", { name: "Open the epic" })).toBeDefined();
+  expect(changes[0]?.body).toEqual({ epic_id: "ep1", version: 2 });
+});
+
+test("links an epic's tickets and outcomes to their own pages", async () => {
+  const epic = {
+    id: "ep1",
+    number: "RB-E1",
+    title: "Cache epic",
+    goal: "",
+    done_when: "",
+    stop_when: "",
+    state: "not_started",
+    stopped_reason: null,
+    tickets_by_sprint: [
+      {
+        sprint_id: null,
+        sprint_title: "In no sprint",
+        tickets: [{ id: "t1", key: "RB-1", title: "Build cache", state: "todo" }],
+      },
+    ],
+    outcomes: { claim: [{ id: "c1", title: "Caching halves latency", state: "draft" }] },
+    version: 1,
+  };
+  fakeServer({
+    "GET /api/projects/p1": PROJECT,
+    "GET /api/projects/p1/epics": [epic],
+    "GET /api/epics/ep1": epic,
+    "GET /api/epic/ep1/links": { groups: [] },
+  });
+  renderApp("/projects/p1/epics/ep1");
+  const outcome = await screen.findByRole("link", { name: "Caching halves latency" });
+  expect(outcome.getAttribute("href")).toBe("/projects/p1/claims/c1");
+  const ticket = screen.getByRole("link", { name: "RB-1 Build cache", hidden: true });
+  expect(ticket.getAttribute("href")).toBe("/projects/p1/tickets/t1");
+});

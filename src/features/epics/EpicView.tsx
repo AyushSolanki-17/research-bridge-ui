@@ -163,6 +163,11 @@ const KINDS: Record<string, string> = {
   artifact: "Artifact",
 };
 
+/** An outcome without a screen is text, not a link to nowhere. */
+function Outcome({ title, href }: { title: string; href: string | undefined }) {
+  return href ? <Link href={href}>{title}</Link> : title;
+}
+
 function Outcomes({ page }: { page: EpicPage }) {
   const items = Object.entries(page.epic.outcomes).flatMap(([kind, outcomes]) =>
     outcomes.map((outcome) => ({ ...outcome, kind })),
@@ -174,7 +179,7 @@ function Outcomes({ page }: { page: EpicPage }) {
         {items.map((item) => (
           <Row
             key={item.id}
-            title={<Link href={page.outcomeHrefs[item.id] ?? "#"}>{item.title}</Link>}
+            title={<Outcome title={item.title} href={page.outcomeHrefs[item.id]} />}
             detail={[KINDS[item.kind] ?? item.kind, item.state].filter(Boolean).join(", ")}
           />
         ))}

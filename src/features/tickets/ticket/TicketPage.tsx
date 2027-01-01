@@ -9,11 +9,14 @@ import { useProject } from "@/features/projects";
 import { useSprints } from "@/features/sprints";
 import {
   useBlockTicket,
+  useEpicChoices,
   useMoveTicket,
+  usePutTicketInEpic,
   useSaveTicket,
   useTicket,
   useUnblockTicket,
 } from "../data/queries";
+import { TicketEpic } from "./TicketEpic";
 import { TicketView } from "./TicketView";
 
 type TicketPageProps = { projectId: string; ticketId: string };
@@ -30,6 +33,9 @@ export function TicketPage({ projectId, ticketId }: TicketPageProps) {
   const move = useMoveTicket(projectId);
   const block = useBlockTicket(projectId);
   const unblock = useUnblockTicket(projectId);
+  const epics = useEpicChoices(projectId);
+  const putInEpic = usePutTicketInEpic(projectId);
+  const usesEpics = project.status === "ready" && Boolean(project.value.uses_epics);
   const linkGroups = links.status === "ready" ? toLinkGroups(projectId, links.value.groups) : [];
   return (
     <>
@@ -42,6 +48,15 @@ export function TicketPage({ projectId, ticketId }: TicketPageProps) {
         onBlock={(blocked, note) => block.mutateAsync({ ticket: blocked, note })}
         onUnblock={(blocked) => unblock.mutate(blocked)}
       />
+      {usesEpics && ticket.status === "ready" && epics.status === "ready" && (
+        <TicketEpic
+          ticket={ticket.value}
+          epics={epics.value}
+          isBusy={putInEpic.isPending}
+          error={putInEpic.error}
+          onChoose={(epicId) => putInEpic.mutate({ ticket: ticket.value, epicId })}
+        />
+      )}
       {ticket.status === "ready" && (
         <LinkedRecords
           groups={linkGroups}

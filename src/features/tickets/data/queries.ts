@@ -8,9 +8,11 @@ import {
   blockTicket,
   changeTicket,
   createTicket,
+  fetchEpicChoices,
   fetchTicket,
   fetchTickets,
   moveTicket,
+  putTicketInEpic,
   unblockTicket,
 } from "./api";
 import { placeTicket, type Ticket, type TicketFilter, type TicketMove } from "./ticket";
@@ -66,6 +68,21 @@ export function useSaveTicket(projectId: string) {
         ? changeTicket(ticket.id, ticket.version, details)
         : createTicket(projectId, details);
     },
+    onSettled: useReloadProject(projectId),
+  });
+}
+
+export function useEpicChoices(projectId: string) {
+  return useLoadedQuery({
+    queryKey: [...projectKey(projectId), "epic-choices"],
+    queryFn: ({ signal }) => fetchEpicChoices(projectId, signal),
+  });
+}
+
+export function usePutTicketInEpic(projectId: string) {
+  return useMutation({
+    mutationFn: ({ ticket, epicId }: { ticket: Ticket; epicId: string | null }) =>
+      putTicketInEpic(ticket, epicId),
     onSettled: useReloadProject(projectId),
   });
 }

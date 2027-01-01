@@ -18,6 +18,7 @@ Each page uses the hooks in [`queries.ts`](../../src/features/projects/data/quer
 - The server works out the next deadline and what is overdue.
 - The short name is sent in capitals and cannot be edited later.
 - There is no way to delete a project yet.
+- The pictures of the three kinds ([`KindArt`](../../src/features/projects/new/KindArt.tsx)) show only in [`NewProjectFormView`](../../src/features/projects/new/NewProjectFormView.tsx), which `/preview/projects/new` uses. `/projects/new` does not use it yet.
 
 ## Checks
 

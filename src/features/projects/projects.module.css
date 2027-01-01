@@ -52,9 +52,18 @@
 }
 
 .types {
+  align-self: stretch;
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
   gap: var(--space-4);
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block-end: var(--space-2);
 }
 
 .milestones {

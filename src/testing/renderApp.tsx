@@ -1,9 +1,15 @@
 import { render } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactNode } from "react";
+import { ClaimDetailPage } from "@/features/claims/ClaimDetailPage";
+import { ClaimsPage } from "@/features/claims/ClaimsPage";
+import { ConcludePage } from "@/features/experiments/ConcludePage";
+import { ExperimentDetailPage } from "@/features/experiments/ExperimentDetailPage";
+import { ExperimentsPage } from "@/features/experiments/ExperimentsPage";
 import { HomePage } from "@/features/home/home/HomePage";
 import { PaperDetailPage } from "@/features/library/PaperDetailPage";
 import { PapersPage } from "@/features/library/PapersPage";
+import { PaperPlanPage } from "@/features/manuscripts/PaperPlanPage";
 import { PaperPage } from "@/features/paper-search/paper/PaperPage";
 import { SearchPage } from "@/features/paper-search/search/SearchPage";
 import { ProjectsPage } from "@/features/projects/list/ProjectsPage";
@@ -78,6 +84,36 @@ const ROUTES: [RegExp, (params: Params) => ReactNode][] = [
     ({ projectId = "", paperId = "" }) => (
       <PaperDetailPage projectId={projectId} paperId={paperId} />
     ),
+  ],
+  [
+    /^\/projects\/(?<projectId>[^/]+)\/experiments$/,
+    ({ projectId = "" }) => <ExperimentsPage projectId={projectId} />,
+  ],
+  [
+    /^\/projects\/(?<projectId>[^/]+)\/experiments\/(?<experimentId>[^/]+)$/,
+    ({ projectId = "", experimentId = "" }) => (
+      <ExperimentDetailPage projectId={projectId} experimentId={experimentId} />
+    ),
+  ],
+  [
+    /^\/projects\/(?<projectId>[^/]+)\/experiments\/(?<experimentId>[^/]+)\/conclude$/,
+    ({ projectId = "", experimentId = "" }) => (
+      <ConcludePage projectId={projectId} experimentId={experimentId} />
+    ),
+  ],
+  [
+    /^\/projects\/(?<projectId>[^/]+)\/claims$/,
+    ({ projectId = "" }) => <ClaimsPage projectId={projectId} />,
+  ],
+  [
+    /^\/projects\/(?<projectId>[^/]+)\/claims\/(?<claimId>[^/]+)$/,
+    ({ projectId = "", claimId = "" }) => (
+      <ClaimDetailPage projectId={projectId} claimId={claimId} />
+    ),
+  ],
+  [
+    /^\/projects\/(?<projectId>[^/]+)\/paper-plan$/,
+    ({ projectId = "" }) => <PaperPlanPage projectId={projectId} />,
   ],
 ];
 

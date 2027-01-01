@@ -21,18 +21,22 @@ export function ClaimForm({ start, questions, onSave, onDone }: ClaimFormProps) 
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<Error>();
 
-  async function save(event: FormEvent) {
+  function save(event: FormEvent) {
     event.preventDefault();
     if (!text.trim()) return setIsMissing(true);
     setIsSaving(true);
     setError(undefined);
-    try {
-      await onSave({ text: text.trim(), question_id: question || null });
-      onDone();
-    } catch (failure) {
-      setError(failure instanceof Error ? failure : new Error("We could not save this."));
-      setIsSaving(false);
-    }
+    Promise.resolve()
+      .then(() => onSave({ text: text.trim(), question_id: question || null }))
+      .then(
+        () => {
+          onDone();
+        },
+        (failure: unknown) => {
+          setError(failure instanceof Error ? failure : new Error("We could not save this."));
+          setIsSaving(false);
+        },
+      );
   }
 
   return (

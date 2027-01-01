@@ -35,9 +35,9 @@ Start here to find how anything works.
 | [Keys for scripts](features/keys.md) | Screens only, not connected |
 | [Signing in and people](features/accounts.md) | Screens only, not connected |
 | [Questions, hypotheses and decisions](features/research.md) | Working |
-| [Experiments](features/experiments.md) | Screens only, not connected |
-| [Claims and their proof](features/claims.md) | Screens only, not connected |
-| [Paper plan](features/manuscripts.md) | Screens only, not connected |
+| [Experiments](features/experiments.md) | Working |
+| [Claims and their proof](features/claims.md) | Working |
+| [Paper plan](features/manuscripts.md) | Working |
 | [Papers and notes](features/library.md) | Working |
 | [Epics](features/epics.md) | Screens only, not connected |
 

@@ -1,26 +1,13 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import type { Step, StepKind } from "@/components/records/Chain";
+import { traceStepsToChain } from "@/components/records/traceToChain";
 import { useLinks, useTrace } from "@/components/records/useLinks";
 import { joinLoaded } from "@/core/api/loaded";
-import type { TraceStep } from "@/core/recordLinks";
 import { useProject } from "@/features/projects";
 import { type DecisionPage as DecisionPageData, DecisionView } from "./DecisionView";
 import { useDecision, useDecisions, useQuestions, useReplaceDecision } from "./data/queries";
 import { type Linked, pathsOf } from "./research";
-
-const VALID_STEPS: ReadonlySet<string> = new Set<StepKind>([
-  "question",
-  "decision",
-  "ticket",
-  "agent_work",
-  "experiment",
-  "run",
-  "result",
-  "claim",
-  "section",
-]);
 
 function stepHref(projectId: string, kind: string, id: string): string | undefined {
   const base = `/projects/${projectId}`;
@@ -32,17 +19,6 @@ function stepHref(projectId: string, kind: string, id: string): string | undefin
   if (kind === "claim") return `${base}/claims/${id}`;
   if (kind === "section") return `${base}/paper-plan`;
   return undefined;
-}
-
-function toChain(projectId: string, steps: TraceStep[]): Step[] {
-  return steps
-    .filter((step) => VALID_STEPS.has(step.step))
-    .map((step) => {
-      const kind = step.step as StepKind;
-      const first = step.items[0];
-      const href = first ? stepHref(projectId, first.kind, first.id) : undefined;
-      return first && href ? { kind, record: { title: first.title, href } } : { kind };
-    });
 }
 
 /** Page: one decision with its reason, refused options, history and trace. */
@@ -79,7 +55,9 @@ export function DecisionPage({ projectId, decisionId }: { projectId: string; dec
             status: "ready" as const,
             value: {
               decision: current,
-              chain: toChain(projectId, joined.value.trace.steps),
+              chain: traceStepsToChain(joined.value.trace.steps, (kind, id) =>
+                stepHref(projectId, kind, id),
+              ),
               behind: [],
               cameFrom,
               ...(replaces ? { replaces } : {}),

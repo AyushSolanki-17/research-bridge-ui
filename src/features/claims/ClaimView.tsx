@@ -65,13 +65,13 @@ function ReadyClaim({ page, crumbs = [], ...actions }: ReadyProps) {
   const { claim, targets } = page;
   const changed = changedProofs(claim);
 
-  async function run(save: () => Saved) {
+  function run(save: () => Saved) {
     setError(undefined);
-    try {
-      await save();
-    } catch (failure) {
-      setError(failure instanceof Error ? failure : new Error("We could not save this."));
-    }
+    Promise.resolve()
+      .then(() => save())
+      .then(undefined, (failure: unknown) => {
+        setError(failure instanceof Error ? failure : new Error("We could not save this."));
+      });
   }
 
   return (

@@ -76,25 +76,29 @@ function ReadyConclude({ page, crumbs = [], backHref, next, onSave }: ReadyProps
   const [error, setError] = useState<Error>();
   const [progress, setProgress] = useState<"writing" | "saving" | "saved">("writing");
 
-  async function save(event: FormEvent) {
+  function save(event: FormEvent) {
     event.preventDefault();
     if (!outcome) return setProblem("Choose an outcome first.");
     if (!words.trim()) return setProblem("Write the conclusion first.");
     setProblem("");
     setError(undefined);
     setProgress("saving");
-    try {
-      await onSave({
-        outcome,
-        conclusion: words.trim(),
-        based_on: basedOn,
-        ...(state && { hypothesis_state: state }),
-      });
-      setProgress("saved");
-    } catch (failure) {
-      setError(failure instanceof Error ? failure : new Error("We could not save this."));
-      setProgress("writing");
-    }
+    Promise.resolve()
+      .then(() =>
+        onSave({
+          outcome,
+          conclusion: words.trim(),
+          based_on: basedOn,
+          ...(state && { hypothesis_state: state }),
+        }),
+      )
+      .then(
+        () => setProgress("saved"),
+        (failure: unknown) => {
+          setError(failure instanceof Error ? failure : new Error("We could not save this."));
+          setProgress("writing");
+        },
+      );
   }
 
   const header = (

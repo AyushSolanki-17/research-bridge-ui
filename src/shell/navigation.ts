@@ -36,5 +36,8 @@ export function projectLinks(projectId: string): Links {
     sprints: `${base}/sprints`,
     questions: `${base}/questions`,
     papers: `${base}/papers`,
+    experiments: `${base}/experiments`,
+    claims: `${base}/claims`,
+    paperPlan: `${base}/paper-plan`,
   };
 }

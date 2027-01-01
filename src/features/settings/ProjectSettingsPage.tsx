@@ -6,6 +6,7 @@ import {
   useChangeProject,
   useDeleteProject,
   useProject,
+  useRestoreProject,
   useUnarchiveProject,
 } from "@/features/projects";
 import { ProjectSettingsView } from "./ProjectSettingsView";
@@ -18,6 +19,7 @@ export function ProjectSettingsPage({ projectId }: { projectId: string }) {
   const archive = useArchiveProject(projectId);
   const unarchive = useUnarchiveProject(projectId);
   const remove = useDeleteProject(projectId);
+  const restore = useRestoreProject(projectId);
 
   const data =
     project.status === "ready"
@@ -28,7 +30,7 @@ export function ProjectSettingsPage({ projectId }: { projectId: string }) {
             short_name: project.value.short_name,
             kind: project.value.kind,
             uses_epics: project.value.uses_epics ?? true,
-            state: project.value.state === "archived" ? ("archived" as const) : ("active" as const),
+            state: project.value.state ?? ("active" as const),
             repositories: [],
             keys: [],
             server_address: "",
@@ -56,6 +58,7 @@ export function ProjectSettingsPage({ projectId }: { projectId: string }) {
       onDelete={(shortName) => {
         remove.mutate(shortName, { onSuccess: () => router.push("/projects") });
       }}
+      onRestore={() => restore.mutate()}
     />
   );
 }

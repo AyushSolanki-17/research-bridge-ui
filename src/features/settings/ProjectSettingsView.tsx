@@ -6,7 +6,7 @@ import type { Loaded } from "@/core/api/loaded";
 import type { KeyRequest, NewKey } from "@/features/keys";
 import { KeySection } from "@/features/keys";
 import { Repositories } from "./Connections";
-import { ArchiveSection, DeleteSection } from "./DangerSections";
+import { ArchiveSection, DeleteSection, RestoreSection } from "./DangerSections";
 import { NameAndType } from "./NameAndType";
 import type { ProjectSettings, SettingsDetails } from "./settings";
 
@@ -19,6 +19,7 @@ export type ProjectSettingsActions = {
   onArchive: () => void;
   onUnarchive: () => void;
   onDelete: (shortName: string) => void;
+  onRestore?: () => void;
 };
 
 type ProjectSettingsViewProps = ProjectSettingsActions & {
@@ -36,10 +37,14 @@ export function ProjectSettingsView({ data, newKey, ...actions }: ProjectSetting
         {(settings) => (
           <Split
             aside={
-              <>
-                <ArchiveSection settings={settings} {...actions} />
-                <DeleteSection settings={settings} onDelete={actions.onDelete} />
-              </>
+              settings.state === "deleted" && actions.onRestore ? (
+                <RestoreSection onRestore={actions.onRestore} />
+              ) : (
+                <>
+                  <ArchiveSection settings={settings} {...actions} />
+                  <DeleteSection settings={settings} onDelete={actions.onDelete} />
+                </>
+              )
             }
           >
             <NameAndType settings={settings} onSave={actions.onSave} />

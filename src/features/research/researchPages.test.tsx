@@ -59,24 +59,13 @@ test("shows empty research state with no made-up sample data", async () => {
   expect(await screen.findByText("No research questions yet")).toBeDefined();
 });
 
-test("adds a question and shows linked records on the question page", async () => {
+test("adds a question from the research list", async () => {
   const changes = fakeServer({
     "GET /api/projects/p1": PROJECT,
     "GET /api/projects/p1/questions": [QUESTION],
     "GET /api/projects/p1/hypotheses": [HYPOTHESIS],
     "GET /api/projects/p1/decisions": [DECISION],
     "POST /api/projects/p1/questions": QUESTION,
-    "GET /api/questions/q1": QUESTION,
-    "GET /api/question/q1/links": {
-      groups: [
-        {
-          kind: "paper",
-          items: [
-            { link_id: "l1", id: "pp1", title: "Cache Paper", state: null, direction: "out" },
-          ],
-        },
-      ],
-    },
   });
   const person = renderApp("/projects/p1/questions");
   expect(await screen.findByRole("link", { name: "Does caching lower latency?" })).toBeDefined();
@@ -85,9 +74,37 @@ test("adds a question and shows linked records on the question page", async () =
   await person.click(screen.getByRole("button", { name: "Save question" }));
   await waitFor(() => expect(changes).toHaveLength(1));
   expect(changes[0]?.body).toMatchObject({ text: "Is warm-up needed?" });
+});
 
+test("shows linked records and Add a link on the question page", async () => {
+  fakeServer({
+    "GET /api/projects/p1": PROJECT,
+    "GET /api/questions/q1": QUESTION,
+    "GET /api/projects/p1/hypotheses": [HYPOTHESIS],
+    "GET /api/projects/p1/decisions": [DECISION],
+    "GET /api/question/q1/links": {
+      groups: [
+        {
+          kind: "paper",
+          items: [
+            { link_id: "l1", id: "pp1", title: "Cache Paper", state: null, direction: "out" },
+          ],
+        },
+        {
+          kind: "experiment",
+          items: [
+            { link_id: "l2", id: "e1", title: "Cache Bench", state: "running", direction: "out" },
+          ],
+        },
+      ],
+    },
+  });
   renderApp("/projects/p1/questions/q1");
-  expect(await screen.findByRole("link", { name: "Cache Paper" })).toBeDefined();
+  const paperLinks = await screen.findAllByRole("link", { name: "Cache Paper" });
+  expect(paperLinks.length).toBeGreaterThanOrEqual(1);
+  const expLinks = screen.getAllByRole("link", { name: "Cache Bench" });
+  expect(expLinks.length).toBeGreaterThanOrEqual(1);
+  expect(screen.getByRole("button", { name: "Add a link" })).toBeDefined();
 });
 
 test("shows a decision with its chain from trace", async () => {

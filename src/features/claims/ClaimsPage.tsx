@@ -1,6 +1,8 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { PartOff } from "@/components/layout/PartOff";
+import { useCreateLink } from "@/components/records/useLinks";
 import { joinLoaded } from "@/core/api/loaded";
 import { useProject } from "@/features/projects";
 import { useQuestions } from "@/features/research";
@@ -13,6 +15,8 @@ export function ClaimsPage({ projectId }: { projectId: string }) {
   const claims = useClaims(projectId);
   const questions = useQuestions(projectId);
   const create = useCreateClaim(projectId);
+  const link = useCreateLink(projectId);
+  const experimentId = useSearchParams().get("experiment");
   const joined = joinLoaded({ project, claims, questions });
   const base = `/projects/${projectId}`;
 
@@ -61,8 +65,17 @@ export function ClaimsPage({ projectId }: { projectId: string }) {
     <ClaimListView
       data={data}
       crumbs={crumbs}
+      startWriting={Boolean(experimentId)}
       onAdd={async (claim) => {
-        await create.mutateAsync(claim);
+        const created = await create.mutateAsync(claim);
+        if (experimentId) {
+          await link.mutateAsync({
+            from_kind: "experiment",
+            from_id: experimentId,
+            to_kind: "claim",
+            to_id: created.id,
+          });
+        }
       }}
     />
   );

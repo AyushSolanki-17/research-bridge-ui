@@ -1,8 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { PartOff } from "@/components/layout/PartOff";
+import { AddLinkDialog } from "@/components/records/AddLinkDialog";
+import { LinkedRecords } from "@/components/records/LinkedRecords";
 import { traceStepsToChain } from "@/components/records/traceToChain";
-import { useLinks, useTrace } from "@/components/records/useLinks";
+import { toLinkGroups, useLinks, useTrace } from "@/components/records/useLinks";
 import { joinLoaded } from "@/core/api/loaded";
 import { recordAddress } from "@/core/recordAddress";
 import { useProject } from "@/features/projects";
@@ -20,9 +24,19 @@ export function DecisionPage({ projectId, decisionId }: { projectId: string; dec
   const links = useLinks("decision", decisionId);
   const trace = useTrace("decision", decisionId);
   const replace = useReplaceDecision(projectId, decisionId);
+  const [isLinking, setIsLinking] = useState(false);
   const joined = joinLoaded({ project, decision, decisions, questions, links, trace });
 
   const base = `/projects/${projectId}`;
+  if (project.status === "ready" && !project.value.parts.includes("research")) {
+    return (
+      <PartOff
+        title="Decision"
+        description="Track research questions, hypotheses and decisions for this project."
+        settingsHref={`${base}/settings`}
+      />
+    );
+  }
   const data =
     joined.status === "ready"
       ? (() => {
@@ -65,15 +79,30 @@ export function DecisionPage({ projectId, decisionId }: { projectId: string; dec
         ]
       : [{ label: "Questions and decisions", href: `${base}/questions` }];
 
+  const linkGroups = links.status === "ready" ? toLinkGroups(projectId, links.value.groups) : [];
+
   return (
-    <DecisionView
-      data={data}
-      paths={pathsOf(projectId)}
-      crumbs={crumbs}
-      onReplace={async (next) => {
-        const created = await replace.mutateAsync(next);
-        router.push(`${base}/decisions/${created.id}`);
-      }}
-    />
+    <>
+      <DecisionView
+        data={data}
+        paths={pathsOf(projectId)}
+        crumbs={crumbs}
+        onReplace={async (next) => {
+          const created = await replace.mutateAsync(next);
+          router.push(`${base}/decisions/${created.id}`);
+        }}
+      />
+      {joined.status === "ready" && (
+        <LinkedRecords groups={linkGroups} onAdd={() => setIsLinking(true)} />
+      )}
+      {isLinking && (
+        <AddLinkDialog
+          projectId={projectId}
+          fromKind="decision"
+          fromId={decisionId}
+          onClose={() => setIsLinking(false)}
+        />
+      )}
+    </>
   );
 }

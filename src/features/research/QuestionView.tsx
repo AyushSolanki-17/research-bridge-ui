@@ -53,6 +53,7 @@ type QuestionViewProps = QuestionActions & {
   data: Loaded<QuestionPage>;
   paths: Paths;
   crumbs?: Crumb[];
+  startAnswering?: boolean;
 };
 
 /** One research question: what is expected, what is known, and what works on it. */
@@ -66,10 +67,21 @@ export function QuestionView({ data, ...rest }: QuestionViewProps) {
 
 type Open = "edit" | "answer" | "add" | Hypothesis;
 
-type ReadyProps = QuestionActions & { page: QuestionPage; paths: Paths; crumbs?: Crumb[] };
+type ReadyProps = QuestionActions & {
+  page: QuestionPage;
+  paths: Paths;
+  crumbs?: Crumb[];
+  startAnswering?: boolean;
+};
 
-function ReadyQuestion({ page, paths, crumbs = [], ...actions }: ReadyProps) {
-  const [open, setOpen] = useState<Open>();
+function ReadyQuestion({
+  page,
+  paths,
+  crumbs = [],
+  startAnswering = false,
+  ...actions
+}: ReadyProps) {
+  const [open, setOpen] = useState<Open | undefined>(startAnswering ? "answer" : undefined);
   const { question } = page;
   return (
     <>

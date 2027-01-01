@@ -84,7 +84,11 @@ function ProjectShell({ projectId, path, crumbs, children }: ShellProps & { proj
     title,
     eyebrow: project && `${project.short_name} · ${KIND_NAMES[project.kind]}`,
     // Until the project is known, both halves may be there.
-    groups: projectGroups(projectLinks(projectId), project?.parts ?? ["research", "engineering"]),
+    groups: projectGroups(
+      projectLinks(projectId),
+      project?.parts ?? ["research", "engineering"],
+      project?.uses_epics ?? true,
+    ),
   };
   return <AppFrame data={appData(path, crumbs, panel)}>{children}</AppFrame>;
 }

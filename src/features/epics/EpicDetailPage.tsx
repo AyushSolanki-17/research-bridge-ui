@@ -1,5 +1,6 @@
 "use client";
 
+import { PartOff } from "@/components/layout/PartOff";
 import { joinLoaded } from "@/core/api/loaded";
 import { useProject } from "@/features/projects";
 import { useEpic } from "./data/queries";
@@ -11,6 +12,16 @@ export function EpicDetailPage({ projectId, epicId }: { projectId: string; epicI
   const epic = useEpic(epicId);
   const joined = joinLoaded({ project, epic });
   const base = `/projects/${projectId}`;
+
+  if (project.status === "ready" && project.value.uses_epics === false) {
+    return (
+      <PartOff
+        title="Epics"
+        description="Epics group tickets across several sprints."
+        settingsHref={`${base}/settings`}
+      />
+    );
+  }
 
   const data =
     joined.status === "ready"

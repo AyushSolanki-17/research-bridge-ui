@@ -2,14 +2,29 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useLoadedQuery } from "@/core/api/loaded";
+import { recordAddress } from "@/core/recordAddress";
 import {
   createLink,
   deleteLink,
   fetchLinks,
   fetchTrace,
+  type LinkGroup,
   type NewLink,
   type RecordKind,
 } from "@/core/recordLinks";
+import type { RecordGroup } from "./LinkedRecords";
+
+export function toLinkGroups(projectId: string, groups: LinkGroup[]): RecordGroup[] {
+  return groups.map((group) => ({
+    kind: group.kind,
+    records: group.items.map((item) => ({
+      id: item.id,
+      title: item.title,
+      href: recordAddress(projectId, group.kind, item.id),
+      ...(item.state ? { detail: item.state } : {}),
+    })),
+  }));
+}
 
 export function linksKey(kind: RecordKind, id: string) {
   return ["links", kind, id] as const;

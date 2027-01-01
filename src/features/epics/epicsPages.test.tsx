@@ -49,3 +49,37 @@ test("shows what will be hidden when changing project type in settings", async (
   await waitFor(() => expect(changes).toHaveLength(1));
   expect(changes[0]?.request).toBe("POST /api/projects/p1/archive");
 });
+
+test("shows Restore project when a project is deleted", async () => {
+  const changes = fakeServer({
+    "GET /api/projects/p1": { ...ENG_PROJECT, state: "deleted" },
+    "POST /api/projects/p1/restore": { ...ENG_PROJECT, state: "active" },
+  });
+  const person = renderApp("/projects/p1/settings");
+  await person.click(await screen.findByRole("button", { name: "Restore project" }));
+  await waitFor(() => expect(changes).toHaveLength(1));
+  expect(changes[0]?.request).toBe("POST /api/projects/p1/restore");
+});
+
+test("shows PartOff on a research detail route of an engineering project", async () => {
+  fakeServer({
+    "GET /api/projects/p1": ENG_PROJECT,
+    "GET /api/questions/q1": {
+      id: "q1",
+      text: "Hidden question",
+      state: "open",
+      scope: "",
+      field: "",
+      expected_output: "",
+      assumptions: "",
+      answer: null,
+      dropped_because: null,
+      version: 1,
+    },
+    "GET /api/projects/p1/hypotheses": [],
+    "GET /api/projects/p1/decisions": [],
+    "GET /api/question/q1/links": { groups: [] },
+  });
+  renderApp("/projects/p1/questions/q1");
+  expect(await screen.findByText("Research question is turned off for this project")).toBeDefined();
+});

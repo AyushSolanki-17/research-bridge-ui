@@ -1,5 +1,8 @@
 "use client";
 
+import { useState } from "react";
+import { PartOff } from "@/components/layout/PartOff";
+import { AddLinkDialog } from "@/components/records/AddLinkDialog";
 import type { RecordGroup } from "@/components/records/LinkedRecords";
 import { useLinks } from "@/components/records/useLinks";
 import { joinLoaded } from "@/core/api/loaded";
@@ -21,8 +24,19 @@ export function ExperimentDetailPage({
   const experiment = useExperiment(experimentId);
   const hypotheses = useHypotheses(projectId);
   const links = useLinks("experiment", experimentId);
+  const [isLinking, setIsLinking] = useState(false);
   const joined = joinLoaded({ project, experiment, hypotheses, links });
   const base = `/projects/${projectId}`;
+
+  if (project.status === "ready" && !project.value.parts.includes("research")) {
+    return (
+      <PartOff
+        title="Experiments"
+        description="Plan experiments, track runs and record conclusions."
+        settingsHref={`${base}/settings`}
+      />
+    );
+  }
 
   const data =
     joined.status === "ready"
@@ -75,12 +89,23 @@ export function ExperimentDetailPage({
       : [{ label: "Experiments", href: `${base}/experiments` }];
 
   return (
-    <ExperimentView
-      data={data}
-      crumbs={crumbs}
-      runHref={() => `${base}/experiments/${experimentId}`}
-      concludeHref={`${base}/experiments/${experimentId}/conclude`}
-      recordRunHref={`${base}/experiments/${experimentId}`}
-    />
+    <>
+      <ExperimentView
+        data={data}
+        crumbs={crumbs}
+        runHref={() => `${base}/experiments/${experimentId}`}
+        concludeHref={`${base}/experiments/${experimentId}/conclude`}
+        recordRunHref={`${base}/experiments/${experimentId}`}
+        onAddLink={() => setIsLinking(true)}
+      />
+      {isLinking && (
+        <AddLinkDialog
+          projectId={projectId}
+          fromKind="experiment"
+          fromId={experimentId}
+          onClose={() => setIsLinking(false)}
+        />
+      )}
+    </>
   );
 }

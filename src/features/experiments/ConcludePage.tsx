@@ -1,5 +1,6 @@
 "use client";
 
+import { PartOff } from "@/components/layout/PartOff";
 import { joinLoaded } from "@/core/api/loaded";
 import { useProject } from "@/features/projects";
 import { useHypotheses } from "@/features/research";
@@ -20,6 +21,16 @@ export function ConcludePage({
   const conclude = useConcludeExperiment(projectId, experimentId);
   const joined = joinLoaded({ project, experiment, hypotheses });
   const base = `/projects/${projectId}`;
+
+  if (project.status === "ready" && !project.value.parts.includes("research")) {
+    return (
+      <PartOff
+        title="Experiments"
+        description="Plan experiments, track runs and record conclusions."
+        settingsHref={`${base}/settings`}
+      />
+    );
+  }
 
   const hypothesis =
     joined.status === "ready" && joined.value.experiment.hypothesis_id

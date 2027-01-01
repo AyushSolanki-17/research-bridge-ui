@@ -147,6 +147,93 @@ function baseServer() {
 }
 
 describe("walking links across every record kind", () => {
+  test("walks by clicking links from ticket to question to decision to paper to experiment to claim and back", async () => {
+    fakeServer({
+      ...baseServer(),
+      "GET /api/ticket/t1/links": {
+        groups: [
+          {
+            kind: "question",
+            items: [
+              { link_id: "l1", id: "q1", title: QUESTION.text, state: "open", direction: "in" },
+            ],
+          },
+        ],
+      },
+      "GET /api/question/q1/links": {
+        groups: [
+          {
+            kind: "decision",
+            items: [
+              { link_id: "l2", id: "d1", title: DECISION.text, state: null, direction: "out" },
+            ],
+          },
+        ],
+      },
+      "GET /api/decision/d1/links": {
+        groups: [
+          {
+            kind: "paper",
+            items: [{ link_id: "l3", id: "pp1", title: PAPER.title, state: null, direction: "in" }],
+          },
+        ],
+      },
+      "GET /api/paper/pp1/links": {
+        groups: [
+          {
+            kind: "experiment",
+            items: [
+              {
+                link_id: "l4",
+                id: "e1",
+                title: EXPERIMENT.title,
+                state: "planned",
+                direction: "out",
+              },
+            ],
+          },
+        ],
+      },
+      "GET /api/experiment/e1/links": {
+        groups: [
+          {
+            kind: "claim",
+            items: [
+              { link_id: "l5", id: "c1", title: CLAIM.text, state: "draft", direction: "out" },
+            ],
+          },
+        ],
+      },
+      "GET /api/claim/c1/links": {
+        groups: [
+          {
+            kind: "ticket",
+            items: [
+              { link_id: "l6", id: "t1", title: TICKET.title, state: "todo", direction: "in" },
+            ],
+          },
+        ],
+      },
+    });
+    const person = renderApp("/projects/p1/tickets/t1");
+    await person.click(await screen.findByRole("link", { name: QUESTION.text }));
+    await person.click(
+      (await screen.findAllByRole("link", { name: DECISION.text }))[0] as HTMLElement,
+    );
+    await person.click(
+      (await screen.findAllByRole("link", { name: PAPER.title }))[0] as HTMLElement,
+    );
+    await person.click(
+      (await screen.findAllByRole("link", { name: EXPERIMENT.title }))[0] as HTMLElement,
+    );
+    await person.click(
+      (await screen.findAllByRole("link", { name: CLAIM.text }))[0] as HTMLElement,
+    );
+    expect(
+      (await screen.findAllByRole("link", { name: TICKET.title })).length,
+    ).toBeGreaterThanOrEqual(1);
+  });
+
   test("ticket shows linked question and navigates to it", async () => {
     fakeServer({
       ...baseServer(),

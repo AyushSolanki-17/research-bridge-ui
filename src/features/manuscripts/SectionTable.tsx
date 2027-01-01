@@ -17,7 +17,7 @@ type TableProps = {
   authors: Author[];
   questions: Question[];
   links: Record<string, SectionLinks>;
-  onEdit: (section: Section) => void;
+  onEdit?: ((section: Section) => void) | undefined;
 };
 
 type NameProps = { section: Section; href: string | undefined; question: Question | undefined };
@@ -98,18 +98,22 @@ export function SectionTable({ sections, authors, questions, links, onEdit }: Ta
             <span className={styles.whole}>{due ? formatDay(due) : "Not set"}</span>
           ),
         },
-        {
-          heading: "Plan",
-          cell: (section) => (
-            <Button
-              size="small"
-              aria-label={`Edit ${section.order} ${section.name}`}
-              onClick={() => onEdit(section)}
-            >
-              Edit
-            </Button>
-          ),
-        },
+        ...(onEdit
+          ? [
+              {
+                heading: "Plan",
+                cell: (section: Section) => (
+                  <Button
+                    size="small"
+                    aria-label={`Edit ${section.order} ${section.name}`}
+                    onClick={() => onEdit(section)}
+                  >
+                    Edit
+                  </Button>
+                ),
+              },
+            ]
+          : []),
       ]}
     />
   );

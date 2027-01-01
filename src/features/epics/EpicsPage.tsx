@@ -2,6 +2,7 @@
 
 import { PartOff } from "@/components/layout/PartOff";
 import { joinLoaded } from "@/core/api/loaded";
+import { recordAddress } from "@/core/recordAddress";
 import { useProject } from "@/features/projects";
 import { useDecisions, useQuestions } from "@/features/research";
 import { useCreateEpic, useEpics } from "./data/queries";
@@ -58,7 +59,7 @@ export function EpicsPage({ projectId }: { projectId: string }) {
                 outcomes: epic.outcomes,
                 version: epic.version,
               },
-              href: `${base}/epics/${epic.id}`,
+              href: recordAddress(projectId, "epic", epic.id) ?? base,
               done,
               total: tickets.length,
               sprintCount: epic.tickets_by_sprint.length,
@@ -70,16 +71,8 @@ export function EpicsPage({ projectId }: { projectId: string }) {
               usesEpics: joined.value.project.uses_epics !== false,
               settingsHref: `${base}/settings`,
               rows,
-              questions: joined.value.questions.map((item) => ({
-                id: item.id,
-                title: item.text,
-                href: `${base}/questions/${item.id}`,
-              })),
-              decisions: joined.value.decisions.map((item) => ({
-                id: item.id,
-                title: item.text,
-                href: `${base}/decisions/${item.id}`,
-              })),
+              questions: [],
+              decisions: [],
             } satisfies EpicList,
           };
         })()

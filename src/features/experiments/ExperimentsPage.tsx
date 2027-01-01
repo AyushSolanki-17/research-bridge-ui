@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/actions/Button";
 import { PartOff } from "@/components/layout/PartOff";
 import { joinLoaded } from "@/core/api/loaded";
 import { recordAddress } from "@/core/recordAddress";
@@ -72,12 +71,12 @@ export function ExperimentsPage({ projectId }: { projectId: string }) {
 
   return (
     <>
-      <ExperimentListView data={data} planHref={`${base}/experiments`} crumbs={crumbs} />
-      {joined.status === "ready" && (
-        <Button variant="primary" onClick={() => setIsPlanning(true)}>
-          Plan a new experiment
-        </Button>
-      )}
+      <ExperimentListView
+        data={data}
+        planHref={`${base}/experiments`}
+        onPlan={() => setIsPlanning(true)}
+        crumbs={crumbs}
+      />
       {isPlanning && joined.status === "ready" && (
         <PlanExperimentDialog
           hypotheses={joined.value.hypotheses.map(({ id, text }) => ({ id, text }))}

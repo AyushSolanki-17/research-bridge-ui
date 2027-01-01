@@ -180,14 +180,6 @@ export function PaperPlanPage({ projectId }: { projectId: string }) {
           value: buildPlan(projectId, first, joined.value.claims, joined.value.questions),
         }}
         crumbs={crumbs}
-        onEditSection={async (sectionId) => {
-          const existing = first.sections.find((item) => item.id === sectionId);
-          if (!existing) return;
-          await updateSection.mutateAsync({
-            sectionId,
-            body: { name: existing.name, state: existing.state, claims: existing.claims },
-          });
-        }}
       />
       <div>
         <Button onClick={() => setDialog("section")}>Add a section</Button>

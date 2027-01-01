@@ -5,7 +5,7 @@ import { Button } from "@/components/actions/Button";
 import { Dialog } from "@/components/feedback/Dialog";
 import { ErrorPanel } from "@/components/feedback/ErrorPanel";
 import { Warning } from "@/components/feedback/Messages";
-import { Form, SelectField, TextAreaField, TextField } from "@/components/forms/Form";
+import { FieldRow, Form, SelectField, TextAreaField, TextField } from "@/components/forms/Form";
 
 type PlanExperimentDialogProps = {
   hypotheses: { id: string; text: string }[];
@@ -16,11 +16,13 @@ type PlanExperimentDialogProps = {
     goal?: string;
     method?: string;
     hypothesis_id: string | null;
+    measures: { name: string; unit?: string; better?: string }[];
+    data?: { name: string; version?: string; place?: string }[];
   }) => void;
   onClose: () => void;
 };
 
-/** Dialog: plans a new experiment linked to an optional hypothesis. */
+/** Dialog: plans a new experiment with a hypothesis, at least one measure, and optional data. */
 export function PlanExperimentDialog({
   hypotheses,
   isPending,
@@ -32,16 +34,30 @@ export function PlanExperimentDialog({
   const [goal, setGoal] = useState("");
   const [method, setMethod] = useState("");
   const [hypothesisId, setHypothesisId] = useState("");
-  const [missing, setMissing] = useState(false);
+  const [measureName, setMeasureName] = useState("");
+  const [measureUnit, setMeasureUnit] = useState("");
+  const [measureBetter, setMeasureBetter] = useState("higher");
+  const [dataName, setDataName] = useState("");
+  const [missing, setMissing] = useState("");
 
   function save(event: FormEvent) {
     event.preventDefault();
-    if (!title.trim()) return setMissing(true);
+    const cleanTitle = title.trim();
+    const cleanMeasure = measureName.trim();
+    const cleanGoal = goal.trim();
+    const cleanMethod = method.trim();
+    const cleanUnit = measureUnit.trim();
+    const cleanData = dataName.trim();
+    if (!cleanTitle) return setMissing("Give the experiment a title first.");
+    if (!cleanMeasure) return setMissing("Add at least one measure so it can start.");
+    setMissing("");
     onSave({
-      title: title.trim(),
-      ...(goal.trim() ? { goal: goal.trim() } : {}),
-      ...(method.trim() ? { method: method.trim() } : {}),
+      title: cleanTitle,
+      goal: cleanGoal,
+      method: cleanMethod,
       hypothesis_id: hypothesisId || null,
+      measures: [{ name: cleanMeasure, unit: cleanUnit, better: measureBetter }],
+      ...(cleanData ? { data: [{ name: cleanData }] } : {}),
     });
   }
 
@@ -53,7 +69,7 @@ export function PlanExperimentDialog({
           value={title}
           onChange={(event) => {
             setTitle(event.target.value);
-            setMissing(false);
+            setMissing("");
           }}
         />
         <TextAreaField
@@ -69,7 +85,7 @@ export function PlanExperimentDialog({
           onChange={(event) => setMethod(event.target.value)}
         />
         <SelectField
-          label="Hypothesis (optional)"
+          label="Hypothesis"
           value={hypothesisId}
           onChange={(event) => setHypothesisId(event.target.value)}
         >
@@ -80,7 +96,37 @@ export function PlanExperimentDialog({
             </option>
           ))}
         </SelectField>
-        {missing && <Warning>Give the experiment a title first.</Warning>}
+        <FieldRow>
+          <TextField
+            label="Measure"
+            value={measureName}
+            placeholder="e.g. Accuracy"
+            onChange={(event) => {
+              setMeasureName(event.target.value);
+              setMissing("");
+            }}
+          />
+          <TextField
+            label="Unit (optional)"
+            value={measureUnit}
+            placeholder="e.g. %"
+            onChange={(event) => setMeasureUnit(event.target.value)}
+          />
+        </FieldRow>
+        <SelectField
+          label="Better direction"
+          value={measureBetter}
+          onChange={(event) => setMeasureBetter(event.target.value)}
+        >
+          <option value="higher">Higher is better</option>
+          <option value="lower">Lower is better</option>
+        </SelectField>
+        <TextField
+          label="Dataset (optional)"
+          value={dataName}
+          onChange={(event) => setDataName(event.target.value)}
+        />
+        {missing && <Warning>{missing}</Warning>}
         {error && <ErrorPanel error={error} />}
         <Button type="submit" variant="primary" disabled={isPending}>
           {isPending ? "Saving…" : "Save experiment"}

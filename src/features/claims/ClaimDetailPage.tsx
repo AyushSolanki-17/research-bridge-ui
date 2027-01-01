@@ -32,7 +32,7 @@ function buildClaimPage(
   item: ClaimRecord,
   questions: QuestionRecord[],
   paperTitles: Map<string, string>,
-  usedIn: { kind: "section"; id: string; title: string; state?: string }[],
+  usedIn: { kind: "section"; id: string; title: string; state?: string | null }[],
   steps: TraceStep[],
 ): ClaimPageData {
   const base = `/projects/${projectId}`;
@@ -41,10 +41,7 @@ function buildClaimPage(
       proof.target_id,
       {
         title: paperTitles.get(proof.target_id) ?? proof.target_id,
-        href:
-          proof.kind === "run"
-            ? (recordAddress(projectId, "experiment", proof.target_id) ?? `${base}/experiments`)
-            : (recordAddress(projectId, "paper", proof.target_id) ?? base),
+        href: recordAddress(projectId, proof.kind, proof.target_id) ?? base,
       },
     ]),
   );
@@ -66,7 +63,10 @@ function buildClaimPage(
         title: entry.title,
         kind: "section" as const,
         detail: "Paper plan section",
-        state: null,
+        state:
+          entry.state === "not_started" || entry.state === "draft" || entry.state === "ready"
+            ? entry.state
+            : null,
         href: recordAddress(projectId, "section", entry.id) ?? `${base}/paper-plan`,
       })),
       history: [],
@@ -87,7 +87,12 @@ function sectionsHoldingClaim(
   return manuscripts.flatMap((m) =>
     m.sections
       .filter((s) => s.claims.includes(claimId))
-      .map((s) => ({ kind: "section" as const, id: s.id, title: s.name })),
+      .map((s) => ({
+        kind: "section" as const,
+        id: s.id,
+        title: s.name,
+        state: null as string | null,
+      })),
   );
 }
 
@@ -168,7 +173,6 @@ function ClaimScreen({ projectId, claimId }: { projectId: string; claimId: strin
         }}
         onMarkOpposing={() => undefined}
         onLinkOpposing={() => undefined}
-        onAddLink={() => setIsLinking(true)}
       />
       {joined.status === "ready" && (
         <>

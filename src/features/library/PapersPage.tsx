@@ -2,6 +2,7 @@
 
 import { PartOff } from "@/components/layout/PartOff";
 import { joinLoaded } from "@/core/api/loaded";
+import { recordAddress } from "@/core/recordAddress";
 import { useProject } from "@/features/projects";
 import { useQuestions } from "@/features/research";
 import { useAddProjectPaper, useProjectPapers } from "./data/queries";
@@ -24,9 +25,14 @@ export function PapersPage({ projectId }: { projectId: string }) {
             const linked = paper.question_id ? questionMap.get(paper.question_id) : undefined;
             return {
               paper,
-              href: `${base}/papers/${paper.id}`,
+              href: recordAddress(projectId, "paper", paper.id) ?? base,
               ...(linked
-                ? { question: { text: linked.text, href: `${base}/questions/${linked.id}` } }
+                ? {
+                    question: {
+                      text: linked.text,
+                      href: recordAddress(projectId, "question", linked.id) ?? base,
+                    },
+                  }
                 : {}),
             };
           });

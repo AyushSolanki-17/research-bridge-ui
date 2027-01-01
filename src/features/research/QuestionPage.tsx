@@ -16,11 +16,17 @@ import {
   useDecisions,
   useHypotheses,
   useQuestion,
+  useQuestionExperiments,
   useQuestions,
   useUpdateHypothesis,
   useUpdateQuestion,
 } from "./data/queries";
-import type { DecisionRecord, HypothesisRecord, QuestionRecord } from "./data/research";
+import type {
+  DecisionRecord,
+  HypothesisRecord,
+  QuestionExperiment,
+  QuestionRecord,
+} from "./data/research";
 import { type QuestionPage as QuestionPageData, QuestionView } from "./QuestionView";
 import { type Linked, pathsOf } from "./research";
 
@@ -36,6 +42,26 @@ function linksOf(projectId: string, groups: LinkGroup[], kind: string): Linked[]
   }));
 }
 
+/** The linked experiments, and those that test one of the question's hypotheses. */
+function experimentsOf(
+  projectId: string,
+  groups: LinkGroup[],
+  own: HypothesisRecord[],
+  experiments: QuestionExperiment[],
+): Linked[] {
+  const linked = linksOf(projectId, groups, "experiment");
+  const testing = experiments
+    .filter((item) => own.some((hypothesis) => hypothesis.id === item.hypothesis_id))
+    .filter((item) => !linked.some((other) => other.id === item.id))
+    .map((item) => ({
+      id: item.id,
+      title: item.title,
+      href: recordAddress(projectId, "experiment", item.id),
+      detail: item.state,
+    }));
+  return [...linked, ...testing];
+}
+
 function buildQuestionPage(
   projectId: string,
   questionId: string,
@@ -43,15 +69,17 @@ function buildQuestionPage(
   hypotheses: HypothesisRecord[],
   decisions: DecisionRecord[],
   groups: LinkGroup[],
+  experiments: QuestionExperiment[],
 ): QuestionPageData {
+  const own = hypotheses.filter((item) => item.question_id === questionId);
   return {
     question,
-    hypotheses: hypotheses.filter((item) => item.question_id === questionId),
+    hypotheses: own,
     evidence: [],
     claims: linksOf(projectId, groups, "claim"),
     ideas: linksOf(projectId, groups, "idea"),
     papers: { linked: linksOf(projectId, groups, "paper") },
-    experiments: linksOf(projectId, groups, "experiment"),
+    experiments: experimentsOf(projectId, groups, own, experiments),
     tickets: linksOf(projectId, groups, "ticket"),
     decisions: decisions.filter((item) => item.question_id === questionId),
     notes: {},
@@ -94,6 +122,7 @@ export function QuestionPage({ projectId, questionId }: { projectId: string; que
   const question = useQuestion(questionId);
   const questions = useQuestions(projectId);
   const hypotheses = useHypotheses(projectId);
+  const experiments = useQuestionExperiments(projectId);
   const decisions = useDecisions(projectId);
   const links = useLinks("question", questionId);
   const removeLink = useDeleteLink();
@@ -104,7 +133,7 @@ export function QuestionPage({ projectId, questionId }: { projectId: string; que
   );
   const experimentId = useSearchParams().get("experiment");
   const [isLinking, setIsLinking] = useState(false);
-  const joined = joinLoaded({ project, question, hypotheses, decisions, links });
+  const joined = joinLoaded({ project, question, hypotheses, decisions, links, experiments });
   const base = `/projects/${projectId}`;
 
   if (project.status === "ready" && !project.value.parts.includes("research")) {
@@ -135,6 +164,7 @@ export function QuestionPage({ projectId, questionId }: { projectId: string; que
             joined.value.hypotheses,
             joined.value.decisions,
             joined.value.links.groups,
+            joined.value.experiments,
           ),
         }
       : joined;
@@ -151,6 +181,7 @@ export function QuestionPage({ projectId, questionId }: { projectId: string; que
         paths={pathsOf(projectId)}
         crumbs={crumbs}
         startAnswering={Boolean(experimentId)}
+        startBehind={experimentId ? [experimentId] : []}
         {...actions}
       />
       {joined.status === "ready" && (

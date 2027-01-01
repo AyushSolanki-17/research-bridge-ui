@@ -74,10 +74,9 @@ export type Paths = {
 };
 
 export function pathsOf(projectId: string): Paths {
-  const base = `/projects/${projectId}`;
   return {
-    question: (id) => recordAddress(projectId, "question", id) ?? `${base}/questions`,
-    decision: (id) => recordAddress(projectId, "decision", id) ?? `${base}/decisions`,
+    question: (id) => recordAddress(projectId, "question", id),
+    decision: (id) => recordAddress(projectId, "decision", id),
   };
 }
 

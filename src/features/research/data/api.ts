@@ -8,7 +8,9 @@ import {
   decisionSchema,
   type HypothesisRecord,
   hypothesisSchema,
+  type QuestionExperiment,
   type QuestionRecord,
+  questionExperimentSchema,
   questionSchema,
   type UpdateHypothesisBody,
   type UpdateQuestionBody,
@@ -115,5 +117,15 @@ export function replaceDecision(
     schema: decisionSchema,
     method: "POST",
     body,
+  });
+}
+
+export function fetchQuestionExperiments(
+  projectId: string,
+  signal?: AbortSignal,
+): Promise<QuestionExperiment[]> {
+  return request(apiPath`/projects/${projectId}/experiments`, {
+    schema: z.array(questionExperimentSchema),
+    signal,
   });
 }

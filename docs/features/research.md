@@ -16,6 +16,8 @@ The pages load questions, hypotheses and decisions through [`data/queries.ts`](.
 
 A question or decision opened under another project's address says that it is not in this project.
 
+A question lists the experiments that test its hypotheses, and they can be ticked behind its answer.
+
 ## Rules and limits
 
 - A research question, a hypothesis and a decision need their words. A decision also needs a reason, and each refused option needs a name and why.

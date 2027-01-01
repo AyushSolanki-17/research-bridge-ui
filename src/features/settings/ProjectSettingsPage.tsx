@@ -50,10 +50,6 @@ export function ProjectSettingsPage({ projectId }: { projectId: string }) {
             uses_epics: details.uses_epics,
           });
         }}
-        onConnect={() => undefined}
-        onDisconnect={() => undefined}
-        onMakeKey={() => undefined}
-        onRevokeKey={() => undefined}
         onArchive={() => archive.mutate()}
         onUnarchive={() => unarchive.mutate()}
         onDelete={(shortName) => {

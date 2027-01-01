@@ -3,17 +3,19 @@
 import { InProject } from "@/components/layout/NotInProject";
 import { PartOff } from "@/components/layout/PartOff";
 import { joinLoaded } from "@/core/api/loaded";
+import { recordAddress } from "@/core/recordAddress";
 import { useProject } from "@/features/projects";
 import { useHypotheses } from "@/features/research";
 import { type ConcludePage as ConcludePageData, ConcludeView } from "./ConcludeView";
 import { useConcludeExperiment, useExperiment, useExperiments } from "./data/queries";
 
-function concludeLinks(base: string, experimentId: string, questionId?: string) {
+function concludeLinks(projectId: string, experimentId: string, questionId?: string) {
+  const base = `/projects/${projectId}`;
   const claimHref = questionId
     ? `${base}/claims?question=${encodeURIComponent(questionId)}&experiment=${encodeURIComponent(experimentId)}`
     : `${base}/claims?experiment=${encodeURIComponent(experimentId)}`;
   const answerHref = questionId
-    ? `${base}/questions/${questionId}?experiment=${encodeURIComponent(experimentId)}`
+    ? `${recordAddress(projectId, "question", questionId)}?experiment=${encodeURIComponent(experimentId)}`
     : undefined;
   return {
     claimHref,
@@ -79,8 +81,8 @@ function ConcludeScreen({ projectId, experimentId }: { projectId: string; experi
     <ConcludeView
       data={data}
       crumbs={crumbs}
-      backHref={`${base}/experiments/${experimentId}`}
-      next={concludeLinks(base, experimentId, hypothesis?.question_id)}
+      backHref={recordAddress(projectId, "experiment", experimentId)}
+      next={concludeLinks(projectId, experimentId, hypothesis?.question_id)}
       onSave={async (conclusion) => {
         if (experiment.status !== "ready") return;
         await conclude.mutateAsync({

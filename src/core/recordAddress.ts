@@ -2,11 +2,18 @@
 
 import type { RecordKind } from "./recordLinks";
 
+type RoutedKind = Extract<
+  RecordKind,
+  "question" | "decision" | "paper" | "experiment" | "claim" | "ticket" | "epic" | "section"
+>;
+
 /**
  * Returns the address of a record inside a project, or `undefined` when that kind
  * does not have a screen yet. Callers show unrouted kinds as plain text, never as a broken link.
  * Later sprints add their kinds here.
  */
+export function recordAddress(projectId: string, kind: RoutedKind, id: string): string;
+export function recordAddress(projectId: string, kind: string, id: string): string | undefined;
 export function recordAddress(projectId: string, kind: string, id: string): string | undefined {
   const base = `/projects/${projectId}`;
   switch (kind as RecordKind) {

@@ -62,7 +62,7 @@ function PaperScreen({ projectId, paperId }: { projectId: string; paperId: strin
           status: "ready" as const,
           value: {
             paper: joined.value.paper,
-            href: `${base}/papers/${paperId}`,
+            href: recordAddress(projectId, "paper", paperId),
             notes: joined.value.notes.map((note) => ({ note, author: note.made_by })),
             questions: joined.value.questions.map((question) => ({
               id: question.id,

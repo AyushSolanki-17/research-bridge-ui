@@ -100,7 +100,7 @@ function DecisionScreen({ projectId, decisionId }: { projectId: string; decision
         crumbs={crumbs}
         onReplace={async (next) => {
           const created = await replace.mutateAsync(next);
-          router.push(`${base}/decisions/${created.id}`);
+          router.push(recordAddress(projectId, "decision", created.id));
         }}
       />
       {joined.status === "ready" && (

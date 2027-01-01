@@ -65,7 +65,7 @@ function ExperimentScreen({
               linkId: entry.link_id,
               title: entry.title,
               href: recordAddress(projectId, group.kind, entry.id),
-              ...(entry.state ? { detail: entry.state } : {}),
+              ...(entry.state ? { detail: entry.state.replaceAll("_", " ") } : {}),
             })),
           }));
           const reasons = joined.value.links.groups
@@ -104,9 +104,9 @@ function ExperimentScreen({
       <ExperimentView
         data={data}
         crumbs={crumbs}
-        runHref={() => `${base}/experiments/${experimentId}`}
-        concludeHref={`${base}/experiments/${experimentId}/conclude`}
-        recordRunHref={`${base}/experiments/${experimentId}`}
+        runHref={() => recordAddress(projectId, "experiment", experimentId)}
+        concludeHref={`${recordAddress(projectId, "experiment", experimentId)}/conclude`}
+        recordRunHref={recordAddress(projectId, "experiment", experimentId)}
         onAddLink={() => setIsLinking(true)}
       />
       {joined.status === "ready" && joined.value.experiment.state === "planned" && (

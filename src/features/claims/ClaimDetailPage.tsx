@@ -71,7 +71,7 @@ function buildClaimPage(
       })),
       history: [],
     },
-    projectHref: base,
+    projectId,
     chain: traceStepsToChain(steps, (kind, id) => recordAddress(projectId, kind, id)),
     targets,
     opposing: [],

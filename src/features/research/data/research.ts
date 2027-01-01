@@ -44,6 +44,15 @@ export const decisionSchema = z.object({
   replaces: z.string().nullable(),
 });
 
+/** An experiment, as far as a question needs it: what can stand behind an answer. */
+export const questionExperimentSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  hypothesis_id: z.string().nullable(),
+  state: z.string(),
+});
+export type QuestionExperiment = z.infer<typeof questionExperimentSchema>;
+
 export type QuestionRecord = z.infer<typeof questionSchema>;
 export type HypothesisRecord = z.infer<typeof hypothesisSchema>;
 export type DecisionRecord = z.infer<typeof decisionSchema>;

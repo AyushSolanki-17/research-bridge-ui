@@ -7,6 +7,36 @@ import { ErrorPanel } from "@/components/feedback/ErrorPanel";
 import { Warning } from "@/components/feedback/Messages";
 import { Form, TextAreaField, TextField } from "@/components/forms/Form";
 
+/** What can be done with an epic: change it, stop it, or take it up again. */
+export function EpicActions({
+  isStopped,
+  isPending,
+  onEdit,
+  onStop,
+  onResume,
+}: {
+  isStopped: boolean;
+  isPending: boolean;
+  onEdit: () => void;
+  onStop: () => void;
+  onResume: () => void;
+}) {
+  return (
+    <div>
+      <Button onClick={onEdit}>Edit epic</Button>
+      {isStopped ? (
+        <Button onClick={onResume} disabled={isPending}>
+          Resume epic
+        </Button>
+      ) : (
+        <Button variant="danger" onClick={onStop}>
+          Stop epic
+        </Button>
+      )}
+    </div>
+  );
+}
+
 export function EditEpicDialog({
   initial,
   isPending,

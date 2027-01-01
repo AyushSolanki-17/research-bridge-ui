@@ -15,6 +15,8 @@ Pages load epics through [`data/queries.ts`](../../src/features/epics/data/queri
 
 An epic opened under another project's address says that it is not in this project.
 
+A stopped epic can be resumed.
+
 ## Checks
 
 `src/features/epics/epics.test.tsx` and `src/features/epics/epicsPages.test.tsx`.

@@ -22,8 +22,8 @@ import { ProofList, ProofQuote, type Target, type Targets } from "./ProofList";
 
 export type ClaimPage = {
   claim: ClaimWithHistory;
-  /** The address that the claim's uses are under. */
-  projectHref: string;
+  /** The project whose records use the claim. */
+  projectId: string;
   chain: Step[];
   targets: Targets;
   /** A passage that may speak against the claim and is not linked yet. */
@@ -123,9 +123,7 @@ function ReadyClaim({ page, crumbs = [], ...actions }: ReadyProps) {
         <Chain steps={page.chain} current="claim" />
       </div>
       <Split
-        aside={
-          <ClaimUses claim={claim} projectHref={page.projectHref} onAddLink={actions.onAddLink} />
-        }
+        aside={<ClaimUses claim={claim} projectId={page.projectId} onAddLink={actions.onAddLink} />}
       >
         <Attention
           claim={claim}

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/actions/Button";
 import { EmptyState } from "@/components/feedback/EmptyState";
 import { PartOff } from "@/components/layout/PartOff";
 import { LinkedRecords } from "@/components/records/LinkedRecords";
@@ -11,7 +10,7 @@ import { recordAddress } from "@/core/recordAddress";
 import { useProject } from "@/features/projects";
 import type { EpicRecord } from "./data/epic";
 import { useEpic, useEpics, useUpdateEpic } from "./data/queries";
-import { EditEpicDialog, StopEpicDialog } from "./EpicActionDialogs";
+import { EditEpicDialog, EpicActions, StopEpicDialog } from "./EpicActionDialogs";
 import { type EpicPage as EpicPageData, EpicView } from "./EpicView";
 import type { Epic } from "./epics";
 
@@ -50,14 +49,14 @@ function buildEpicPage(projectId: string, item: EpicRecord): EpicPageData {
     decisions: [],
     boardHref: `${base}/board`,
     addTicketHref: `${base}/tickets`,
-    ticketHrefs: recordAddress(projectId, "ticket", "") ?? `${base}/tickets/`,
+    ticketHrefs: recordAddress(projectId, "ticket", ""),
     sprintHrefs: `${base}/sprints`,
     outcomeHrefs: {
-      question: recordAddress(projectId, "question", "") ?? `${base}/questions/`,
-      decision: recordAddress(projectId, "decision", "") ?? `${base}/decisions/`,
-      paper: recordAddress(projectId, "paper", "") ?? `${base}/papers/`,
-      experiment: recordAddress(projectId, "experiment", "") ?? `${base}/experiments/`,
-      claim: recordAddress(projectId, "claim", "") ?? `${base}/claims/`,
+      question: recordAddress(projectId, "question", ""),
+      decision: recordAddress(projectId, "decision", ""),
+      paper: recordAddress(projectId, "paper", ""),
+      experiment: recordAddress(projectId, "experiment", ""),
+      claim: recordAddress(projectId, "claim", ""),
     },
   };
 }
@@ -106,14 +105,13 @@ export function EpicDetailPage({ projectId, epicId }: { projectId: string; epicI
       <EpicView data={data} crumbs={crumbs} />
       {joined.status === "ready" && (
         <>
-          <div>
-            <Button onClick={() => setDialog("edit")}>Edit epic</Button>
-            {joined.value.epic.state !== "stopped" && (
-              <Button variant="danger" onClick={() => setDialog("stop")}>
-                Stop epic
-              </Button>
-            )}
-          </div>
+          <EpicActions
+            isStopped={joined.value.epic.state === "stopped"}
+            isPending={update.isPending}
+            onEdit={() => setDialog("edit")}
+            onStop={() => setDialog("stop")}
+            onResume={() => update.mutate({ stopped: false, version: joined.value.epic.version })}
+          />
           <LinkedRecords groups={linkGroups} onRemove={(linkId) => removeLink.mutate(linkId)} />
         </>
       )}

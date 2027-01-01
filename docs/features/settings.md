@@ -12,6 +12,8 @@ Connected to the server.
 
 `ProjectSettingsPage` uses [`useChangeProject`, `useArchiveProject`, `useUnarchiveProject`, and `useDeleteProject`](../../src/features/projects/data/queries.ts). Changing the project type explains which screens will be hidden and that nothing is deleted. Deleting requires typing the project's short name.
 
+Repositories and run keys are not shown until the app can save them.
+
 ## Checks
 
 `src/features/settings/settings.test.tsx` and `src/features/epics/epicsPages.test.tsx`.

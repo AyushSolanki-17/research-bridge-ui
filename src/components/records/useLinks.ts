@@ -22,7 +22,7 @@ export function toLinkGroups(projectId: string, groups: LinkGroup[]): RecordGrou
       linkId: item.link_id,
       title: item.title,
       href: recordAddress(projectId, group.kind, item.id),
-      ...(item.state ? { detail: item.state } : {}),
+      ...(item.state ? { detail: item.state.replaceAll("_", " ") } : {}),
     })),
   }));
 }

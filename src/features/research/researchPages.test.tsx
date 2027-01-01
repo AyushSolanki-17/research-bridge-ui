@@ -82,6 +82,7 @@ test("shows linked records and Add a link on the question page", async () => {
     "GET /api/questions/q1": QUESTION,
     "GET /api/projects/p1/hypotheses": [HYPOTHESIS],
     "GET /api/projects/p1/decisions": [DECISION],
+    "GET /api/projects/p1/experiments": [],
     "GET /api/question/q1/links": {
       groups: [
         {

@@ -11,6 +11,7 @@ import {
   fetchDecisions,
   fetchHypotheses,
   fetchQuestion,
+  fetchQuestionExperiments,
   fetchQuestions,
   replaceDecision,
   updateHypothesis,
@@ -44,6 +45,13 @@ export function useQuestion(questionId: string) {
   return useLoadedQuery({
     queryKey: ["question", questionId],
     queryFn: ({ signal }) => fetchQuestion(questionId, signal),
+  });
+}
+
+export function useQuestionExperiments(projectId: string) {
+  return useLoadedQuery({
+    queryKey: [...projectKey(projectId), "question-experiments"],
+    queryFn: ({ signal }) => fetchQuestionExperiments(projectId, signal),
   });
 }
 

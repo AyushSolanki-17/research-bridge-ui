@@ -6,13 +6,17 @@ import { type Saved, SubmitForm } from "./SubmitForm";
 type AnswerFormProps = {
   /** The evidence and runs that can be named behind the answer. */
   choices: Pick<Linked, "id" | "title">[];
+  /** What is ticked when the form opens. */
+  start?: string[];
   onSave: (answer: string, behind: string[]) => Saved;
   onDone: () => void;
 };
 
-export function AnswerForm({ choices, onSave, onDone }: AnswerFormProps) {
+export function AnswerForm({ choices, start = [], onSave, onDone }: AnswerFormProps) {
   const [answer, setAnswer] = useState("");
-  const [behind, setBehind] = useState<string[]>([]);
+  const [behind, setBehind] = useState(() =>
+    start.filter((id) => choices.some((choice) => choice.id === id)),
+  );
 
   function toggle(id: string, isChosen: boolean) {
     setBehind(isChosen ? [...behind, id] : behind.filter((other) => other !== id));

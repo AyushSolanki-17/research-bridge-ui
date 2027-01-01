@@ -131,6 +131,7 @@ function baseServer() {
     "GET /api/projects/p1/sprints": [],
     "GET /api/projects/p1/questions": [QUESTION],
     "GET /api/projects/p1/hypotheses": [],
+    "GET /api/projects/p1/experiments": [EXPERIMENT],
     "GET /api/projects/p1/decisions": [DECISION],
     "GET /api/projects/p1/papers": [PAPER],
     "GET /api/questions/q1": QUESTION,

@@ -1,6 +1,7 @@
 /** The home page as the server sends it. */
 
 import { z } from "zod";
+import { recordAddress } from "@/core/recordAddress";
 
 const itemSchema = z.object({
   /** More kinds will come. Show `text`, never the kind. */
@@ -24,6 +25,5 @@ export type HomeItem = z.infer<typeof itemSchema>;
 export type Home = z.infer<typeof homeSchema>;
 
 export function itemAddress({ project, ticket_id }: HomeItem): string {
-  const address = `/projects/${project.id}`;
-  return ticket_id ? `${address}/tickets/${ticket_id}` : address;
+  return ticket_id ? recordAddress(project.id, "ticket", ticket_id) : `/projects/${project.id}`;
 }

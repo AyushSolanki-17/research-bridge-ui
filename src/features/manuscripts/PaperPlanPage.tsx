@@ -3,48 +3,23 @@
 import { EmptyState } from "@/components/feedback/EmptyState";
 import { LoadedView } from "@/components/feedback/LoadedView";
 import { PageHeader } from "@/components/layout/Page";
+import { PartOff } from "@/components/layout/PartOff";
 import { joinLoaded } from "@/core/api/loaded";
-import { useClaims } from "@/features/claims";
+import { type ClaimRecord, useClaims } from "@/features/claims";
 import { useProject } from "@/features/projects";
-import { useQuestions } from "@/features/research";
+import { type QuestionRecord, useQuestions } from "@/features/research";
+import type { ManuscriptRecord } from "./data/manuscript";
 import { useManuscripts, useUpdateSection } from "./data/queries";
 import type { PaperPlan } from "./PaperPlanView";
 import { PaperPlanView } from "./PaperPlanView";
 
-/** Page: the paper plan of a project, linking sections to claims and questions. */
-export function PaperPlanPage({ projectId }: { projectId: string }) {
-  const project = useProject(projectId);
-  const manuscripts = useManuscripts(projectId);
-  const claims = useClaims(projectId);
-  const questions = useQuestions(projectId);
-  const joined = joinLoaded({ project, manuscripts, claims, questions });
-  const base = `/projects/${projectId}`;
-
-  const first = joined.status === "ready" ? joined.value.manuscripts[0] : undefined;
-  const updateSection = useUpdateSection(projectId, first?.id ?? "");
-
-  const crumbs = project.status === "ready" ? [{ label: project.value.name, href: base }] : [];
-
-  if (joined.status === "ready" && !first) {
-    return (
-      <>
-        <PageHeader title="Paper plan" crumbs={crumbs} />
-        <EmptyState title="No paper plan yet">
-          Create a paper plan to map sections to claims and check readiness.
-        </EmptyState>
-      </>
-    );
-  }
-
-  if (joined.status !== "ready" || !first) {
-    return (
-      <LoadedView data={joined} label="Loading the paper plan…">
-        {() => null}
-      </LoadedView>
-    );
-  }
-
-  const claimMap = new Map(joined.value.claims.map((claim) => [claim.id, claim]));
+function buildPlan(
+  base: string,
+  first: ManuscriptRecord,
+  claims: ClaimRecord[],
+  questions: QuestionRecord[],
+): PaperPlan {
+  const claimMap = new Map(claims.map((claim) => [claim.id, claim]));
   const links: PaperPlan["links"] = Object.fromEntries(
     first.sections.map((section) => [
       section.id,
@@ -60,8 +35,7 @@ export function PaperPlanPage({ projectId }: { projectId: string }) {
       },
     ]),
   );
-
-  const plan: PaperPlan = {
+  return {
     manuscript: {
       id: first.id,
       title: first.title,
@@ -89,12 +63,12 @@ export function PaperPlanPage({ projectId }: { projectId: string }) {
       version: first.version,
     },
     links,
-    questions: joined.value.questions.map((question) => ({
+    questions: questions.map((question) => ({
       id: question.id,
       text: question.text,
       href: `${base}/questions/${question.id}`,
     })),
-    needsLook: joined.value.claims
+    needsLook: claims
       .filter((claim) => claim.flags.length > 0)
       .map((claim) => ({
         id: claim.id,
@@ -105,10 +79,54 @@ export function PaperPlanPage({ projectId }: { projectId: string }) {
     oneRun: [],
     beforeSending: [],
   };
+}
+
+/** Page: the paper plan of a project, linking sections to claims and questions. */
+export function PaperPlanPage({ projectId }: { projectId: string }) {
+  const project = useProject(projectId);
+  const manuscripts = useManuscripts(projectId);
+  const claims = useClaims(projectId);
+  const questions = useQuestions(projectId);
+  const joined = joinLoaded({ project, manuscripts, claims, questions });
+  const base = `/projects/${projectId}`;
+
+  const first = joined.status === "ready" ? joined.value.manuscripts[0] : undefined;
+  const updateSection = useUpdateSection(projectId, first?.id ?? "");
+  const crumbs = project.status === "ready" ? [{ label: project.value.name, href: base }] : [];
+
+  if (project.status === "ready" && !project.value.parts.includes("research")) {
+    return (
+      <PartOff
+        title="Paper plan"
+        description="Map manuscript sections to claims and check readiness."
+        settingsHref={`${base}/settings`}
+      />
+    );
+  }
+  if (joined.status === "ready" && !first) {
+    return (
+      <>
+        <PageHeader title="Paper plan" crumbs={crumbs} />
+        <EmptyState title="No paper plan yet">
+          Create a paper plan to map sections to claims and check readiness.
+        </EmptyState>
+      </>
+    );
+  }
+  if (joined.status !== "ready" || !first) {
+    return (
+      <LoadedView data={joined} label="Loading the paper plan…">
+        {() => null}
+      </LoadedView>
+    );
+  }
 
   return (
     <PaperPlanView
-      data={{ status: "ready", value: plan }}
+      data={{
+        status: "ready",
+        value: buildPlan(base, first, joined.value.claims, joined.value.questions),
+      }}
       crumbs={crumbs}
       onEditSection={async (sectionId) => {
         const existing = first.sections.find((item) => item.id === sectionId);

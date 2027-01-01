@@ -1,5 +1,6 @@
 "use client";
 
+import { PartOff } from "@/components/layout/PartOff";
 import { joinLoaded } from "@/core/api/loaded";
 import { useProject } from "@/features/projects";
 import { useHypotheses, useQuestions } from "@/features/research";
@@ -53,6 +54,16 @@ export function ExperimentsPage({ projectId }: { projectId: string }) {
       : joined;
 
   const crumbs = project.status === "ready" ? [{ label: project.value.name, href: base }] : [];
+
+  if (project.status === "ready" && !project.value.parts.includes("research")) {
+    return (
+      <PartOff
+        title="Experiments"
+        description="Plan experiments, track runs and record conclusions."
+        settingsHref={`${base}/settings`}
+      />
+    );
+  }
 
   return <ExperimentListView data={data} planHref={`${base}/experiments`} crumbs={crumbs} />;
 }

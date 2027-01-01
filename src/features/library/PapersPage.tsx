@@ -1,5 +1,6 @@
 "use client";
 
+import { PartOff } from "@/components/layout/PartOff";
 import { joinLoaded } from "@/core/api/loaded";
 import { useProject } from "@/features/projects";
 import { useQuestions } from "@/features/research";
@@ -34,6 +35,16 @@ export function PapersPage({ projectId }: { projectId: string }) {
       : joined;
 
   const crumbs = project.status === "ready" ? [{ label: project.value.name, href: base }] : [];
+
+  if (project.status === "ready" && !project.value.parts.includes("research")) {
+    return (
+      <PartOff
+        title="Papers"
+        description="Collect papers by DOI and keep notes on them."
+        settingsHref={`${base}/settings`}
+      />
+    );
+  }
 
   return (
     <PaperListView

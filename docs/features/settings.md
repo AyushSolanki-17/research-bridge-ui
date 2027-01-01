@@ -1,20 +1,17 @@
 # Project settings and preferences
 
-A person changes a project's name, kind, repositories and keys, archives or deletes it, and sets their own name, time zone and looks.
+A person changes a project's name, short name, type, epics toggle, and archives or deletes it.
 
-**Not connected yet.** Both screens take their data as props and can be seen only on their preview pages while developing. The colours of the running app are still set on [Appearance](appearance.md).
+Connected to the server.
 
-| Screen | Preview |
+| Screen | Address |
 |---|---|
-| [`ProjectSettingsView`](../../src/features/settings/ProjectSettingsView.tsx) | `/preview/settings/project` |
-| [`PreferencesView`](../../src/features/settings/PreferencesView.tsx) | `/preview/settings/preferences` |
+| [`ProjectSettingsPage`](../../src/features/settings/ProjectSettingsPage.tsx): name, type, archive and delete | `/projects/[projectId]/settings` |
 
-## Rules and limits
+## How it works
 
-- Deleting asks for the short name again.
-- Keys for scripts are under "Run tracking", the same section as on the record screen. See [keys](keys.md).
-- The types are in [`settings.ts`](../../src/features/settings/settings.ts).
+`ProjectSettingsPage` uses [`useChangeProject`, `useArchiveProject`, `useUnarchiveProject`, and `useDeleteProject`](../../src/features/projects/data/queries.ts). Changing the project type explains which screens will be hidden and that nothing is deleted. Deleting requires typing the project's short name.
 
 ## Checks
 
-`src/features/settings/settings.test.tsx`. By hand: `make try`, then open both previews at 1280px and 400px.
+`src/features/settings/settings.test.tsx` and `src/features/epics/epicsPages.test.tsx`.

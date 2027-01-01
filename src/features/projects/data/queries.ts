@@ -4,15 +4,20 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useLoadedQuery } from "@/core/api/loaded";
 import {
   addMilestone,
+  archiveProject,
   changeMilestone,
   changeProject,
   createProject,
   deleteMilestone,
+  deleteProject,
   fetchProject,
   fetchProjects,
   type MilestoneChanges,
+  type ProjectChanges,
+  restoreProject,
+  unarchiveProject,
 } from "./api";
-import type { MilestoneDetails, Project, ProjectDetails } from "./project";
+import type { MilestoneDetails, Project } from "./project";
 
 const LIST_KEY = ["projects", "list"] as const;
 
@@ -44,9 +49,65 @@ function useShowProject() {
 
 export function useChangeProject(projectId: string) {
   const show = useShowProject();
+  const queries = useQueryClient();
   return useMutation({
-    mutationFn: (details: ProjectDetails) => changeProject(projectId, details),
-    onSuccess: show,
+    mutationFn: (details: ProjectChanges) => changeProject(projectId, details),
+    onSuccess: (project) => {
+      show(project);
+      void queries.invalidateQueries({ queryKey: LIST_KEY });
+    },
+  });
+}
+
+export function useArchiveProject(projectId: string) {
+  const show = useShowProject();
+  const queries = useQueryClient();
+  return useMutation({
+    mutationFn: () => archiveProject(projectId),
+    onSuccess: (project) => {
+      show(project);
+      void queries.invalidateQueries({ queryKey: LIST_KEY });
+    },
+    meta: { errorTitle: "We could not archive the project" },
+  });
+}
+
+export function useUnarchiveProject(projectId: string) {
+  const show = useShowProject();
+  const queries = useQueryClient();
+  return useMutation({
+    mutationFn: () => unarchiveProject(projectId),
+    onSuccess: (project) => {
+      show(project);
+      void queries.invalidateQueries({ queryKey: LIST_KEY });
+    },
+    meta: { errorTitle: "We could not bring the project back" },
+  });
+}
+
+export function useDeleteProject(projectId: string) {
+  const show = useShowProject();
+  const queries = useQueryClient();
+  return useMutation({
+    mutationFn: (shortName: string) => deleteProject(projectId, shortName),
+    onSuccess: (project) => {
+      show(project);
+      void queries.invalidateQueries({ queryKey: LIST_KEY });
+    },
+    meta: { errorTitle: "We could not delete the project" },
+  });
+}
+
+export function useRestoreProject(projectId: string) {
+  const show = useShowProject();
+  const queries = useQueryClient();
+  return useMutation({
+    mutationFn: () => restoreProject(projectId),
+    onSuccess: (project) => {
+      show(project);
+      void queries.invalidateQueries({ queryKey: LIST_KEY });
+    },
+    meta: { errorTitle: "We could not restore the project" },
   });
 }
 

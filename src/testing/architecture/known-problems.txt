@@ -1,7 +1,6 @@
 # What was wrong before the rules existed: how many times, which rule, which file.
 # This list may only shrink. Repair a screen when it is connected to the server.
 1 file-length src/features/accounts/PeopleView.tsx
-1 no-own-error-handling src/features/epics/EpicForm.tsx
 1 shared-parts src/features/accounts/PeopleView.tsx
 1 shared-parts src/features/agents/ConnectionsTable.tsx
 1 shared-parts src/features/artifacts/AddWays.tsx

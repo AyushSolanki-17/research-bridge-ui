@@ -3,6 +3,8 @@ import userEvent from "@testing-library/user-event";
 import type { ReactNode } from "react";
 import { ClaimDetailPage } from "@/features/claims/ClaimDetailPage";
 import { ClaimsPage } from "@/features/claims/ClaimsPage";
+import { EpicDetailPage } from "@/features/epics/EpicDetailPage";
+import { EpicsPage } from "@/features/epics/EpicsPage";
 import { ConcludePage } from "@/features/experiments/ConcludePage";
 import { ExperimentDetailPage } from "@/features/experiments/ExperimentDetailPage";
 import { ExperimentsPage } from "@/features/experiments/ExperimentsPage";
@@ -18,6 +20,7 @@ import { ProjectPage } from "@/features/projects/project/ProjectPage";
 import { DecisionPage } from "@/features/research/DecisionPage";
 import { QuestionPage } from "@/features/research/QuestionPage";
 import { QuestionsPage } from "@/features/research/QuestionsPage";
+import { ProjectSettingsPage } from "@/features/settings/ProjectSettingsPage";
 import { SprintsPage } from "@/features/sprints/list/SprintsPage";
 import { BoardPage } from "@/features/tickets/board/BoardPage";
 import { TicketListPage } from "@/features/tickets/list/TicketListPage";
@@ -114,6 +117,18 @@ const ROUTES: [RegExp, (params: Params) => ReactNode][] = [
   [
     /^\/projects\/(?<projectId>[^/]+)\/paper-plan$/,
     ({ projectId = "" }) => <PaperPlanPage projectId={projectId} />,
+  ],
+  [
+    /^\/projects\/(?<projectId>[^/]+)\/epics$/,
+    ({ projectId = "" }) => <EpicsPage projectId={projectId} />,
+  ],
+  [
+    /^\/projects\/(?<projectId>[^/]+)\/epics\/(?<epicId>[^/]+)$/,
+    ({ projectId = "", epicId = "" }) => <EpicDetailPage projectId={projectId} epicId={epicId} />,
+  ],
+  [
+    /^\/projects\/(?<projectId>[^/]+)\/settings$/,
+    ({ projectId = "" }) => <ProjectSettingsPage projectId={projectId} />,
   ],
 ];
 

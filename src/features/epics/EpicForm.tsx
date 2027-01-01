@@ -39,18 +39,22 @@ export function EpicForm({ questions, decisions, onSave, onDone }: EpicFormProps
     setIsMissing(false);
   };
 
-  async function save(event: FormEvent) {
+  function save(event: FormEvent) {
     event.preventDefault();
     if (!epic.title.trim()) return setIsMissing(true);
     setIsSaving(true);
     setError(undefined);
-    try {
-      await onSave({ ...epic, title: epic.title.trim() });
-      onDone();
-    } catch (failure) {
-      setError(failure instanceof Error ? failure : new Error("We could not save this epic."));
-      setIsSaving(false);
-    }
+    Promise.resolve()
+      .then(() => onSave({ ...epic, title: epic.title.trim() }))
+      .then(
+        () => {
+          onDone();
+        },
+        (failure: unknown) => {
+          setError(failure instanceof Error ? failure : new Error("We could not save this epic."));
+          setIsSaving(false);
+        },
+      );
   }
 
   return (

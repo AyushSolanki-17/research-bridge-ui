@@ -1,5 +1,6 @@
 "use client";
 
+import { PartOff } from "@/components/layout/PartOff";
 import { joinLoaded } from "@/core/api/loaded";
 import { useProject } from "@/features/projects";
 import {
@@ -35,10 +36,17 @@ export function QuestionsPage({ projectId }: { projectId: string }) {
         }
       : joined;
 
-  const crumbs =
-    project.status === "ready"
-      ? [{ label: project.value.name, href: `/projects/${projectId}` }]
-      : [];
+  const base = `/projects/${projectId}`;
+  if (project.status === "ready" && !project.value.parts.includes("research")) {
+    return (
+      <PartOff
+        title="Questions and decisions"
+        description="Track research questions, hypotheses and decisions for this project."
+        settingsHref={`${base}/settings`}
+      />
+    );
+  }
+  const crumbs = project.status === "ready" ? [{ label: project.value.name, href: base }] : [];
 
   return (
     <QuestionsView

@@ -24,7 +24,7 @@ Start here to find how anything works.
 | [Paper page](features/paper-page.md) | Working |
 | [Shared parts and preview pages](features/shared-parts.md) | Working |
 | [First start and project kinds](features/first-start.md) | Screens only, not connected |
-| [Project settings and preferences](features/settings.md) | Screens only, not connected |
+| [Project settings and preferences](features/settings.md) | Working |
 | [Agents](features/agents.md) | Screens only, not connected |
 | [Reviews and work records](features/reviews.md) | Screens only, not connected |
 | [Artifacts and templates](features/artifacts.md) | Screens only, not connected |
@@ -39,7 +39,7 @@ Start here to find how anything works.
 | [Claims and their proof](features/claims.md) | Working |
 | [Paper plan](features/manuscripts.md) | Working |
 | [Papers and notes](features/library.md) | Working |
-| [Epics](features/epics.md) | Screens only, not connected |
+| [Epics](features/epics.md) | Working |
 
 ## Feature file template
 

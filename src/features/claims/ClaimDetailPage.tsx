@@ -16,7 +16,13 @@ import { type QuestionRecord, useQuestions } from "@/features/research";
 import { AddProofDialog } from "./AddProofDialog";
 import { type ClaimPage as ClaimPageData, ClaimView } from "./ClaimView";
 import type { ClaimRecord } from "./data/claim";
-import { useAddProof, useCheckProof, useClaim, useUpdateClaim } from "./data/queries";
+import {
+  useAddProof,
+  useCheckProof,
+  useClaim,
+  useClaimSections,
+  useUpdateClaim,
+} from "./data/queries";
 import type { Targets } from "./ProofList";
 
 function buildClaimPage(
@@ -24,6 +30,7 @@ function buildClaimPage(
   item: ClaimRecord,
   questions: QuestionRecord[],
   paperTitles: Map<string, string>,
+  usedIn: { kind: "section"; id: string; title: string; state?: string }[],
   steps: TraceStep[],
 ): ClaimPageData {
   const base = `/projects/${projectId}`;
@@ -52,7 +59,14 @@ function buildClaimPage(
           ...(proof.page ? { page: proof.page } : {}),
         },
       })),
-      used_in: [],
+      used_in: usedIn.map((entry) => ({
+        id: entry.id,
+        title: entry.title,
+        kind: "section" as const,
+        detail: "Paper plan section",
+        state: null,
+        href: recordAddress(projectId, "section", entry.id) ?? `${base}/paper-plan`,
+      })),
       history: [],
     },
     projectHref: base,
@@ -64,12 +78,24 @@ function buildClaimPage(
   };
 }
 
+function sectionsHoldingClaim(
+  manuscripts: { sections: { id: string; name: string; claims: string[] }[] }[],
+  claimId: string,
+) {
+  return manuscripts.flatMap((m) =>
+    m.sections
+      .filter((s) => s.claims.includes(claimId))
+      .map((s) => ({ kind: "section" as const, id: s.id, title: s.name })),
+  );
+}
+
 /** Page: one claim with its server flags, proofs, links and full trace chain. */
 export function ClaimDetailPage({ projectId, claimId }: { projectId: string; claimId: string }) {
   const project = useProject(projectId);
   const claim = useClaim(claimId);
   const questions = useQuestions(projectId);
   const papers = useProjectPapers(projectId);
+  const claimSections = useClaimSections(projectId);
   const trace = useTrace("claim", claimId);
   const links = useLinks("claim", claimId);
   const removeLink = useDeleteLink();
@@ -94,6 +120,8 @@ export function ClaimDetailPage({ projectId, claimId }: { projectId: string; cla
   const paperTitles = new Map(
     (papers.status === "ready" ? papers.value : []).map((p) => [p.id, p.title ?? p.doi]),
   );
+  const usedIn =
+    claimSections.status === "ready" ? sectionsHoldingClaim(claimSections.value, claimId) : [];
   const data =
     joined.status === "ready"
       ? {
@@ -103,6 +131,7 @@ export function ClaimDetailPage({ projectId, claimId }: { projectId: string; cla
             joined.value.claim,
             joined.value.questions,
             paperTitles,
+            usedIn,
             joined.value.trace.steps,
           ),
         }
@@ -120,14 +149,11 @@ export function ClaimDetailPage({ projectId, claimId }: { projectId: string; cla
         data={data}
         crumbs={crumbs}
         onEdit={async (changes) => {
-          if (claim.status === "ready") {
+          if (claim.status === "ready")
             await update.mutateAsync({ ...changes, version: claim.value.version });
-          }
         }}
         onCheck={async (proofIds) => {
-          for (const proofId of proofIds) {
-            await check.mutateAsync(proofId);
-          }
+          for (const proofId of proofIds) await check.mutateAsync(proofId);
         }}
         onMarkOpposing={() => undefined}
         onLinkOpposing={() => undefined}

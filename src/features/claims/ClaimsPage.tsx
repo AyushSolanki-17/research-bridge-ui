@@ -8,9 +8,29 @@ import { useProject } from "@/features/projects";
 import { useQuestions } from "@/features/research";
 import { type ClaimList, ClaimListView, type ClaimRow } from "./ClaimListView";
 import type { ClaimRecord } from "./data/claim";
-import { useClaims, useCreateClaim } from "./data/queries";
+import { useClaimSections, useClaims, useCreateClaim } from "./data/queries";
 
-function toClaimRow(projectId: string, claim: ClaimRecord): ClaimRow {
+function sectionNamesByClaim(
+  manuscripts: { sections: { id: string; name: string; claims: string[] }[] }[],
+): Map<string, string[]> {
+  const map = new Map<string, string[]>();
+  for (const manuscript of manuscripts) {
+    for (const section of manuscript.sections) {
+      for (const claimId of section.claims) {
+        const current = map.get(claimId) ?? [];
+        if (!current.includes(section.name)) current.push(section.name);
+        map.set(claimId, current);
+      }
+    }
+  }
+  return map;
+}
+
+function toClaimRow(
+  projectId: string,
+  claim: ClaimRecord,
+  sectionMap: Map<string, string[]>,
+): ClaimRow {
   const base = `/projects/${projectId}`;
   return {
     claim: {
@@ -32,16 +52,17 @@ function toClaimRow(projectId: string, claim: ClaimRecord): ClaimRow {
       })),
     },
     href: recordAddress(projectId, "claim", claim.id) ?? base,
-    sections: [],
+    sections: sectionMap.get(claim.id) ?? [],
     papers: [],
   };
 }
 
-/** Page: every claim of a project with its server-computed flags. */
+/** Page: every claim of a project with its server-computed flags and manuscript sections. */
 export function ClaimsPage({ projectId }: { projectId: string }) {
   const project = useProject(projectId);
   const claims = useClaims(projectId);
   const questions = useQuestions(projectId);
+  const sections = useClaimSections(projectId);
   const create = useCreateClaim(projectId);
   const params = useSearchParams();
   const startQuestionId = params.get("question");
@@ -59,12 +80,14 @@ export function ClaimsPage({ projectId }: { projectId: string }) {
     );
   }
 
+  const sectionMap =
+    sections.status === "ready" ? sectionNamesByClaim(sections.value) : new Map<string, string[]>();
   const data =
     joined.status === "ready"
       ? {
           status: "ready" as const,
           value: {
-            rows: joined.value.claims.map((claim) => toClaimRow(projectId, claim)),
+            rows: joined.value.claims.map((claim) => toClaimRow(projectId, claim, sectionMap)),
             questions: joined.value.questions.map(({ id, text }) => ({ id, text })),
           } satisfies ClaimList,
         }

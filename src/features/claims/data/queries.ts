@@ -1,7 +1,9 @@
 /** Every read and change of claims and proofs. */
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { z } from "zod";
 import { useLoadedQuery } from "@/core/api/loaded";
+import { apiPath, request } from "@/core/api/request";
 import { projectKey } from "@/features/projects";
 import {
   addProof,
@@ -64,6 +66,25 @@ export function useCheckProof(projectId: string, claimId: string) {
     mutationFn: (proofId: string) => checkProof(proofId),
     onSettled: useReloadClaims(projectId, claimId),
     meta: { errorTitle: "We could not check the proof" },
+  });
+}
+
+const manuscriptSectionsSchema = z.array(
+  z.object({
+    id: z.string(),
+    sections: z.array(z.object({ id: z.string(), name: z.string(), claims: z.array(z.string()) })),
+  }),
+);
+
+/** Lists which manuscript sections hold each claim, without importing the manuscripts feature. */
+export function useClaimSections(projectId: string) {
+  return useLoadedQuery({
+    queryKey: [...projectKey(projectId), "claim-sections"],
+    queryFn: ({ signal }) =>
+      request(apiPath`/projects/${projectId}/manuscripts`, {
+        schema: manuscriptSectionsSchema,
+        signal,
+      }),
   });
 }
 
